@@ -34,7 +34,6 @@ export function SiteFooter() {
               {company.positioning}
             </p>
             <address className="mt-5 space-y-1 text-sm not-italic text-muted-foreground">
-              <p>{company.location.display}</p>
               <p>
                 <a
                   href={`mailto:${company.email}`}

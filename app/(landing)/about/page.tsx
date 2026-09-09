@@ -14,18 +14,17 @@ import { company, values, audiences, capabilities } from "@/content/company"
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Casritek is a digital and software agency in Kismayo, Somalia, building websites, software and systems for businesses, NGOs and government institutions.",
+    "Casritek is a digital and software agency building websites, software and systems for businesses, NGOs and government institutions.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About · Casritek",
     description:
-      "Casritek is a digital and software agency in Kismayo, Somalia, building websites, software and systems for businesses, NGOs and government institutions.",
+      "Casritek is a digital and software agency building websites, software and systems for businesses, NGOs and government institutions.",
     url: "/about",
   },
 }
 
 const positioning = [
-  { label: "Based in", value: company.location.display },
   { label: "We build", value: "Websites, software & systems" },
   { label: "We work with", value: "Businesses, NGOs & government" },
 ]
@@ -44,10 +43,10 @@ export default function AboutPage() {
                   We help organisations use technology properly.
                 </h1>
                 <p className="mt-5 max-w-lg text-lg text-muted-foreground">
-                  Casritek is a digital and software agency in Kismayo. We build
-                  websites, software and systems for businesses, NGOs and
-                  government institutions — whatever helps them work better and
-                  serve people well.
+                  Casritek is a digital and software agency. We build websites,
+                  software and systems for businesses, NGOs and government
+                  institutions — whatever helps them work better and serve
+                  people well.
                 </p>
               </Reveal>
 

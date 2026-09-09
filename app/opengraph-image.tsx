@@ -52,7 +52,7 @@ export default async function OpengraphImage() {
             Websites, software and systems that just work.
           </div>
           <div style={{ color: "#8C939C", fontSize: 28 }}>
-            ICT Solutions, Software &amp; Digital Agency · Kismayo
+            ICT Solutions, Software &amp; Digital Agency
           </div>
         </div>
       </div>

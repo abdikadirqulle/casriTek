@@ -9,7 +9,7 @@ import { CTABand } from "@/components/blocks/cta-band"
 export const metadata: Metadata = {
   title: { absolute: "Casritek — ICT Solutions, Software & Digital Agency" },
   description:
-    "Casritek is a digital and software agency in Kismayo, Somalia. Website design, custom software and business systems for companies, NGOs and government institutions.",
+    "Casritek is a digital and software agency. Website design, custom software and business systems for companies, NGOs and government institutions.",
   alternates: { canonical: "/" },
 }
 

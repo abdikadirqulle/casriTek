@@ -137,15 +137,8 @@ export default function ContactPage() {
                 </div>
 
                 <div className="mt-8">
-                  <h2 className="eyebrow text-muted-foreground">
-                    Office &amp; hours
-                  </h2>
+                  <h2 className="eyebrow text-muted-foreground">Office hours</h2>
                   <ul className="mt-4 border-t border-border">
-                    <ContactRow label="Office">
-                      <span className="text-foreground">
-                        {company.location.display}
-                      </span>
-                    </ContactRow>
                     {company.hours.map((h) => (
                       <ContactRow key={h.days} label={h.days}>
                         <span className="text-foreground">{h.time}</span>

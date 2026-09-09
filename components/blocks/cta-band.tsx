@@ -38,8 +38,6 @@ export function CTABand({
               >
                 {company.phone}
               </a>
-              {" · "}
-              {company.location.display}
             </p>
           </div>
         </Reveal>

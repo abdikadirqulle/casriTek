@@ -12,11 +12,6 @@ export const company = {
   tagline: "ICT Solutions, Software & Digital Agency",
   positioning:
     "We design and build websites, software and systems that help organisations work better.",
-  location: {
-    city: "Kismayo",
-    country: "Somalia",
-    display: "Kismayo, Somalia",
-  },
   email: "info@casritek.com",
   phone: "+252 61 2037075",
   phoneHref: "+252612037075",

@@ -33,17 +33,17 @@ export const metadata: Metadata = {
     template: "%s · Casritek",
   },
   description:
-    "Casritek is a digital and software agency in Kismayo, Somalia. We build websites, custom software and business systems for companies, NGOs and government institutions.",
+    "Casritek is a digital and software agency. We build websites, custom software and business systems for companies, NGOs and government institutions.",
   applicationName: company.name,
   keywords: [
-    "web design Somalia",
-    "website development Kismayo",
+    "web design agency",
+    "website development",
     "custom software development",
     "web application development",
-    "ICT consultancy Somalia",
+    "ICT consultancy",
     "management information systems",
-    "digital agency Somalia",
-    "Kismayo",
+    "digital agency",
+    "software development agency",
   ],
   authors: [{ name: company.name }],
   creator: company.name,
@@ -91,11 +91,6 @@ const organizationSchema = {
     "Digital and software agency building websites, custom software and business systems for companies, NGOs and government institutions.",
   email: company.email,
   telephone: company.phone,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: company.location.city,
-    addressCountry: "SO",
-  },
   sameAs: Object.values(company.social),
 }
 

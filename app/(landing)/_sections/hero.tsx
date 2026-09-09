@@ -24,7 +24,7 @@ export async function Hero() {
         <div className="grid items-center gap-10 py-14 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
           <div className="lg:col-span-6">
             <Reveal>
-              <Eyebrow>ICT Solutions, Software &amp; Digital Agency · Kismayo</Eyebrow>
+              <Eyebrow>ICT Solutions, Software &amp; Digital Agency</Eyebrow>
             </Reveal>
 
             <Reveal delay={60}>
@@ -35,9 +35,9 @@ export async function Hero() {
 
             <Reveal delay={110}>
               <p className="mt-5 max-w-lg text-lg text-muted-foreground">
-                Casritek is a digital and software agency in Kismayo. We build
-                websites that make organisations look the part, and custom
-                software for the work going on behind them.
+                Casritek is a digital and software agency. We build websites
+                that make organisations look the part, and custom software for
+                the work going on behind them.
               </p>
             </Reveal>
 
