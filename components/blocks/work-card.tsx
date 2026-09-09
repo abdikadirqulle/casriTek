@@ -107,7 +107,10 @@ export async function WorkCardStandard({ item }: { item: CaseStudy }) {
       />
       <div className="mt-4">
         <p className="text-2xs uppercase tracking-[0.14em] text-muted-foreground">
-          {[item.client === item.title ? null : item.client, item.category]
+          {[
+            item.client === item.title ? null : (item.clientShort ?? item.client),
+            item.category,
+          ]
             .filter(Boolean)
             .join(" · ")}
         </p>

@@ -29,20 +29,20 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://casritek.com"
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Casritek — ICT Solutions & Consultancy",
+    default: "Casritek — ICT Solutions, Software & Digital Agency",
     template: "%s · Casritek",
   },
   description:
-    "Casritek designs, builds and supports the information systems that government institutions, NGOs and organisations run on. Based in Kismayo, Somalia.",
+    "Casritek is a digital and software agency in Kismayo, Somalia. We build websites, custom software and business systems for companies, NGOs and government institutions.",
   applicationName: company.name,
   keywords: [
+    "web design Somalia",
+    "website development Kismayo",
+    "custom software development",
+    "web application development",
     "ICT consultancy Somalia",
     "management information systems",
-    "case management system",
-    "custom software development",
-    "government software Somalia",
-    "systems analysis",
-    "digital transformation",
+    "digital agency Somalia",
     "Kismayo",
   ],
   authors: [{ name: company.name }],
@@ -54,15 +54,15 @@ export const metadata: Metadata = {
     locale: "en",
     url: siteUrl,
     siteName: company.name,
-    title: "Casritek — ICT Solutions & Consultancy",
+    title: "Casritek — ICT Solutions, Software & Digital Agency",
     description:
-      "We design, build and support the information systems that public institutions and organisations run on.",
+      "We design and build websites, software and systems that help organisations work better.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Casritek — ICT Solutions & Consultancy",
+    title: "Casritek — ICT Solutions, Software & Digital Agency",
     description:
-      "We design, build and support the information systems that public institutions and organisations run on.",
+      "We design and build websites, software and systems that help organisations work better.",
   },
   robots: {
     index: true,
@@ -88,7 +88,7 @@ const organizationSchema = {
   url: siteUrl,
   logo: `${siteUrl}/casritek/logo.png`,
   description:
-    "ICT solutions and consultancy for government institutions, NGOs, development organisations and businesses.",
+    "Digital and software agency building websites, custom software and business systems for companies, NGOs and government institutions.",
   email: company.email,
   telephone: company.phone,
   address: {

@@ -7,9 +7,9 @@ import { HowWeWork } from "./_sections/how-we-work"
 import { CTABand } from "@/components/blocks/cta-band"
 
 export const metadata: Metadata = {
-  title: { absolute: "Casritek — ICT Solutions & Consultancy" },
+  title: { absolute: "Casritek — ICT Solutions, Software & Digital Agency" },
   description:
-    "Casritek designs, builds and supports the information systems that government institutions, NGOs and organisations run on. Case management, MIS, digital transformation and ICT consultancy from Kismayo, Somalia.",
+    "Casritek is a digital and software agency in Kismayo, Somalia. Website design, custom software and business systems for companies, NGOs and government institutions.",
   alternates: { canonical: "/" },
 }
 

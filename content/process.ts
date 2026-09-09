@@ -1,8 +1,8 @@
 import type { IconName } from "@/components/icon"
 
 /**
- * Kept deliberately terse — this renders as a visual track, not prose.
- * One line per stage, plus the artefact the client actually signs off.
+ * Deliberately terse — this renders as a visual track, not prose.
+ * One line per stage, plus the thing the client actually signs off.
  */
 export const process: readonly {
   step: string
@@ -15,42 +15,42 @@ export const process: readonly {
     step: "01",
     name: "Discover",
     icon: "discover",
-    body: "We follow a real case end to end and find where the process breaks.",
+    body: "We sit with your team and find out how the work really happens.",
     output: "Process map",
   },
   {
     step: "02",
     name: "Define",
     icon: "define",
-    body: "Scope and acceptance criteria agreed before anything is built.",
+    body: "We agree what gets built, and what done looks like.",
     output: "Specification",
   },
   {
     step: "03",
     name: "Design",
     icon: "design",
-    body: "Screens built around the tasks staff perform most often.",
+    body: "We design the screens around the things people do most.",
     output: "Reviewed prototype",
   },
   {
     step: "04",
     name: "Build",
     icon: "build",
-    body: "Short increments you can open and click through.",
+    body: "We build in short stages you can open and click through.",
     output: "Working release",
   },
   {
     step: "05",
     name: "Deploy",
     icon: "deploy",
-    body: "Records migrated, staff trained, live on infrastructure you can run.",
+    body: "Data moved over, your team trained, and it goes live.",
     output: "Live system",
   },
   {
     step: "06",
     name: "Support",
     icon: "support",
-    body: "Fixes, refinements and admin training after handover.",
+    body: "Fixes, improvements and someone to call after launch.",
     output: "Handover pack",
   },
 ]

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og"
 
 export const runtime = "nodejs"
-export const alt = "Casritek — ICT Solutions & Consultancy"
+export const alt = "Casritek — ICT Solutions, Software & Digital Agency"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -49,10 +49,10 @@ export default async function OpengraphImage() {
               maxWidth: 900,
             }}
           >
-            Systems that public institutions can actually run.
+            Websites, software and systems that just work.
           </div>
           <div style={{ color: "#8C939C", fontSize: 28 }}>
-            ICT Solutions &amp; Consultancy · Kismayo, Somalia
+            ICT Solutions, Software &amp; Digital Agency · Kismayo
           </div>
         </div>
       </div>

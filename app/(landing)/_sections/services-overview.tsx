@@ -11,8 +11,8 @@ export function ServicesOverview() {
       <Container>
         <SectionHeader
           eyebrow="Capabilities"
-          title="Seven ways we're brought in."
-          lede="Most engagements start with a process that has outgrown the way it is recorded."
+          title="What we do."
+          lede="Design and build first, with consultancy in support of it."
           actions={<ArrowLink href="/services">All services</ArrowLink>}
         />
 
@@ -51,7 +51,7 @@ export function ServicesOverview() {
               className="group flex h-full flex-col justify-between p-5 transition-colors hover:bg-foreground/[0.03] sm:p-6"
             >
               <p className="text-sm text-muted-foreground">
-                Not sure which of these you need?
+Not sure which one you need?
               </p>
               <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors group-hover:text-brand-text">
                 Compare all services

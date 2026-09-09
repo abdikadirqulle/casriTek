@@ -6,20 +6,20 @@ const layers: {
   nodes: { name: string; icon?: IconName }[]
 }[] = [
   {
-    label: "Who it serves",
+    label: "Who we work with",
     nodes: [
-      { name: "Ministries", icon: "government" },
-      { name: "NGOs", icon: "ngo" },
-      { name: "Institutions", icon: "education" },
       { name: "Businesses", icon: "business" },
+      { name: "NGOs", icon: "ngo" },
+      { name: "Government", icon: "government" },
+      { name: "Schools", icon: "education" },
     ],
   },
   {
     label: "What we build",
     nodes: [
-      { name: "Case & record systems" },
-      { name: "Planning & reporting" },
-      { name: "Public websites" },
+      { name: "Websites" },
+      { name: "Web apps & systems" },
+      { name: "Custom software" },
     ],
   },
   {
@@ -33,9 +33,9 @@ const layers: {
 ]
 
 /**
- * A stacked schematic of how an engagement is layered — audience, system,
- * infrastructure. Communicates the shape of the work at a glance; deliberately
- * abstract, and asserts nothing about a specific project.
+ * A stacked schematic of what Casritek does — who it is for, what gets built,
+ * and where it runs. Deliberately abstract; asserts nothing about a specific
+ * project.
  */
 export function ArchitectureDiagram({ className }: { className?: string }) {
   return (

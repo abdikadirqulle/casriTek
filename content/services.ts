@@ -4,142 +4,138 @@ export type Service = {
   slug: string
   title: string
   icon: IconName
-  /** One line for scanning — used on the home page list and service headers. */
+  /** One line for scanning — used on the home page grid and service headers. */
   short: string
-  /** The client-side problem this service answers. */
+  /** The situation a client usually arrives with. */
   problem: string
-  /** What Casritek actually does about it. */
+  /** What we do about it. */
   approach: string
-  /** Concrete deliverables. */
   deliverables: string[]
-  /** Slugs of case studies that evidence this service. */
+  /** Slugs of projects that evidence this service. */
   evidence?: string[]
 }
 
+/**
+ * Ordered by what Casritek leads with: design and build first, consultancy in
+ * support of it. Slugs are stable — /services#<slug> links depend on them.
+ */
 export const services: Service[] = [
   {
-    slug: "custom-software",
-    title: "Custom Software & Web Applications",
-    icon: "software",
-    short:
-      "Systems built around the real workflow, not around a product's assumptions.",
+    slug: "website-development",
+    title: "Website Design & Development",
+    icon: "website",
+    short: "Modern, professional websites for businesses and organisations.",
     problem:
-      "Off-the-shelf products rarely match how an institution works. Teams bend their process around the software — or abandon it for spreadsheets.",
+      "A website is usually the first thing a customer, partner or funder checks — and often the least looked-after thing an organisation owns.",
     approach:
-      "We build around the forms staff already fill in and the approvals that already exist, delivered in stages so it can be used before it is finished.",
+      "We design and build sites that load fast, read well on a phone, and can be updated by your own team without calling us.",
     deliverables: [
-      "Web applications built for the workflow, not around it",
-      "Role-based access reflecting the real chain of authority",
-      "Reporting and exports in the formats already in use",
-      "Deployment on-premise, on an intranet, or in the cloud",
-      "Handover documentation and source code",
+      "Custom design, not a template",
+      "Fast on mobile and on slow connections",
+      "Content you can edit yourself",
+      "Search visibility set up properly",
+      "Domain, hosting and ongoing maintenance",
     ],
-    evidence: ["apams", "kismayo-prison", "maragcloud"],
+    evidence: ["blue-plastic", "agan-hotel", "mojca-website"],
+  },
+  {
+    slug: "custom-software",
+    title: "Custom Software Development",
+    icon: "software",
+    short: "Software built around how your business actually works.",
+    problem:
+      "Off-the-shelf products rarely fit. Teams end up bending their process to suit the software, or giving up and going back to spreadsheets.",
+    approach:
+      "We build around the way you already work — the forms you use, the approvals you need — and ship it in stages so you can use it before it's finished.",
+    deliverables: [
+      "Software shaped to your workflow",
+      "Permissions that match who does what",
+      "Reports and exports in the formats you already use",
+      "Hosted wherever suits you — your servers or the cloud",
+      "Documentation and source code",
+    ],
+    evidence: ["maragcloud", "apams", "fixsnap"],
   },
   {
     slug: "management-information-systems",
-    title: "Management Information Systems",
+    title: "Web Applications & Systems",
     icon: "mis",
-    short:
-      "One system of record, and the reports management actually needs.",
+    short: "Internal platforms, management systems and digital tools.",
     problem:
-      "Records exist, but sit in ledgers, folders and individual spreadsheets. Nobody can answer a question about the whole organisation without a week of collation.",
+      "Records live in separate files and spreadsheets. Nobody can answer a simple question about the whole organisation without a week of chasing.",
     approach:
-      "We consolidate records under a single definition of each entity, then build the views that turn daily data entry into management information.",
+      "We bring records into one place, with one definition of each thing, and build the screens and reports that turn daily data entry into something useful.",
     deliverables: [
-      "Centralised record management with audit trails",
-      "Dashboards and periodic reports for decision-makers",
-      "Data migration from existing registers and spreadsheets",
-      "User roles from data entry through to executive view",
+      "One place for records, with a full history",
+      "Dashboards and reports for managers",
+      "Migration from your existing files and spreadsheets",
+      "Roles from data entry up to executive view",
     ],
-    evidence: ["apams", "blue-plastic", "kismayo-prison"],
+    evidence: ["ngo-registration-system", "apams", "kismayo-prison"],
   },
   {
     slug: "digital-transformation",
     title: "Digital Transformation",
     icon: "transformation",
-    short:
-      "Examine the process before automating it.",
+    short: "Fix the process first, then put it on a screen.",
     problem:
-      "Digitising a paper process one-to-one reproduces its bottlenecks on a screen.",
+      "Copying a paper process straight into software usually just recreates its bottlenecks digitally.",
     approach:
-      "We map the process as performed, identify what can be removed rather than automated, and sequence the change so staff are carried through it.",
+      "We map how the work is really done, find what can be dropped rather than automated, and roll the change out in a way your team can keep up with.",
     deliverables: [
-      "Current-state process mapping",
-      "Target operating model and phased roadmap",
-      "System rollout aligned to the roadmap",
-      "Change support and staff training at each stage",
+      "A clear picture of how things work today",
+      "A practical plan for where to go next",
+      "Rollout in stages, not all at once",
+      "Training and support at every stage",
     ],
   },
   {
     slug: "ict-consultancy",
     title: "ICT Consultancy",
     icon: "consultancy",
-    short:
-      "An independent technical view, written for the people signing it off.",
+    short: "An independent second opinion, in plain language.",
     problem:
-      "Technology decisions get made under procurement pressure, with no independent view of what is needed or what it costs to run.",
+      "Technology decisions get made under time pressure, with no independent view of what's actually needed or what it will cost to run.",
     approach:
-      "We assess the proposal, the vendor, the existing system or the plan, and report in terms a non-technical sponsor can act on.",
+      "We review the proposal, the vendor, the existing system or the plan, and write it up for the person who has to sign it off.",
     deliverables: [
-      "Technical assessment and options appraisal",
+      "Technical assessment and options",
       "Architecture and infrastructure review",
-      "Procurement and tender documentation support",
-      "Implementation oversight and quality assurance",
+      "Help with tender and procurement documents",
+      "Oversight while someone else builds",
     ],
   },
   {
     slug: "systems-analysis",
-    title: "Systems Analysis & Requirements Gathering",
+    title: "Systems Analysis",
     icon: "analysis",
-    short:
-      "Specifications precise enough to build from, plain enough to approve.",
+    short: "Know exactly what you're building before anyone builds it.",
     problem:
-      "Most failed systems were specified before anyone spoke to the people who would use them.",
+      "Most failed projects were specified before anyone talked to the people who'd actually use the thing.",
     approach:
-      "We sit with the staff who do the work, document the process as performed, and agree acceptance criteria before build begins.",
+      "We sit with your team, write down how the work really happens, and agree what 'done' means before a line of code is written.",
     deliverables: [
-      "Stakeholder interviews and workshops",
-      "As-is and to-be process documentation",
-      "Functional and non-functional requirements specification",
-      "Wireframes and user-journey definition",
-      "Acceptance criteria agreed before build begins",
+      "Interviews and workshops with your team",
+      "How it works now, and how it should work",
+      "A specification you can build from",
+      "Wireframes and user journeys",
+      "Acceptance criteria agreed up front",
     ],
-  },
-  {
-    slug: "website-development",
-    title: "Website Development",
-    icon: "website",
-    short:
-      "Fast, accessible sites your own team can maintain.",
-    problem:
-      "An institution's website is often the first thing a citizen, donor or partner checks — and the least maintained thing it owns.",
-    approach:
-      "We build content-managed sites that work on the connections and devices the audience really has.",
-    deliverables: [
-      "Institutional and corporate websites",
-      "Content management the client's own team can run",
-      "Accessibility and performance on low-bandwidth connections",
-      "Search visibility and structured metadata",
-      "Hosting setup, domain configuration and maintenance",
-    ],
-    evidence: ["mojca-website", "moifar-website"],
   },
   {
     slug: "training-capacity-building",
-    title: "Training & Capacity Building",
+    title: "Training & Support",
     icon: "training",
-    short:
-      "The capability stays after the contract ends.",
+    short: "Your team should be able to run it without us.",
     problem:
-      "A system only the vendor understands is a liability.",
+      "A system only the developer understands is a risk. When the contract ends, the knowledge leaves with it.",
     approach:
-      "We train client staff to operate and administer what we build, and document it well enough that the training holds.",
+      "We train your staff to use and administer what we build, and write it down well enough that the training sticks.",
     deliverables: [
-      "Role-based user training for operational staff",
-      "Administrator and technical handover training",
-      "Written user guides and system documentation",
-      "Post-deployment support during the transition",
+      "Training for the people using it day to day",
+      "Admin and technical handover",
+      "Written guides and documentation",
+      "Support while everyone settles in",
     ],
   },
 ]

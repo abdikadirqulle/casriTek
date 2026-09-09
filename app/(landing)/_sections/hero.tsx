@@ -4,11 +4,14 @@ import { Button } from "@/components/ui/button"
 import { Reveal } from "@/components/reveal"
 import { Icon } from "@/components/icon"
 import { SystemPlate } from "@/components/system-plate"
+import { BrowserFrame } from "@/components/browser-frame"
+import { getCoverImage } from "@/lib/work-assets"
 import { audiences } from "@/content/company"
 import { featuredWork } from "@/content/work"
 
-export function Hero() {
+export async function Hero() {
   const lead = featuredWork[0]
+  const cover = await getCoverImage(lead.slug)
 
   return (
     <section className="relative isolate overflow-hidden border-b border-border bg-background">
@@ -21,20 +24,20 @@ export function Hero() {
         <div className="grid items-center gap-10 py-14 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
           <div className="lg:col-span-6">
             <Reveal>
-              <Eyebrow>ICT Solutions &amp; Consultancy · Kismayo, Somalia</Eyebrow>
+              <Eyebrow>ICT Solutions, Software &amp; Digital Agency · Kismayo</Eyebrow>
             </Reveal>
 
             <Reveal delay={60}>
               <h1 className="display mt-4 text-[2.5rem] sm:text-5xl lg:text-6xl">
-                Systems that public institutions can actually run.
+                Websites, software and systems that just work.
               </h1>
             </Reveal>
 
             <Reveal delay={110}>
               <p className="mt-5 max-w-lg text-lg text-muted-foreground">
-                We analyse how the work is really done, then build the software
-                that supports it — case management, records, planning and
-                reporting. Training and handover included.
+                Casritek is a digital and software agency in Kismayo. We build
+                websites that make organisations look the part, and custom
+                software for the work going on behind them.
               </p>
             </Reveal>
 
@@ -68,11 +71,23 @@ export function Hero() {
           <div className="lg:col-span-6 lg:pl-4">
             <Reveal delay={240}>
               <Link href={`/work/${lead.slug}`} className="group block">
-                <SystemPlate
-                  variant={lead.plate}
-                  seed={lead.slug}
-                  className="aspect-[4/3] transition-colors duration-300 group-hover:border-ink-700 sm:aspect-[16/11]"
-                />
+                {cover ? (
+                  <BrowserFrame
+                    src={cover.src}
+                    alt={`${lead.client} — ${lead.title}`}
+                    width={cover.width}
+                    height={cover.height}
+                    priority
+                    sizes="(min-width: 1024px) 45vw, 100vw"
+                    className="transition-shadow duration-300 group-hover:shadow-frame-lg"
+                  />
+                ) : (
+                  <SystemPlate
+                    variant={lead.plate}
+                    seed={lead.slug}
+                    className="aspect-[4/3] transition-colors duration-300 group-hover:border-ink-700 sm:aspect-[16/11]"
+                  />
+                )}
                 <div className="mt-4 flex items-baseline justify-between gap-4">
                   <div className="min-w-0">
                     <p className="text-2xs uppercase tracking-[0.14em] text-muted-foreground">

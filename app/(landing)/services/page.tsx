@@ -14,12 +14,12 @@ import { cn } from "@/lib/utils"
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Custom software, management information systems, digital transformation, ICT consultancy, systems analysis, website development, and training.",
+    "Website design and development, custom software, web applications and systems, digital transformation, ICT consultancy, systems analysis and training.",
   alternates: { canonical: "/services" },
   openGraph: {
     title: "Services · Casritek",
     description:
-      "Custom software, management information systems, digital transformation, ICT consultancy, systems analysis, website development, and training.",
+      "Website design and development, custom software, web applications and systems, digital transformation, ICT consultancy, systems analysis and training.",
     url: "/services",
   },
 }
@@ -199,11 +199,12 @@ export default function ServicesPage() {
             <div>
               <Eyebrow>How we work</Eyebrow>
               <h2 className="display mt-3 text-3xl sm:text-4xl">
-                The same six stages, whatever the engagement.
+                The same six stages, whatever we build.
               </h2>
             </div>
             <p className="max-w-md text-[1.0625rem] text-muted-foreground lg:pb-1.5 lg:text-right">
-              Each stage ends in something you sign off before the next begins.
+              A five-page website and a full system follow the same path — one
+              just takes longer than the other.
             </p>
           </Reveal>
           <ProcessTrack />

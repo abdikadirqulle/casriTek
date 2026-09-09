@@ -18,8 +18,8 @@ export function SelectedWork() {
       <Container>
         <SectionHeader
           eyebrow="Selected work"
-          title="Systems institutions and businesses run on."
-          lede="Planning and custodial systems for public institutions, and products built around a specialised industry workflow."
+          title="Recent projects."
+          lede="Websites for businesses and ministries, and the software running behind them."
           actions={<ArrowLink href="/work">All work</ArrowLink>}
         />
 
@@ -32,7 +32,7 @@ export function SelectedWork() {
         </div>
 
         {rest.length ? (
-          <ul className="mt-14 grid gap-x-8 gap-y-12 border-t border-border pt-10 sm:grid-cols-2">
+          <ul className="mt-14 grid gap-x-8 gap-y-12 border-t border-border pt-10 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((item, i) => (
               <Reveal as="li" key={item.slug} delay={i * 70}>
                 <WorkCardStandard item={item} />

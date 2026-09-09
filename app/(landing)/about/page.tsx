@@ -6,7 +6,7 @@ import { ArrowLink } from "@/components/arrow-link"
 import { Icon } from "@/components/icon"
 import { CTABand } from "@/components/blocks/cta-band"
 import { ProcessTrack } from "@/components/blocks/process-track"
-import { ClientLogos } from "@/components/blocks/client-logos"
+import { Partners } from "@/components/blocks/partners"
 import { CapabilityList, IconRows } from "@/components/blocks/capability-list"
 import { ArchitectureDiagram } from "@/components/blocks/architecture-diagram"
 import { company, values, audiences, capabilities } from "@/content/company"
@@ -14,20 +14,20 @@ import { company, values, audiences, capabilities } from "@/content/company"
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Casritek is an ICT solutions and consultancy firm in Kismayo, Somalia, working with government institutions, NGOs, development organisations and businesses.",
+    "Casritek is a digital and software agency in Kismayo, Somalia, building websites, software and systems for businesses, NGOs and government institutions.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About · Casritek",
     description:
-      "Casritek is an ICT solutions and consultancy firm in Kismayo, Somalia, working with government institutions, NGOs, development organisations and businesses.",
+      "Casritek is a digital and software agency in Kismayo, Somalia, building websites, software and systems for businesses, NGOs and government institutions.",
     url: "/about",
   },
 }
 
 const positioning = [
-  { label: "Founded in", value: company.location.display },
-  { label: "Focus", value: "Public-sector & institutional systems" },
-  { label: "Engagement", value: "Analysis through to support" },
+  { label: "Based in", value: company.location.display },
+  { label: "We build", value: "Websites, software & systems" },
+  { label: "We work with", value: "Businesses, NGOs & government" },
 ]
 
 export default function AboutPage() {
@@ -41,12 +41,13 @@ export default function AboutPage() {
               <Reveal>
                 <Eyebrow>About Casritek</Eyebrow>
                 <h1 className="display mt-4 text-[2.5rem] sm:text-5xl lg:text-6xl">
-                  Built around how institutions actually work.
+                  We help organisations use technology properly.
                 </h1>
                 <p className="mt-5 max-w-lg text-lg text-muted-foreground">
-                  {company.positioning} We work with organisations that must keep
-                  records accurately, report on them reliably and account for
-                  them publicly.
+                  Casritek is a digital and software agency in Kismayo. We build
+                  websites, software and systems for businesses, NGOs and
+                  government institutions — whatever helps them work better and
+                  serve people well.
                 </p>
               </Reveal>
 
@@ -82,12 +83,12 @@ export default function AboutPage() {
             <div>
               <Eyebrow>What we do</Eyebrow>
               <h2 className="display mt-3 text-3xl sm:text-4xl">
-                Analysis first, then the system.
+                Design and build, end to end.
               </h2>
             </div>
             <p className="max-w-md text-[1.0625rem] text-muted-foreground lg:pb-1.5 lg:text-right">
-              We are brought in when a process has outgrown the way it is
-              recorded — records spread across ledgers, folders and spreadsheets.
+              Some clients need a website that finally does them justice. Others
+              need software that replaces a pile of spreadsheets. Often both.
             </p>
           </Reveal>
 
@@ -106,8 +107,8 @@ export default function AboutPage() {
                   Four kinds of client.
                 </h2>
                 <p className="mt-4 text-muted-foreground">
-                  Different mandates, the same underlying need: records that can
-                  be trusted and reported on.
+                  A shop and a ministry want different things. Both want
+                  something that works and that they can keep running.
                 </p>
               </Reveal>
             </div>
@@ -125,15 +126,15 @@ export default function AboutPage() {
             {[
               {
                 label: "Mission",
-                body: "Information systems institutions can rely on and operate themselves.",
+                body: "Build technology organisations can rely on — and run themselves.",
               },
               {
                 label: "Vision",
-                body: "Public services running on systems designed, built and maintained locally.",
+                body: "A region where good software is designed and built locally.",
               },
               {
                 label: "Goal",
-                body: "Close the distance between what an organisation needs and what technology delivers.",
+                body: "Close the gap between what an organisation needs and what it actually gets.",
               },
             ].map((block, i) => (
               <Reveal
@@ -158,12 +159,12 @@ export default function AboutPage() {
             <div>
               <Eyebrow>How we work</Eyebrow>
               <h2 className="display mt-3 text-3xl sm:text-4xl">
-                Six stages, each with something you sign off.
+                How a project runs.
               </h2>
             </div>
             <p className="max-w-md text-[1.0625rem] text-muted-foreground lg:pb-1.5 lg:text-right">
-              Progress is an artefact you can review, not a percentage in a
-              status report.
+              Every stage ends in something you can look at and approve, so you
+              always know where the project is.
             </p>
           </Reveal>
           <ProcessTrack />
@@ -178,7 +179,7 @@ export default function AboutPage() {
               <Reveal>
                 <Eyebrow>Values</Eyebrow>
                 <h2 className="display mt-3 text-3xl sm:text-4xl">
-                  What we hold ourselves to.
+                  How we work.
                 </h2>
                 <div className="mt-6">
                   <ArrowLink href="/work">See it in our work</ArrowLink>
@@ -214,7 +215,7 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      <ClientLogos />
+      <Partners />
       <CTABand />
     </>
   )

@@ -2,16 +2,16 @@ import type { IconName } from "@/components/icon"
 
 /**
  * Single source of truth for verifiable company facts.
- * Nothing in this file may be invented. If a fact is unknown, leave it out —
- * the components are written to render gracefully when a field is absent.
+ * Nothing here may be invented. If a fact is unknown, leave it out — the
+ * components render gracefully when a field is absent.
  */
 
 export const company = {
   name: "Casritek",
   legalName: "Casritek ICT Solutions & Consultancy",
-  tagline: "ICT Solutions & Consultancy",
+  tagline: "ICT Solutions, Software & Digital Agency",
   positioning:
-    "We design, build and support the information systems that public institutions and organisations run on.",
+    "We design and build websites, software and systems that help organisations work better.",
   location: {
     city: "Kismayo",
     country: "Somalia",
@@ -37,27 +37,27 @@ export const values = [
   {
     name: "Innovation",
     icon: "innovation",
-    body: "The simplest system that solves the real problem — not the most fashionable one.",
+    body: "We pick the simplest thing that solves the problem, not the trendiest.",
   },
   {
     name: "Integrity",
     icon: "integrity",
-    body: "We say what a project will take up front, and again if the answer changes.",
+    body: "We tell you what a project will take up front, and again if that changes.",
   },
   {
     name: "Excellence",
     icon: "excellence",
-    body: "Systems holding cases and records are held to a higher standard. We build them that way.",
+    body: "Details matter — in how a site looks and in how a system holds up.",
   },
   {
     name: "Reliability",
     icon: "reliability",
-    body: "It has to work on the network that is actually available, for the staff who are actually there.",
+    body: "It has to work on real networks, on real devices, for real people.",
   },
   {
     name: "Accountability",
     icon: "accountability",
-    body: "We stay responsible after handover — training, documentation, support.",
+    body: "We stay involved after launch. Training, support, and a proper handover.",
   },
 ] as const satisfies readonly {
   name: string
@@ -67,24 +67,24 @@ export const values = [
 
 export const audiences = [
   {
-    icon: "government",
-    title: "Government institutions",
-    body: "Ministries and public bodies with records that carry legal weight.",
+    icon: "business",
+    title: "Businesses & SMEs",
+    body: "Companies that need a website that sells, or software that saves time.",
   },
   {
     icon: "ngo",
     title: "NGOs & development organisations",
-    body: "Programme planning, reporting and accountability to funders.",
+    body: "Planning, reporting and the tools programme teams work in every day.",
+  },
+  {
+    icon: "government",
+    title: "Government & public institutions",
+    body: "Ministries and agencies with records and processes that have to be right.",
   },
   {
     icon: "education",
     title: "Educational institutions",
-    body: "Student, staff and academic record management.",
-  },
-  {
-    icon: "business",
-    title: "Private businesses",
-    body: "Accounting, inventory and day-to-day operations.",
+    body: "Schools and academies managing students, staff and results.",
   },
 ] as const satisfies readonly {
   icon: IconName
@@ -95,24 +95,24 @@ export const audiences = [
 /** Short capability summary used on the About page. */
 export const capabilities = [
   {
-    icon: "software",
-    title: "Digital systems",
-    body: "Case management, records, planning and reporting built to the workflow.",
-  },
-  {
-    icon: "consultancy",
-    title: "ICT consultancy",
-    body: "Independent assessment of a system, a proposal or a plan.",
-  },
-  {
     icon: "website",
-    title: "Institutional websites",
-    body: "Public-facing presence your own team can maintain.",
+    title: "Websites",
+    body: "Modern, fast sites that make an organisation look as good as it is.",
+  },
+  {
+    icon: "software",
+    title: "Custom software",
+    body: "Built around how your team actually works, not the other way round.",
+  },
+  {
+    icon: "mis",
+    title: "Web apps & systems",
+    body: "Internal platforms, management systems and the tools behind the scenes.",
   },
   {
     icon: "training",
-    title: "Training & support",
-    body: "Staff trained to operate and administer what we build.",
+    title: "Support & training",
+    body: "We hand over properly, and stay reachable afterwards.",
   },
 ] as const satisfies readonly {
   icon: IconName

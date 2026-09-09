@@ -334,7 +334,7 @@ export default async function CaseStudyPage({
 
       <CTABand
         title="Starting something similar?"
-        lede="If you are planning a system like this one, we can tell you what it realistically takes — scope, sequence and the decisions that matter early."
+        lede="If you want something along these lines, we can tell you what it would take — scope, timing and the decisions worth making early."
       />
     </>
   )

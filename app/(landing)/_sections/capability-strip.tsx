@@ -7,19 +7,19 @@ import { CapabilityList } from "@/components/blocks/capability-list"
  */
 const points = [
   {
-    icon: "government" as const,
-    title: "Public-sector delivery",
-    body: "Operational systems built and handed over for a ministry and a correctional facility.",
+    icon: "website" as const,
+    title: "Design and engineering",
+    body: "The site that wins the attention, and the system that runs behind it. We do both.",
   },
   {
     icon: "analysis" as const,
-    title: "Analysis before code",
-    body: "Every engagement starts by documenting the process as it is actually performed.",
+    title: "Built around your work",
+    body: "We start by understanding the job, then build software that fits it.",
   },
   {
     icon: "training" as const,
-    title: "Capability that stays",
-    body: "Client staff trained to operate and administer what we build.",
+    title: "We stay after launch",
+    body: "Training, support and a proper handover, so your team can run it.",
   },
 ]
 

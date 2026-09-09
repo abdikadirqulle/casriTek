@@ -198,8 +198,8 @@ export function ContactForm() {
       </div>
 
       <Field
-        label="Tell us what you're building"
-        hint="What the process looks like today, where it breaks, and what you need it to do."
+        label="What do you need?"
+        hint="What you have now, what you want, and roughly when you need it."
         error={errors.message?.message}
         required
       >

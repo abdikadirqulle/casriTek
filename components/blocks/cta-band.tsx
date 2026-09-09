@@ -5,8 +5,8 @@ import { Reveal } from "@/components/reveal"
 import { company } from "@/content/company"
 
 export function CTABand({
-  title = "Tell us what you're building.",
-  lede = "A broken process, a system that needs replacing, or a proposal you need an independent view on. One or two sentences is enough to start.",
+  title = "Let's build something.",
+  lede = "A new website, software for your team, or something you're still working out. Tell us what you need — a sentence or two is enough.",
 }: {
   title?: string
   lede?: string

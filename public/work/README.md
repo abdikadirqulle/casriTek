@@ -12,7 +12,7 @@ share image. No second screenshot is needed anywhere.
 Projects without a cover render a generated schematic instead and still look
 finished, so there is no rush and no gap.
 
-**Progress: 10 of 12 covers supplied.**
+**Progress: 11 of 12 covers supplied.**
 
 ## How to add one
 
@@ -54,17 +54,17 @@ That reads as a security position, which is what it is.
 
 | Project | Save as | Suggested screenshot |
 |---|---|---|
-| Annual Planning and Activities Management System ⭐ | `public/work/apams/cover.png` | the main dashboard or primary working screen |
-| Trackly | `public/work/trackly/cover.png` | the dashboard or the main working screen |
+| Trackly | `public/work/trackly/cover.png` | undefined |
 
 ⭐ = appears on the home page, so these carry the most visual weight.
 
 ## Covers already in place
 
+- Annual Planning and Activities Management System — `public/work/apams/cover.png`
 - Prison Management System — `public/work/kismayo-prison/cover.png`
 - NGO Registration Portal — `public/work/ngo-registration-system/cover.png`
 - MaragCloud — `public/work/maragcloud/cover.png`
-- Blue Plastic — `public/work/blue-plastic/cover.png`
+- Blue Plastic Center — `public/work/blue-plastic/cover.png`
 - FixSnap — `public/work/fixsnap/cover.png`
 - Official Website — `public/work/mojca-website/cover.png`
 - Official Website — `public/work/moifar-website/cover.png`
@@ -80,7 +80,68 @@ Nothing on the site states a statistic, outcome, date, technology, client name,
 testimonial or URL that was not supplied — where a fact is unknown the section is
 left out rather than filled. These are the gaps; none of them block anything.
 
-### Institutional systems
+### Websites & Digital Experiences
+
+**Blue Plastic Center**
+
+- [ ] CONFIRM: I have described this as a website plus the staff platform behind it, based on the storefront cover and its Staff sign-in. Tell me if the balance is wrong.
+- [ ] Year delivered
+- [ ] Technology stack
+
+**Official Website**
+
+- [ ] Live URL
+- [ ] Year delivered
+- [ ] Technology stack / CMS
+- [ ] A cover image: the home page
+
+**Official Website**
+
+- [ ] Live URL
+- [ ] Year delivered
+- [ ] Technology stack / CMS
+- [ ] A cover image: the home page
+
+**Agan Place Hotel**
+
+- [ ] Live URL, if there is one
+- [ ] Year delivered
+
+**BBC Materials**
+
+- [ ] CONFIRM: the cover brands this as BBC Materials / Brothers Business Commercial, while the brief called it BBS Company. I have followed the screenshot — tell me which name to publish.
+- [ ] Live URL, if there is one
+- [ ] Year delivered
+
+**Noya SPA**
+
+- [ ] Live URL, if there is one
+- [ ] Year delivered
+
+### Software & Digital Products
+
+**MaragCloud**
+
+- [ ] Year delivered
+- [ ] Technology stack
+- [ ] Public URL, if there is one
+- [ ] A cover image: the dashboard or document register
+
+**Trackly**
+
+- [ ] Year delivered
+- [ ] Technology stack and platforms (iOS / Android / web)
+- [ ] App store or public URL, if there is one
+- [ ] A cover image: the best representative product screen
+
+**FixSnap**
+
+- [ ] CONFIRM: the brief described FixSnap as an internal employee application, but the supplied cover is a public consumer marketplace. This entry now follows the screenshot — tell me if that is wrong.
+- [ ] Year delivered
+- [ ] Technology stack and platforms
+- [ ] App store links, if they may be published
+
+### Business & Institutional Systems
 
 **Annual Planning and Activities Management System**
 
@@ -102,69 +163,6 @@ left out rather than filled. These are the gaps; none of them block anything.
 - [ ] Year delivered
 - [ ] Technology stack
 - [ ] Live URL, if the portal is public
-
-### Digital products
-
-**MaragCloud**
-
-- [ ] Year delivered
-- [ ] Technology stack
-- [ ] Public URL, if there is one
-- [ ] A cover image: the dashboard or document register
-
-**Blue Plastic**
-
-- [ ] CONFIRM: the supplied cover is the public storefront for Blue Plastic Center, not the accounting platform described in the brief. Happy to keep it, or swap it for a dashboard screen.
-- [ ] Year delivered
-- [ ] Technology stack
-
-**Trackly**
-
-- [ ] Year delivered
-- [ ] Technology stack and platforms (iOS / Android / web)
-- [ ] App store or public URL, if there is one
-- [ ] A cover image: the best representative product screen
-
-**FixSnap**
-
-- [ ] CONFIRM: the brief described FixSnap as an internal employee application, but the supplied cover is a public consumer marketplace. This entry now follows the screenshot — tell me if that is wrong.
-- [ ] Year delivered
-- [ ] Technology stack and platforms
-- [ ] App store links, if they may be published
-
-### Government & institutional websites
-
-**Official Website**
-
-- [ ] Live URL
-- [ ] Year delivered
-- [ ] Technology stack / CMS
-- [ ] A cover image: the home page
-
-**Official Website**
-
-- [ ] Live URL
-- [ ] Year delivered
-- [ ] Technology stack / CMS
-- [ ] A cover image: the home page
-
-### Additional client work
-
-**Agan Place Hotel**
-
-- [ ] Live URL, if there is one
-- [ ] Year delivered
-
-**BBC Materials**
-
-- [ ] CONFIRM: the cover brands this as BBC Materials / Brothers Business Commercial, while the brief called it BBS Company. I have followed the screenshot — tell me which name to publish.
-- [ ] Live URL, if there is one
-- [ ] Year delivered
-
-**Noya SPA**
-
-- [ ] Live URL, if there is one
-- [ ] Year delivered
 
 ---
 

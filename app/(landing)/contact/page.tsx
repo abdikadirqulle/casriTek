@@ -9,12 +9,12 @@ import { company } from "@/content/company"
 export const metadata: Metadata = {
   title: "Start a Project",
   description:
-    "Tell us what you're building. Casritek works with government institutions, NGOs, development organisations and businesses.",
+    "Tell us what you need. Casritek builds websites, software and systems for businesses, NGOs and government institutions.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Start a Project · Casritek",
     description:
-      "Tell us what you are building. Casritek works with government institutions, NGOs, development organisations and businesses.",
+      "Tell us what you need. Casritek builds websites, software and systems for businesses, NGOs and government institutions.",
     url: "/contact",
   },
 }
@@ -49,7 +49,7 @@ const directContact: {
 
 const expectations = [
   "We read every enquiry ourselves — no sales queue.",
-  "You get an honest view on whether we're the right fit.",
+  "You get an honest answer on whether we're the right fit.",
   "If it fits, a short call to understand the process.",
   "No commitment until scope is agreed in writing.",
 ]
@@ -64,11 +64,11 @@ export default function ContactPage() {
               <Reveal>
                 <Eyebrow>Start a project</Eyebrow>
                 <h1 className="display mt-4 text-[2.5rem] sm:text-5xl lg:text-6xl">
-                  Tell us what you&apos;re building.
+                  Tell us what you need.
                 </h1>
                 <p className="mt-5 max-w-lg text-lg text-muted-foreground">
-                  A broken process, a system that needs replacing, or a proposal
-                  you need an independent view on. A sentence or two is enough.
+                  A new website, software for your team, or something you&apos;re
+                  still figuring out. A sentence or two is enough to start.
                 </p>
               </Reveal>
             </div>

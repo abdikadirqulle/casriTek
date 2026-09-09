@@ -20,16 +20,14 @@
  * all that is required for it to appear.
  */
 
-export type WorkGroup =
-  | "institutional-systems"
-  | "digital-products"
-  | "websites"
-  | "client-work"
+export type WorkGroup = "websites" | "products" | "systems"
 
 export type CaseStudy = {
   slug: string
   title: string
   client: string
+  /** Abbreviated client name for compact cards, where the full name would wrap. */
+  clientShort?: string
   group: WorkGroup
   /** One or two factual sentences. No metrics, no outcomes. */
   summary: string
@@ -48,6 +46,8 @@ export type CaseStudy = {
   services?: string[]
   technology?: string[]
   outcome?: string
+  /** Position within its group on /work (lower first). */
+  rank?: number
   /** Shown in Selected Work on the home page. */
   featured?: boolean
   /** Rank within the featured set (lower first). */
@@ -69,13 +69,14 @@ export const work: CaseStudy[] = [
   // ── Institutional systems ────────────────────────────────────────────────
   {
     slug: "apams",
-    title: "Annual Planning and Activities Management System",
-    client: "APAMS",
-    group: "institutional-systems",
-    category: "Management Information System",
-    plate: "planning",
+    rank: 1,
     featured: true,
     featuredRank: 5,
+    title: "Annual Planning and Activities Management System",
+    client: "APAMS",
+    group: "systems",
+    category: "Management Information System",
+    plate: "planning",
     summary:
       "A digital management system supporting institutional annual planning and activity management.",
     description:
@@ -102,14 +103,13 @@ export const work: CaseStudy[] = [
   },
   {
     slug: "kismayo-prison",
+    rank: 3,
     title: "Prison Management System",
     client: "Central Prison Kismayo",
-    group: "institutional-systems",
+    group: "systems",
     category: "Custodial Information System",
     sector: "Government",
     plate: "custody",
-    featured: true,
-    featuredRank: 2,
     internalSystem: true,
     summary:
       "A prison management system developed for the Central Prison in Kismayo.",
@@ -133,14 +133,14 @@ export const work: CaseStudy[] = [
   },
   {
     slug: "ngo-registration-system",
+    rank: 2,
     title: "NGO Registration Portal",
     client: "Ministry of Planning, Investment and International Cooperation — Jubaland",
-    group: "institutional-systems",
+    clientShort: "MoPIIC — Jubaland",
+    group: "systems",
     category: "Government Portal",
     sector: "Government",
     plate: "records",
-    featured: true,
-    featuredRank: 1,
     summary:
       "The official portal for NGO registration, verification and compliance management under the Ministry of Planning, Investment and International Cooperation.",
     description:
@@ -168,13 +168,14 @@ export const work: CaseStudy[] = [
   // ── Digital products ─────────────────────────────────────────────────────
   {
     slug: "maragcloud",
+    rank: 1,
+    featured: true,
+    featuredRank: 6,
     title: "MaragCloud",
     client: "MaragCloud",
-    group: "digital-products",
+    group: "products",
     category: "Notary Management System",
     plate: "records",
-    featured: true,
-    featuredRank: 3,
     summary:
       "A modern notary management system that digitises and organises notary office operations.",
     description:
@@ -202,15 +203,18 @@ export const work: CaseStudy[] = [
   },
   {
     slug: "blue-plastic",
-    title: "Blue Plastic",
-    client: "Blue Plastic",
-    group: "digital-products",
-    category: "Business & Accounting Platform",
+    rank: 1,
+    featured: true,
+    featuredRank: 1,
+    title: "Blue Plastic Center",
+    client: "Blue Plastic Center",
+    group: "websites",
+    category: "Website & Business Platform",
     plate: "ledger",
     summary:
-      "A comprehensive business and accounting management platform covering the full commercial cycle.",
+      "A website and business platform for a plastics supply and distribution company — a public storefront out front, and the accounting and stock system behind it.",
     description:
-      "Built along the lines of a professional accounting system: accounting, sales, purchasing, inventory, banking and the general ledger held together with reporting across multiple business operations. A demonstration of Casritek working on genuinely complex business systems and accounting workflows.",
+      "Customers see the products, grades and stock; staff sign in to the platform that runs the business. Accounting, sales, purchasing, inventory and banking sit behind one login, reported across the whole operation.",
     capabilities: [
       "Accounting",
       "Sales",
@@ -222,21 +226,22 @@ export const work: CaseStudy[] = [
       "Multi-company operations",
     ],
     services: [
-      "systems-analysis",
+      "website-development",
       "custom-software",
       "management-information-systems",
     ],
     needs: [
-      "CONFIRM: the supplied cover is the public storefront for Blue Plastic Center, not the accounting platform described in the brief. Happy to keep it, or swap it for a dashboard screen.",
+      "CONFIRM: I have described this as a website plus the staff platform behind it, based on the storefront cover and its Staff sign-in. Tell me if the balance is wrong.",
       "Year delivered",
       "Technology stack",
     ],
   },
   {
     slug: "trackly",
+    rank: 2,
     title: "Trackly",
     client: "Trackly",
-    group: "digital-products",
+    group: "products",
     category: "Personal Performance Application",
     plate: "product",
     summary:
@@ -261,9 +266,10 @@ export const work: CaseStudy[] = [
   },
   {
     slug: "fixsnap",
+    rank: 3,
     title: "FixSnap",
     client: "FixSnap",
-    group: "digital-products",
+    group: "products",
     category: "Marketplace Application",
     sector: "Home services",
     plate: "product",
@@ -289,14 +295,14 @@ export const work: CaseStudy[] = [
   // ── Government & institutional websites ──────────────────────────────────
   {
     slug: "mojca-website",
+    rank: 5,
     title: "Official Website",
     client: "Ministry of Justice and Constitutional Affairs — Jubaland",
+    clientShort: "MOJCA — Jubaland",
     group: "websites",
     category: "Institutional Website",
     sector: "Government",
     plate: "civic",
-    featured: true,
-    featuredRank: 4,
     summary:
       "Official website work for the Ministry of Justice and Constitutional Affairs.",
     description:
@@ -311,8 +317,10 @@ export const work: CaseStudy[] = [
   },
   {
     slug: "moifar-website",
+    rank: 6,
     title: "Official Website",
     client: "Ministry of Interior, Federal Affairs and Reconciliation — Jubaland",
+    clientShort: "MOIFAR — Jubaland",
     group: "websites",
     category: "Institutional Website",
     sector: "Government",
@@ -333,9 +341,12 @@ export const work: CaseStudy[] = [
   // ── Additional client work ───────────────────────────────────────────────
   {
     slug: "agan-hotel",
+    rank: 3,
+    featured: true,
+    featuredRank: 3,
     title: "Agan Place Hotel",
     client: "Agan Place Hotel",
-    group: "client-work",
+    group: "websites",
     category: "Hospitality Website",
     sector: "Hospitality",
     plate: "product",
@@ -346,9 +357,12 @@ export const work: CaseStudy[] = [
   },
   {
     slug: "bbs-company",
+    rank: 2,
+    featured: true,
+    featuredRank: 2,
     title: "BBC Materials",
     client: "Brothers Business Commercial",
-    group: "client-work",
+    group: "websites",
     category: "Business Website",
     sector: "Construction supply",
     plate: "product",
@@ -363,9 +377,12 @@ export const work: CaseStudy[] = [
   },
   {
     slug: "noya-spa",
+    rank: 4,
+    featured: true,
+    featuredRank: 4,
     title: "Noya SPA",
     client: "Noya SPA",
-    group: "client-work",
+    group: "websites",
     category: "Bilingual Booking Website",
     sector: "Beauty & wellness",
     plate: "product",
@@ -377,37 +394,30 @@ export const work: CaseStudy[] = [
 ]
 
 export const groupLabels: Record<WorkGroup, { title: string; lede: string }> = {
-  "institutional-systems": {
-    title: "Institutional systems",
-    lede: "Systems built for public institutions, where records are administratively significant and the workflow is specific to the organisation.",
-  },
-  "digital-products": {
-    title: "Digital products",
-    lede: "Products built around a specialised industry workflow, from notary operations and accounting to personal performance.",
-  },
   websites: {
-    title: "Government & institutional websites",
-    lede: "Public-facing digital presence for ministries and institutions.",
+    title: "Websites & Digital Experiences",
+    lede: "Sites for businesses, hotels, suppliers and ministries — built to look good and load fast.",
   },
-  "client-work": {
-    title: "Additional client work",
-    lede: "Further projects delivered for commercial clients.",
+  products: {
+    title: "Software & Digital Products",
+    lede: "Products we've designed and built end to end, for a specific industry or a specific job.",
+  },
+  systems: {
+    title: "Business & Institutional Systems",
+    lede: "Planning, registration and record systems for organisations that need them to be right.",
   },
 }
 
-export const groupOrder: WorkGroup[] = [
-  "institutional-systems",
-  "digital-products",
-  "websites",
-  "client-work",
-]
+export const groupOrder: WorkGroup[] = ["websites", "products", "systems"]
 
 export const featuredWork = work
   .filter((w) => w.featured)
   .sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99))
 
 export function workByGroup(group: WorkGroup) {
-  return work.filter((w) => w.group === group)
+  return work
+    .filter((w) => w.group === group)
+    .sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99))
 }
 
 export function getCaseStudy(slug: string) {
