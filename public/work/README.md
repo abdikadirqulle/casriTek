@@ -1,326 +1,181 @@
 <!-- GENERATED FILE — do not edit by hand.
      Run `npm run work:guide` to regenerate from content/work.ts. -->
 
-# Project screenshot upload guide
+# Project images
 
-Drop correctly named image files into the folders below and the site picks them
-up automatically — no code change needed. Nothing is required: any project with
-no images renders a clean schematic plate instead of a screenshot, and any
-missing section is omitted rather than left blank.
+**One image per project. That is the whole ask.**
 
-## How it works
+Save it as `cover.png` in that project's folder and the site does the rest — it
+becomes the home-page card, the `/work` card, the case-study hero and the social
+share image. No second screenshot is needed anywhere.
 
-1. Take the screenshot.
-2. Rename it **exactly** as listed (lowercase, with the hyphen, `.png` or `.jpg`).
-3. Put it in that project's folder under `public/work/<slug>/`.
-4. Tell me to integrate — I'll verify each one renders correctly.
+Projects without a cover render a generated schematic instead and still look
+finished, so there is no rush and no gap.
 
-## Filenames the site looks for
+**Progress: 10 of 12 covers supplied.**
 
-| Filename | What it should show | Recommended size | Where it appears |
-|---|---|---|---|
-| `cover.png` | The single most representative screen. Used as the card image on /work and (for featured projects) on the home page. | 16:10 — 1600×1000 recommended | Home page card + /work card + social share image |
-| `hero.png` | The lead screen at the top of the case-study page. Can be the same shot as cover.png if you only have one. | 16:9 — 1920×1080 recommended | Top of /work/<slug> |
-| `dashboard.png` | The main dashboard or primary working interface. | 16:10 or 16:9 — at least 1600px wide | Case-study gallery (or the lead image if there is no hero.png) |
-| `screen-01.png` | A core workflow screen — the thing users do most often. | at least 1600px wide | Case-study gallery |
-| `screen-02.png` | A list, register or search view. | at least 1600px wide | Case-study gallery |
-| `screen-03.png` | A report, export or detail view. | at least 1600px wide | Case-study gallery |
-| `mobile-01.png` | Mobile view, where the product has one. | 9:19.5 — 1170×2532 recommended | Case-study gallery |
-| `logo.png` | Product or client logo, only where you have the right to publish it. | transparent PNG, at least 400px wide | Not yet rendered — reserved |
+## How to add one
 
-Also accepted: `screen-04`, `screen-05`, `screen-06`, `mobile-02`, `mobile-03`.
-Any of `.png`, `.jpg`, `.webp` or `.avif` works — `.png` is best for UI screenshots.
+1. Take one screenshot of the project.
+2. Name it exactly `cover.png` (`.jpg` and `.webp` also work).
+3. Drop it in `public/work/<slug>/`.
+4. Tell me, and I'll check each one renders correctly.
 
-## Before you screenshot
+**Recommended:** roughly 16:10, at least 1600px wide, browser zoom at 100%.
+Anything close works — the site frames it for you, so there's no need to include
+the address bar or crop precisely.
 
-- **Redact real data.** Use a demo or seed dataset wherever a screen shows real
-  names, case numbers, inmate records or client details.
-- Capture at a **desktop width of 1600px or wider**, browser zoom at 100%.
-- Full-window captures are fine — the site draws its own browser chrome around
-  them, so you do not need to include the address bar.
+## Choosing the screenshot
 
-## Priority order
+| Project type | Use |
+|---|---|
+| Websites | The home page, captured from the top |
+| Web applications | The dashboard or main working screen |
+| Secure institutional systems | **The login screen** — or any other non-sensitive screen |
+| Mobile products | The best representative product screen |
+| No usable image | Leave it — the schematic stays |
 
-These are the projects doing the most work on the site. Screenshots for these
-change the most:
+### Secure systems
 
-1. **Annual Planning and Activities Management System** — `public/work/apams/` — appears on the home page
-2. **Prison Management System** — `public/work/kismayo-prison/` — appears on the home page
-3. **MaragCloud** — `public/work/maragcloud/` — appears on the home page
-4. **Trackly** — `public/work/trackly/` — appears on the home page
-5. **Official Website** — `public/work/mojca-website/` — appears on the home page
+For internal institutional systems a login screen is the right choice, not a
+compromise. Never capture real records, personal data, live internal dashboards,
+or anything showing credentials.
+
+Those projects are marked `internalSystem` in `content/work.ts`, and their case
+study states plainly:
+
+> **Internal system.** Interface details are not publicly displayed.
+
+That reads as a security position, which is what it is.
 
 ---
 
-# Per-project checklist
+## Covers still to add
 
-## Institutional systems
+| Project | Save as | Suggested screenshot |
+|---|---|---|
+| Annual Planning and Activities Management System ⭐ | `public/work/apams/cover.png` | the main dashboard or primary working screen |
+| Trackly | `public/work/trackly/cover.png` | the dashboard or the main working screen |
 
-### Annual Planning and Activities Management System
+⭐ = appears on the home page, so these carry the most visual weight.
 
-**Folder:** `public/work/apams/`  ·  **shown on the home page**
+## Covers already in place
 
-Still needed:
+- Prison Management System — `public/work/kismayo-prison/cover.png`
+- NGO Registration Portal — `public/work/ngo-registration-system/cover.png`
+- MaragCloud — `public/work/maragcloud/cover.png`
+- Blue Plastic — `public/work/blue-plastic/cover.png`
+- FixSnap — `public/work/fixsnap/cover.png`
+- Official Website — `public/work/mojca-website/cover.png`
+- Official Website — `public/work/moifar-website/cover.png`
+- Agan Place Hotel — `public/work/agan-hotel/cover.png`
+- BBC Materials — `public/work/bbs-company/cover.png`
+- Noya SPA — `public/work/noya-spa/cover.png`
 
-- [ ] `cover.png` — The single most representative screen. Used as the card image on /work and (for featured projects) on the home page.
-- [ ] `hero.png` — The lead screen at the top of the case-study page. Can be the same shot as cover.png if you only have one.
-- [ ] `dashboard.png` — The main dashboard or primary working interface.
-- [ ] `screen-01.png` — A core workflow screen — the thing users do most often.
-- [ ] `screen-02.png` — A list, register or search view.
-- [ ] `screen-03.png` — A report, export or detail view.
+---
 
-**Facts I still need from you** (these are left out of the site entirely until you confirm them — nothing is guessed):
+## Facts still outstanding
+
+Nothing on the site states a statistic, outcome, date, technology, client name,
+testimonial or URL that was not supplied — where a fact is unknown the section is
+left out rather than filled. These are the gaps; none of them block anything.
+
+### Institutional systems
+
+**Annual Planning and Activities Management System**
 
 - [ ] Client / institution name, if it may be published
 - [ ] Year delivered
 - [ ] Technology stack
-- [ ] Screenshots: dashboard, plan view, activity view, reporting
+- [ ] A cover image: the annual plan view or main dashboard
 - [ ] Anything verifiable about who uses it today
+- [ ] Whether this should be marked an internal system like Kismayo Prison
 
-
-### Prison Management System
-
-**Folder:** `public/work/kismayo-prison/`  ·  **shown on the home page**
-
-> Screens for this system are currently marked as **not published** —
-> the case study shows a "walkthrough available on request" note instead
-> of a gallery. If redacted screenshots may be published, add them here
-> and tell me to remove that flag.
-
-Still needed:
-
-- [ ] `cover.png` — The single most representative screen. Used as the card image on /work and (for featured projects) on the home page.
-- [ ] `hero.png` — The lead screen at the top of the case-study page. Can be the same shot as cover.png if you only have one.
-- [ ] `dashboard.png` — The main dashboard or primary working interface.
-- [ ] `screen-01.png` — A core workflow screen — the thing users do most often.
-- [ ] `screen-02.png` — A list, register or search view.
-- [ ] `screen-03.png` — A report, export or detail view.
-
-**Facts I still need from you** (these are left out of the site entirely until you confirm them — nothing is guessed):
+**Prison Management System**
 
 - [ ] Year delivered
 - [ ] Technology stack
-- [ ] Confirmation of whether any redacted screens may be published
 - [ ] Anything verifiable about current operational use
 
+**NGO Registration Portal**
 
-### NGO Registration System
-
-**Folder:** `public/work/ngo-registration-system/`
-
-Still needed:
-
-- [ ] `cover.png` — The single most representative screen. Used as the card image on /work and (for featured projects) on the home page.
-- [ ] `hero.png` — The lead screen at the top of the case-study page. Can be the same shot as cover.png if you only have one.
-- [ ] `dashboard.png` — The main dashboard or primary working interface.
-- [ ] `screen-01.png` — A core workflow screen — the thing users do most often.
-- [ ] `screen-02.png` — A list, register or search view.
-- [ ] `screen-03.png` — A report, export or detail view.
-
-**Facts I still need from you** (these are left out of the site entirely until you confirm them — nothing is guessed):
-
-- [ ] Commissioning institution, if it may be published
 - [ ] Year delivered
 - [ ] Technology stack
-- [ ] Which registration workflow stages the system actually covers
-- [ ] Screenshots: dashboard, registration form, register/list view
+- [ ] Live URL, if the portal is public
 
+### Digital products
 
-## Digital products
-
-### MaragCloud
-
-**Folder:** `public/work/maragcloud/`  ·  **shown on the home page**
-
-Still needed:
-
-- [ ] `cover.png` — The single most representative screen. Used as the card image on /work and (for featured projects) on the home page.
-- [ ] `hero.png` — The lead screen at the top of the case-study page. Can be the same shot as cover.png if you only have one.
-- [ ] `dashboard.png` — The main dashboard or primary working interface.
-- [ ] `screen-01.png` — A core workflow screen — the thing users do most often.
-- [ ] `screen-02.png` — A list, register or search view.
-- [ ] `screen-03.png` — A report, export or detail view.
-- [ ] `mobile-01.png` — Mobile view, where the product has one.
-
-**Facts I still need from you** (these are left out of the site entirely until you confirm them — nothing is guessed):
+**MaragCloud**
 
 - [ ] Year delivered
 - [ ] Technology stack
 - [ ] Public URL, if there is one
-- [ ] Screenshots: dashboard, document register, client record, a report
+- [ ] A cover image: the dashboard or document register
 
+**Blue Plastic**
 
-### Blue Plastic
-
-**Folder:** `public/work/blue-plastic/`
-
-Still needed:
-
-- [ ] `cover.png` — The single most representative screen. Used as the card image on /work and (for featured projects) on the home page.
-- [ ] `hero.png` — The lead screen at the top of the case-study page. Can be the same shot as cover.png if you only have one.
-- [ ] `dashboard.png` — The main dashboard or primary working interface.
-- [ ] `screen-01.png` — A core workflow screen — the thing users do most often.
-- [ ] `screen-02.png` — A list, register or search view.
-- [ ] `screen-03.png` — A report, export or detail view.
-- [ ] `mobile-01.png` — Mobile view, where the product has one.
-
-**Facts I still need from you** (these are left out of the site entirely until you confirm them — nothing is guessed):
-
+- [ ] CONFIRM: the supplied cover is the public storefront for Blue Plastic Center, not the accounting platform described in the brief. Happy to keep it, or swap it for a dashboard screen.
 - [ ] Year delivered
 - [ ] Technology stack
-- [ ] Screenshots: dashboard, an invoice or sales screen, inventory, a financial report
 
-
-### Trackly
-
-**Folder:** `public/work/trackly/`  ·  **shown on the home page**
-
-Still needed:
-
-- [ ] `cover.png` — The single most representative screen. Used as the card image on /work and (for featured projects) on the home page.
-- [ ] `hero.png` — The lead screen at the top of the case-study page. Can be the same shot as cover.png if you only have one.
-- [ ] `dashboard.png` — The main dashboard or primary working interface.
-- [ ] `screen-01.png` — A core workflow screen — the thing users do most often.
-- [ ] `screen-02.png` — A list, register or search view.
-- [ ] `screen-03.png` — A report, export or detail view.
-- [ ] `mobile-01.png` — Mobile view, where the product has one.
-
-**Facts I still need from you** (these are left out of the site entirely until you confirm them — nothing is guessed):
+**Trackly**
 
 - [ ] Year delivered
 - [ ] Technology stack and platforms (iOS / Android / web)
 - [ ] App store or public URL, if there is one
-- [ ] Screenshots: mobile home, a tracker, day plan, a report or dashboard
+- [ ] A cover image: the best representative product screen
 
+**FixSnap**
 
-### FIXSNAP
-
-**Folder:** `public/work/fixsnap/`
-
-Still needed:
-
-- [ ] `cover.png` — The single most representative screen. Used as the card image on /work and (for featured projects) on the home page.
-- [ ] `hero.png` — The lead screen at the top of the case-study page. Can be the same shot as cover.png if you only have one.
-- [ ] `dashboard.png` — The main dashboard or primary working interface.
-- [ ] `screen-01.png` — A core workflow screen — the thing users do most often.
-- [ ] `screen-02.png` — A list, register or search view.
-- [ ] `screen-03.png` — A report, export or detail view.
-- [ ] `mobile-01.png` — Mobile view, where the product has one.
-
-**Facts I still need from you** (these are left out of the site entirely until you confirm them — nothing is guessed):
-
-- [ ] What employees actually use FIXSNAP to do — this entry stays deliberately thin until that is confirmed
-- [ ] Client / organisation, if it may be published
+- [ ] CONFIRM: the brief described FixSnap as an internal employee application, but the supplied cover is a public consumer marketplace. This entry now follows the screenshot — tell me if that is wrong.
 - [ ] Year delivered
-- [ ] Technology stack and platform
-- [ ] Screenshots: main screen and one core task
+- [ ] Technology stack and platforms
+- [ ] App store links, if they may be published
 
+### Government & institutional websites
 
-## Government & institutional websites
-
-### Official Website
-
-**Folder:** `public/work/mojca-website/`  ·  **shown on the home page**
-
-Still needed:
-
-- [ ] `cover.png` — The single most representative screen. Used as the card image on /work and (for featured projects) on the home page.
-- [ ] `hero.png` — The lead screen at the top of the case-study page. Can be the same shot as cover.png if you only have one.
-- [ ] `screen-01.png` — A core workflow screen — the thing users do most often.
-- [ ] `screen-02.png` — A list, register or search view.
-
-**Facts I still need from you** (these are left out of the site entirely until you confirm them — nothing is guessed):
+**Official Website**
 
 - [ ] Live URL
 - [ ] Year delivered
 - [ ] Technology stack / CMS
-- [ ] Screenshots: home page, an interior content page, mobile view
+- [ ] A cover image: the home page
 
+**Official Website**
 
-### Official Website
-
-**Folder:** `public/work/moifar-website/`
-
-Still needed:
-
-- [ ] `cover.png` — The single most representative screen. Used as the card image on /work and (for featured projects) on the home page.
-- [ ] `hero.png` — The lead screen at the top of the case-study page. Can be the same shot as cover.png if you only have one.
-- [ ] `screen-01.png` — A core workflow screen — the thing users do most often.
-- [ ] `screen-02.png` — A list, register or search view.
-
-**Facts I still need from you** (these are left out of the site entirely until you confirm them — nothing is guessed):
-
-- [ ] How MOIFAR should be written out in full, if it may be published
 - [ ] Live URL
 - [ ] Year delivered
 - [ ] Technology stack / CMS
-- [ ] Screenshots: home page, an interior page
+- [ ] A cover image: the home page
 
+### Additional client work
 
-## Additional client work
+**Agan Place Hotel**
 
-### Agan Hotel
-
-**Folder:** `public/work/agan-hotel/`
-
-Still needed:
-
-- [ ] `cover.png` — The single most representative screen. Used as the card image on /work and (for featured projects) on the home page.
-- [ ] `hero.png` — The lead screen at the top of the case-study page. Can be the same shot as cover.png if you only have one.
-- [ ] `screen-01.png` — A core workflow screen — the thing users do most often.
-- [ ] `screen-02.png` — A list, register or search view.
-
-**Facts I still need from you** (these are left out of the site entirely until you confirm them — nothing is guessed):
-
-- [ ] What was actually delivered — website, booking experience, hospitality system, or something else. This entry stays uncategorised until confirmed.
 - [ ] Live URL, if there is one
 - [ ] Year delivered
-- [ ] Screenshots: whichever screens best represent the delivered work
 
+**BBC Materials**
 
-### BBS Company
-
-**Folder:** `public/work/bbs-company/`
-
-Still needed:
-
-- [ ] `cover.png` — The single most representative screen. Used as the card image on /work and (for featured projects) on the home page.
-- [ ] `hero.png` — The lead screen at the top of the case-study page. Can be the same shot as cover.png if you only have one.
-- [ ] `screen-01.png` — A core workflow screen — the thing users do most often.
-- [ ] `screen-02.png` — A list, register or search view.
-
-**Facts I still need from you** (these are left out of the site entirely until you confirm them — nothing is guessed):
-
-- [ ] What was actually delivered, and for which part of the business
+- [ ] CONFIRM: the cover brands this as BBC Materials / Brothers Business Commercial, while the brief called it BBS Company. I have followed the screenshot — tell me which name to publish.
 - [ ] Live URL, if there is one
 - [ ] Year delivered
-- [ ] Screenshots: whichever screens best represent the delivered work
 
+**Noya SPA**
 
-### Noya SPA
-
-**Folder:** `public/work/noya-spa/`
-
-Still needed:
-
-- [ ] `cover.png` — The single most representative screen. Used as the card image on /work and (for featured projects) on the home page.
-- [ ] `hero.png` — The lead screen at the top of the case-study page. Can be the same shot as cover.png if you only have one.
-- [ ] `screen-01.png` — A core workflow screen — the thing users do most often.
-- [ ] `screen-02.png` — A list, register or search view.
-
-**Facts I still need from you** (these are left out of the site entirely until you confirm them — nothing is guessed):
-
-- [ ] What Noya SPA actually is and what was delivered — nothing here is inferred from the name
 - [ ] Live URL, if there is one
 - [ ] Year delivered
-- [ ] Screenshots: whichever screens best represent the delivered work
-
 
 ---
 
-## What is deliberately absent
+## Optional extras
 
-Nothing on this site states a statistic, outcome, date, technology, client name,
-testimonial or URL that was not supplied. Where a fact is unknown the section is
-omitted rather than filled — that is why some entries above are short. Fill in
-the checkboxes and those sections appear.
+Not required, and no page depends on them. If a project happens to have more
+imagery, these filenames are recognised and appear in a "More from the system"
+section beneath the hero:
+
+`dashboard`, `screen-01` … `screen-06`, `mobile-01` … `mobile-03`, plus `hero`
+if you want the case-study hero to differ from the card image.
+
+The cover is never repeated to pad that section — with one image per project it
+simply does not render.

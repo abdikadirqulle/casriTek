@@ -1,6 +1,11 @@
 /**
  * Portfolio source of truth — real Casritek projects only.
  *
+ * IMAGERY: one image per project — public/work/<slug>/cover.png. That single
+ * file serves the home page, /work and the case-study hero. Projects without
+ * one render the generated schematic and still read as finished. Extra images
+ * are supported but never required.
+ *
  * REQUIRED: slug, title, client, group, summary.
  * EVERYTHING ELSE IS OPTIONAL, and every component that consumes an optional
  * field must render nothing at all when it is absent.
@@ -49,8 +54,13 @@ export type CaseStudy = {
   featuredRank?: number
   /** Schematic used until a cover image is supplied. */
   plate?: "records" | "planning" | "custody" | "civic" | "product" | "ledger"
-  /** Screens are not published for this engagement. */
-  screensWithheld?: boolean
+  /**
+   * Marks an internal institutional system. The case study states plainly that
+   * interface details are not publicly displayed — a deliberate security and
+   * privacy position, not an absence of material. A login screen or another
+   * non-sensitive screen makes a perfectly good cover for these.
+   */
+  internalSystem?: boolean
   /** Facts still outstanding — rendered into the upload guide, never into the UI. */
   needs?: string[]
 }
@@ -65,7 +75,7 @@ export const work: CaseStudy[] = [
     category: "Management Information System",
     plate: "planning",
     featured: true,
-    featuredRank: 1,
+    featuredRank: 5,
     summary:
       "A digital management system supporting institutional annual planning and activity management.",
     description:
@@ -85,8 +95,9 @@ export const work: CaseStudy[] = [
       "Client / institution name, if it may be published",
       "Year delivered",
       "Technology stack",
-      "Screenshots: dashboard, plan view, activity view, reporting",
+      "A cover image: the annual plan view or main dashboard",
       "Anything verifiable about who uses it today",
+      "Whether this should be marked an internal system like Kismayo Prison",
     ],
   },
   {
@@ -99,11 +110,11 @@ export const work: CaseStudy[] = [
     plate: "custody",
     featured: true,
     featuredRank: 2,
-    screensWithheld: true,
+    internalSystem: true,
     summary:
       "A prison management system developed for the Central Prison in Kismayo.",
     description:
-      "An institutional information-management solution built to improve how prisoner records are maintained and how the prison's administrative workflows are run — the kind of specialised system a public institution cannot buy off the shelf.",
+      "An institutional information-management solution built to improve how prisoner records are maintained and how the facility's administrative workflows are run — operated under the Ministry of Justice and Constitutional Affairs, and the kind of specialised system a public institution cannot buy off the shelf.",
     capabilities: [
       "Prisoner record management",
       "Prison administrative workflows",
@@ -117,33 +128,40 @@ export const work: CaseStudy[] = [
     needs: [
       "Year delivered",
       "Technology stack",
-      "Confirmation of whether any redacted screens may be published",
       "Anything verifiable about current operational use",
     ],
   },
   {
     slug: "ngo-registration-system",
-    title: "NGO Registration System",
-    client: "NGO Registration System",
+    title: "NGO Registration Portal",
+    client: "Ministry of Planning, Investment and International Cooperation — Jubaland",
     group: "institutional-systems",
-    category: "Government Information System",
+    category: "Government Portal",
     sector: "Government",
     plate: "records",
+    featured: true,
+    featuredRank: 1,
     summary:
-      "A digital system for managing NGO registration and the institutional workflows around it.",
+      "The official portal for NGO registration, verification and compliance management under the Ministry of Planning, Investment and International Cooperation.",
     description:
-      "Purpose-built government software rather than a general-purpose tool: a system shaped around a specific registration process and the administrative workflow that surrounds it.",
+      "Purpose-built government software rather than a general-purpose tool: the registration process, the ministry's review workflow and certification handled end to end in one place, for organisations that must be registered before they can operate.",
+    capabilities: [
+      "NGO registration",
+      "Verification",
+      "Compliance management",
+      "Step-by-step dossier builder",
+      "Ministry review workflow",
+      "Digital certificate with QR code",
+    ],
     services: [
       "systems-analysis",
       "custom-software",
       "management-information-systems",
     ],
     needs: [
-      "Commissioning institution, if it may be published",
       "Year delivered",
       "Technology stack",
-      "Which registration workflow stages the system actually covers",
-      "Screenshots: dashboard, registration form, register/list view",
+      "Live URL, if the portal is public",
     ],
   },
 
@@ -179,7 +197,7 @@ export const work: CaseStudy[] = [
       "Year delivered",
       "Technology stack",
       "Public URL, if there is one",
-      "Screenshots: dashboard, document register, client record, a report",
+      "A cover image: the dashboard or document register",
     ],
   },
   {
@@ -209,9 +227,9 @@ export const work: CaseStudy[] = [
       "management-information-systems",
     ],
     needs: [
+      "CONFIRM: the supplied cover is the public storefront for Blue Plastic Center, not the accounting platform described in the brief. Happy to keep it, or swap it for a dashboard screen.",
       "Year delivered",
       "Technology stack",
-      "Screenshots: dashboard, an invoice or sales screen, inventory, a financial report",
     ],
   },
   {
@@ -221,8 +239,6 @@ export const work: CaseStudy[] = [
     group: "digital-products",
     category: "Personal Performance Application",
     plate: "product",
-    featured: true,
-    featuredRank: 4,
     summary:
       "A personal performance tracking application for planning, tracking and reviewing personal performance.",
     description:
@@ -240,26 +256,33 @@ export const work: CaseStudy[] = [
       "Year delivered",
       "Technology stack and platforms (iOS / Android / web)",
       "App store or public URL, if there is one",
-      "Screenshots: mobile home, a tracker, day plan, a report or dashboard",
+      "A cover image: the best representative product screen",
     ],
   },
   {
     slug: "fixsnap",
-    title: "FIXSNAP",
-    client: "FIXSNAP",
+    title: "FixSnap",
+    client: "FixSnap",
     group: "digital-products",
-    category: "Workforce Application",
+    category: "Marketplace Application",
+    sector: "Home services",
     plate: "product",
-    summary: "An application used by employees.",
+    summary:
+      "A home-services marketplace connecting customers in Kenya with verified plumbers, electricians and carpenters.",
     description:
-      "An internal operational application built for use by staff rather than customers.",
+      "Two apps around one marketplace: a customer app for finding and booking a verified tradesperson nearby, and a provider app for the tradespeople taking the work. Booking and payment are handled in-app.",
+    capabilities: [
+      "Verified provider directory",
+      "In-app booking",
+      "Customer and provider applications",
+      "M-Pesa payment",
+    ],
     services: ["custom-software"],
     needs: [
-      "What employees actually use FIXSNAP to do — this entry stays deliberately thin until that is confirmed",
-      "Client / organisation, if it may be published",
+      "CONFIRM: the brief described FixSnap as an internal employee application, but the supplied cover is a public consumer marketplace. This entry now follows the screenshot — tell me if that is wrong.",
       "Year delivered",
-      "Technology stack and platform",
-      "Screenshots: main screen and one core task",
+      "Technology stack and platforms",
+      "App store links, if they may be published",
     ],
   },
 
@@ -267,73 +290,75 @@ export const work: CaseStudy[] = [
   {
     slug: "mojca-website",
     title: "Official Website",
-    client: "Ministry of Justice and Constitutional Affairs",
+    client: "Ministry of Justice and Constitutional Affairs — Jubaland",
     group: "websites",
     category: "Institutional Website",
     sector: "Government",
     plate: "civic",
     featured: true,
-    featuredRank: 5,
+    featuredRank: 4,
     summary:
       "Official website work for the Ministry of Justice and Constitutional Affairs.",
     description:
-      "Institutional digital-presence work: a professional public-facing website giving citizens and partners access to ministry information and services.",
+      "The ministry's public face: departments, news and media, and laws and publications, presented so citizens and partners can find what they need.",
     services: ["website-development", "digital-transformation"],
     needs: [
       "Live URL",
       "Year delivered",
       "Technology stack / CMS",
-      "Screenshots: home page, an interior content page, mobile view",
+      "A cover image: the home page",
     ],
   },
   {
     slug: "moifar-website",
     title: "Official Website",
-    client: "MOIFAR",
+    client: "Ministry of Interior, Federal Affairs and Reconciliation — Jubaland",
     group: "websites",
     category: "Institutional Website",
     sector: "Government",
     plate: "civic",
-    summary: "Website developed for MOIFAR.",
+    summary:
+      "The official website of the Ministry of Interior, Federal Affairs and Reconciliation, Jubaland State of Somalia.",
     description:
-      "Government and institutional website work delivered for MOIFAR.",
+      "A public government portal covering the ministry's leadership, departments, programmes, news and publications — the reference point for citizens, partners and institutions across Jubaland.",
     services: ["website-development"],
     needs: [
-      "How MOIFAR should be written out in full, if it may be published",
       "Live URL",
       "Year delivered",
       "Technology stack / CMS",
-      "Screenshots: home page, an interior page",
+      "A cover image: the home page",
     ],
   },
 
   // ── Additional client work ───────────────────────────────────────────────
   {
     slug: "agan-hotel",
-    title: "Agan Hotel",
-    client: "Agan Hotel",
+    title: "Agan Place Hotel",
+    client: "Agan Place Hotel",
     group: "client-work",
+    category: "Hospitality Website",
+    sector: "Hospitality",
     plate: "product",
-    summary: "A project delivered for Agan Hotel.",
-    needs: [
-      "What was actually delivered — website, booking experience, hospitality system, or something else. This entry stays uncategorised until confirmed.",
-      "Live URL, if there is one",
-      "Year delivered",
-      "Screenshots: whichever screens best represent the delivered work",
-    ],
+    summary:
+      "A hotel website covering rooms, events and enquiries, with booking as the primary call to action.",
+    services: ["website-development"],
+    needs: ["Live URL, if there is one", "Year delivered"],
   },
   {
     slug: "bbs-company",
-    title: "BBS Company",
-    client: "BBS Company",
+    title: "BBC Materials",
+    client: "Brothers Business Commercial",
     group: "client-work",
+    category: "Business Website",
+    sector: "Construction supply",
     plate: "product",
-    summary: "A project delivered for BBS Company.",
+    summary:
+      "A website for a Kismayo wholesale supplier of plumbing, building materials and construction supplies.",
+    services: ["website-development"],
     needs: [
-      "What was actually delivered, and for which part of the business",
+      "CONFIRM: the cover brands this as BBC Materials / Brothers Business Commercial, while the brief called it BBS Company. I have followed the screenshot — tell me which name to publish.",
       "Live URL, if there is one",
       "Year delivered",
-      "Screenshots: whichever screens best represent the delivered work",
     ],
   },
   {
@@ -341,14 +366,13 @@ export const work: CaseStudy[] = [
     title: "Noya SPA",
     client: "Noya SPA",
     group: "client-work",
+    category: "Bilingual Booking Website",
+    sector: "Beauty & wellness",
     plate: "product",
-    summary: "A project delivered for Noya SPA.",
-    needs: [
-      "What Noya SPA actually is and what was delivered — nothing here is inferred from the name",
-      "Live URL, if there is one",
-      "Year delivered",
-      "Screenshots: whichever screens best represent the delivered work",
-    ],
+    summary:
+      "A bilingual site for a Mogadishu beauty and wellness studio, built around appointment booking and WhatsApp enquiries.",
+    services: ["website-development"],
+    needs: ["Live URL, if there is one", "Year delivered"],
   },
 ]
 

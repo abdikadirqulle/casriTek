@@ -2,7 +2,7 @@ import Link from "next/link"
 import { cn } from "@/lib/utils"
 import { BrowserFrame } from "@/components/browser-frame"
 import { SystemPlate } from "@/components/system-plate"
-import { getCardImage } from "@/lib/work-assets"
+import { getCoverImage } from "@/lib/work-assets"
 import type { CaseStudy } from "@/content/work"
 
 /** Falls back to the schematic plate whenever no cover image has been supplied. */
@@ -17,7 +17,7 @@ async function CardVisual({
   sizes: string
   className?: string
 }) {
-  const image = await getCardImage(item.slug)
+  const image = await getCoverImage(item.slug)
 
   if (image) {
     return (

@@ -5,10 +5,14 @@ import sharp from "sharp"
 /**
  * Discovers project imagery from public/work/<slug>/ at build time.
  *
- * Filenames are fixed (see public/work/README.md) so that adding an image is a
- * drag-and-drop operation with no code change. Nothing is required: a project
- * with no folder, or an empty folder, resolves to empty and the UI omits the
- * corresponding sections rather than rendering a gap.
+ * ONE image per project is the design target: `cover.png`. It is the only file
+ * the portfolio asks for, and it is used for the home page card, the /work card
+ * and the case-study hero. A project with no cover falls back to the generated
+ * schematic in components/system-plate.tsx and still reads as finished.
+ *
+ * Extra files (hero, dashboard, screen-*, mobile-*) remain supported for the
+ * rare project that has them, but nothing in the UI depends on their presence
+ * and no page renders a gap when they are absent.
  */
 
 const EXTENSIONS = [".png", ".jpg", ".jpeg", ".webp", ".avif"]
@@ -100,15 +104,30 @@ export async function getWorkAssets(slug: string): Promise<WorkAssets> {
   }
 }
 
-/** The image used for cards on /work and the home page. Falls back through hero. */
-export async function getCardImage(slug: string) {
+/**
+ * The single primary image for a project — cards and the case-study hero all
+ * use this. `hero`/`dashboard` are only consulted as a courtesy for projects
+ * that happen to have them but no cover.
+ */
+export async function getCoverImage(slug: string) {
   const assets = await getWorkAssets(slug)
   return assets.cover ?? assets.hero ?? assets.dashboard
 }
 
-/** Which filenames are still missing, for the upload guide. */
-export function missingSlots(slug: string) {
-  return ["cover", "hero", "dashboard", "screen-01", "screen-02"].filter(
-    (base) => !findFile(slug, base)
-  )
+/**
+ * Genuinely additional imagery, i.e. everything that is not already being shown
+ * as the hero. Returns an empty array for the normal one-cover project, so the
+ * showcase section is omitted rather than padded with the same picture twice.
+ */
+export async function getSupportingImages(slug: string) {
+  const assets = await getWorkAssets(slug)
+  const hero = assets.cover ?? assets.hero ?? assets.dashboard
+  return [assets.hero, assets.dashboard, ...assets.screens, ...assets.mobiles]
+    .filter((img): img is WorkImage => Boolean(img))
+    .filter((img) => img.src !== hero?.src)
+}
+
+/** Whether a project still needs its one cover image — used by the guide. */
+export function hasCover(slug: string) {
+  return Boolean(findFile(slug, "cover"))
 }
