@@ -1,186 +1,148 @@
-"use client"
+import type { Metadata } from "next"
 
-import { useForm } from "react-hook-form"
+import { Section, Container } from "@/components/section"
+import { Reveal } from "@/components/reveal"
+import { ContactForm } from "@/components/blocks/contact-form"
+import { company } from "@/content/company"
 
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { useToast } from "@/hooks/use-toast"
-import {
-  ArrowRight,
-  Mail,
-  MapPin,
-  Phone,
-  Linkedin,
-  Twitter,
-} from "lucide-react"
-import { sendEmail } from "@/lib/mail"
-import { useState } from "react"
-
-interface FormData {
-  name: string
-  email: string
-  phone?: string // Optional field
-  message: string
+export const metadata: Metadata = {
+  title: "Start a Project",
+  description:
+    "Tell us what you're building. Casritek works with government institutions, NGOs, development organisations and businesses across ICT consultancy, custom software and management information systems.",
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Start a Project · Casritek",
+    description:
+      "Tell us what you are building. Casritek works with government institutions, NGOs, development organisations and businesses.",
+    url: "/contact",
+  },
 }
 
-const ContactPage = () => {
-  const { register, handleSubmit, reset } = useForm<FormData>()
-  const [isSending, setIsSending] = useState(false)
+const expectations = [
+  "We read every enquiry ourselves — there is no sales queue.",
+  "We reply with an honest view of whether we're the right people for it.",
+  "If it's a fit, the next step is a short call to understand the process.",
+  "No cost or commitment until scope is agreed in writing.",
+]
 
-  const { toast } = useToast()
-
-  const onSubmit = async (data: FormData) => {
-    setIsSending(true)
-    try {
-      const result = await sendEmail(data)
-
-      if (result.success) {
-        toast({
-          title: "Message sent successfully!",
-          description: "We'll get back to you soon.",
-          duration: 5000,
-        })
-        reset()
-      } else {
-        alert("Failed to send message. Please try again.")
-      }
-
-      //     throw new Error("Failed to send message")
-    } catch (error) {
-      toast({
-        title: "Failed to send message",
-        description: "Please try again later.",
-        variant: "destructive",
-        duration: 5000,
-      })
-    } finally {
-      setIsSending(false)
-    }
-  }
-
+export default function ContactPage() {
   return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-          <div className="space-y-8 animate-fade-up">
-            <div>
-              <h2 className="text-3xl font-bold text-secondary mb-4">
-                Let&apos;s Work Together
-              </h2>
-              <p className="text-secondary/80">
-                Ready to start your next project? Get in touch with us to
-                discuss how we can help bring your vision to life.
-              </p>
+    <>
+      <Section tone="paper" space="lg" className="border-b border-border">
+        <Container>
+          <Reveal>
+            <p className="eyebrow text-brand">Start a project</p>
+            <h1 className="display mt-6 max-w-3xl text-[2.75rem] sm:text-6xl lg:text-7xl">
+              Tell us what you&apos;re building.
+            </h1>
+            <p className="mt-7 max-w-2xl text-lg text-muted-foreground sm:text-xl">
+              A process that isn&apos;t working, a system that needs replacing, a
+              proposal you need an independent view on. A sentence or two is
+              enough to start.
+            </p>
+          </Reveal>
+        </Container>
+      </Section>
+
+      <Section tone="paper" space="xl">
+        <Container>
+          <div className="grid gap-16 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-7">
+              <Reveal>
+                <ContactForm />
+              </Reveal>
             </div>
 
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-              <div>
-                <Input
-                  placeholder="Your Name"
-                  {...register("name", { required: true })}
-                />
-              </div>
-              <div>
-                <Input
-                  type="email"
-                  placeholder="Your Email"
-                  {...register("email", { required: true })}
-                />
-              </div>
-              <div>
-                <Input
-                  type="tel"
-                  placeholder="Your Phone"
-                  {...register("phone")}
-                />
-              </div>
-              <div>
-                <Textarea
-                  placeholder="Your Message"
-                  className="min-h-[150px]"
-                  {...register("message", { required: true })}
-                />
-              </div>
-              <Button type="submit" className="w-full" disabled={isSending}>
-                {isSending ? "Sending..." : "Send Message"}
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            </form>
-            <div className="bg-accent text-white rounded-xl p-8">
-              <h3 className="text-xl font-bold mb-6">Contact Information</h3>
-              <div className="space-y-4">
-                <div className="flex items-center space-x-4">
-                  <Mail className="h-5 w-5 text-primary" />
-                  <a
-                    href="mailto:info@casritek.com"
-                    className="hover:underline"
-                  >
-                    <span>info@casritek.com</span>
-                  </a>
+            <aside className="lg:col-span-5 lg:pl-8">
+              <Reveal delay={80}>
+                <div className="rounded-lg border border-border bg-surface-sunken p-7 sm:p-8">
+                  <h2 className="eyebrow text-muted-foreground">
+                    What happens next
+                  </h2>
+                  <ol className="mt-6 space-y-4">
+                    {expectations.map((e, i) => (
+                      <li key={e} className="flex gap-4 text-[0.9375rem]">
+                        <span
+                          aria-hidden="true"
+                          className="mt-0.5 shrink-0 text-sm tabular-nums text-brand"
+                        >
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="text-muted-foreground">{e}</span>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
-                <div className="flex items-center space-x-4">
-                  <Phone className="h-5 w-5 text-primary" />
-                  <a href="tel:+252612037075" className="hover:underline">
-                    <span>+252 61 2037075</span>
-                  </a>
-                </div>
-                <div className="flex items-center space-x-4">
-                  <MapPin className="h-5 w-5 text-primary" />
-                  <span>Kismayo, Somalia</span>
-                </div>
-              </div>
 
-              <div className="mt-8">
-                <h4 className="font-semibold mb-4">Office Hours</h4>
-                <div className="space-y-2 text-white/80">
-                  <p>Saturday - Thursday: 9:00 AM - 6:00 PM</p>
-                  <p>Friday: Closed</p>
+                <div className="mt-10">
+                  <h2 className="eyebrow text-muted-foreground">
+                    Or reach us directly
+                  </h2>
+                  <ul className="mt-6 border-t border-border">
+                    <ContactRow label="Email">
+                      <a
+                        href={`mailto:${company.email}`}
+                        className="text-foreground transition-colors hover:text-brand"
+                      >
+                        {company.email}
+                      </a>
+                    </ContactRow>
+                    <ContactRow label="Phone">
+                      <a
+                        href={`tel:${company.phoneHref}`}
+                        className="text-foreground transition-colors hover:text-brand"
+                      >
+                        {company.phone}
+                      </a>
+                    </ContactRow>
+                    <ContactRow label="WhatsApp">
+                      <a
+                        href={`https://wa.me/${company.whatsapp}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-foreground transition-colors hover:text-brand"
+                      >
+                        Message us
+                      </a>
+                    </ContactRow>
+                    <ContactRow label="Office">
+                      <span className="text-foreground">
+                        {company.location.display}
+                      </span>
+                    </ContactRow>
+                  </ul>
                 </div>
-              </div>
 
-              <div className="mt-8">
-                <h4 className="font-semibold mb-4">Follow Us</h4>
-                <div className="flex space-x-4">
-                  <a
-                    href="https://linkedin.com/company/casritek"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-primary transition-colors"
-                  >
-                    <Linkedin className="h-6 w-6" />
-                  </a>
-                  <a
-                    href="https://twitter.com/casritek"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-primary transition-colors"
-                  >
-                    <Twitter className="h-6 w-6" />
-                  </a>
+                <div className="mt-10">
+                  <h2 className="eyebrow text-muted-foreground">Office hours</h2>
+                  <ul className="mt-6 border-t border-border">
+                    {company.hours.map((h) => (
+                      <ContactRow key={h.days} label={h.days}>
+                        <span className="text-foreground">{h.time}</span>
+                      </ContactRow>
+                    ))}
+                  </ul>
                 </div>
-              </div>
-            </div>
+              </Reveal>
+            </aside>
           </div>
-
-          {/* map section */}
-          <div className="space-y-8 lg:pl-8 animate-fade-up delay-200">
-            <div className="aspect-square relative rounded-xl overflow-hidden">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2483.542156465726!2d-0.12764492384815924!3d51.50735067181421!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487604ce3941eb1f%3A0x1a5342fdf089c627!2sTrafalgar%20Square!5e0!3m2!1sen!2suk!4v1710337160595!5m2!1sen!2suk"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              ></iframe>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+        </Container>
+      </Section>
+    </>
   )
 }
 
-export default ContactPage
+function ContactRow({
+  label,
+  children,
+}: {
+  label: string
+  children: React.ReactNode
+}) {
+  return (
+    <li className="flex items-baseline justify-between gap-6 border-b border-border py-3.5 text-[0.9375rem]">
+      <span className="text-muted-foreground">{label}</span>
+      {children}
+    </li>
+  )
+}

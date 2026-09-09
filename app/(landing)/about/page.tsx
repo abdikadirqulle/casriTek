@@ -1,177 +1,213 @@
-import { Check } from "lucide-react"
+import type { Metadata } from "next"
 
-import Image from "next/image"
-import casritekTeam from "@/public/about/about.jpg"
+import { Section, Container } from "@/components/section"
+import { Reveal } from "@/components/reveal"
+import { ArrowLink } from "@/components/arrow-link"
+import { CTABand } from "@/components/blocks/cta-band"
+import { ProcessTrack } from "@/components/blocks/process-track"
+import { ClientLogos } from "@/components/blocks/client-logos"
+import { company, values, audiences } from "@/content/company"
 
-import user from "@/public/about/user.png"
-import { milestones } from "@/constants"
-
-const AboutUs = () => {
-  const team = [
-    {
-      name: "Abdikadir qulle",
-      role: "CEO & Founder",
-      image: "/about/abdikadir-qulle.jpg",
-    },
-    {
-      name: "Michael Chen",
-      role: "Technical Director",
-      image: user,
-    },
-    {
-      name: "Emma Williams",
-      role: "Design Lead",
-      image: user,
-    },
-  ]
-
-  return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-primary/10 to-transparent">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl md:text-5xl font-bold text-secondary text-center">
-            About CasriTek
-          </h1>
-          <p className="mt-4 text-lg text-center text-secondary/80 max-w-3xl mx-auto">
-            We&apos;re a team of passionate developers, designers, and digital
-            strategists committed to delivering exceptional web solutions.
-          </p>
-        </div>
-      </section>
-
-      {/* Story Section */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6 animate-fade-up">
-              <h2 className="text-3xl font-bold text-secondary">Our Story</h2>
-              <p className="text-secondary/80">
-                Founded in 2024, CasriTek emerged from a vision to bridge the
-                gap between technical excellence and business success. What
-                started as a small team of dedicated developers has grown into a
-                full-service digital agency, trusted by businesses across the
-                Somalia and beyond.
-              </p>
-              <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <Check className="h-6 w-6 text-primary mt-1" />
-                  <div>
-                    <h3 className="font-semibold text-secondary">
-                      Our Mission
-                    </h3>
-                    <p className="text-secondary/80">
-                      To empower businesses through innovative digital solutions
-                      that drive growth and success.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Check className="h-6 w-6 text-primary mt-1" />
-                  <div>
-                    <h3 className="font-semibold text-secondary">Our Vision</h3>
-                    <p className="text-secondary/80">
-                      To be the leading force in digital transformation, setting
-                      new standards in web development excellence.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Check className="h-6 w-6 text-primary mt-1" />
-                  <div>
-                    <h3 className="font-semibold text-secondary">Our Goal</h3>
-                    <p className="text-secondary/80">
-                      To bridge the gap between technology and businesses,
-                      enabling them to thrive in the digital era by creating
-                      solutions that are not only visually stunning but also
-                      scalable and impactful.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="relative animate-fade-up delay-200">
-              <Image
-                src={casritekTeam}
-                alt="Team at work"
-                className="rounded-2xl shadow-xl"
-                width={500}
-                height={500}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Team Section */}
-      {/* <section className="py-16 bg-secondary/5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-secondary">Our Team</h2>
-            <p className="mt-4 text-secondary/80">
-              Meet the talented individuals who make CasriTek exceptional
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {team.map((member, index) => (
-              <div
-                key={member.name}
-                className="bg-white rounded-xl shadow-md overflow-hidden animate-fade-up"
-                style={{ animationDelay: `${index * 200}ms` }}
-              >
-                <Image
-                  src={member.image}
-                  alt={member.name}
-                  className="w-full h-64 object-cover"
-                  width={500}
-                  height={256}
-                />
-                <div className="p-6">
-                  <h3 className="font-semibold text-xl text-secondary">
-                    {member.name}
-                  </h3>
-                  <p className="text-primary">{member.role}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section> */}
-
-      {/* Milestones Section */}
-      {/* <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-secondary">Our Journey</h2>
-            <p className="mt-4 text-secondary/80">
-              Key milestones that shaped our success
-            </p>
-          </div>
-          <div className="space-y-8">
-            {milestones.map((milestone, index) => (
-              <div
-                key={milestone.year}
-                className="flex flex-col md:flex-row gap-8 items-center animate-fade-up"
-                style={{ animationDelay: `${index * 200}ms` }}
-              >
-                <div className="md:w-1/4">
-                  <div className="text-4xl font-bold text-primary">
-                    {milestone.year}
-                  </div>
-                </div>
-                <div className="md:w-3/4 bg-white p-6 rounded-xl shadow-md">
-                  <h3 className="font-semibold text-xl text-secondary mb-2">
-                    {milestone.title}
-                  </h3>
-                  <p className="text-secondary/80">{milestone.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section> */}
-    </div>
-  )
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Casritek is an ICT solutions and consultancy firm in Kismayo, Somalia, working with government institutions, NGOs, development organisations and businesses.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About · Casritek",
+    description:
+      "Casritek is an ICT solutions and consultancy firm in Kismayo, Somalia, working with government institutions, NGOs, development organisations and businesses.",
+    url: "/about",
+  },
 }
 
-export default AboutUs
+export default function AboutPage() {
+  return (
+    <>
+      <Section tone="paper" space="lg" className="border-b border-border">
+        <Container>
+          <Reveal>
+            <p className="eyebrow text-brand">About</p>
+            <h1 className="display mt-6 max-w-4xl text-[2.75rem] sm:text-6xl lg:text-7xl">
+              An ICT consultancy built around how institutions actually work.
+            </h1>
+            <p className="mt-7 max-w-2xl text-lg text-muted-foreground sm:text-xl">
+              {company.positioning} We are based in {company.location.display},
+              and we work with the organisations that have to keep records
+              accurately, report on them reliably, and account for them publicly.
+            </p>
+          </Reveal>
+        </Container>
+      </Section>
+
+      {/* Positioning */}
+      <Section tone="paper" space="xl">
+        <Container>
+          <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-7">
+              <Reveal>
+                <h2 className="eyebrow text-muted-foreground">What we do</h2>
+                <div className="mt-6 max-w-prose space-y-6 text-lg leading-relaxed text-foreground/90">
+                  <p>
+                    Casritek is an ICT solutions and consultancy company. We are
+                    brought in when an organisation&apos;s process has outgrown
+                    the way it is recorded — when case files, inmate registers,
+                    student records or operational data live in ledgers, folders
+                    and individual spreadsheets, and nobody can answer a question
+                    about the whole picture without a week of manual collation.
+                  </p>
+                  <p>
+                    Our work spans the full arc of that problem: analysing how
+                    the process is really performed, specifying what a system
+                    must do, designing and building it, deploying it into the
+                    environment the institution can genuinely operate, and
+                    training the staff who will run it.
+                  </p>
+                  <p>
+                    We are deliberate about scope. A system that a client cannot
+                    maintain is not a success, however impressive the
+                    demonstration. We would rather deliver something narrower
+                    that stays in daily use.
+                  </p>
+                </div>
+              </Reveal>
+            </div>
+
+            <div className="lg:col-span-5 lg:pl-8">
+              <Reveal delay={80}>
+                <h2 className="eyebrow text-muted-foreground">Who we work with</h2>
+                <ul className="mt-6 border-t border-border">
+                  {audiences.map((a) => (
+                    <li
+                      key={a}
+                      className="border-b border-border py-4 text-lg text-foreground"
+                    >
+                      {a}
+                    </li>
+                  ))}
+                </ul>
+
+                <h2 className="eyebrow mt-12 text-muted-foreground">Based in</h2>
+                <address className="mt-5 space-y-1 not-italic text-muted-foreground">
+                  <p className="text-lg text-foreground">
+                    {company.location.display}
+                  </p>
+                  <p>
+                    <a
+                      href={`mailto:${company.email}`}
+                      className="transition-colors hover:text-brand"
+                    >
+                      {company.email}
+                    </a>
+                  </p>
+                  <p>
+                    <a
+                      href={`tel:${company.phoneHref}`}
+                      className="transition-colors hover:text-brand"
+                    >
+                      {company.phone}
+                    </a>
+                  </p>
+                </address>
+              </Reveal>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      {/* Mission / Vision / Goal */}
+      <Section tone="ink" space="xl">
+        <Container>
+          <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border lg:grid-cols-3">
+            {[
+              {
+                label: "Mission",
+                body: "To give institutions and organisations information systems they can rely on and operate themselves — built on an honest understanding of how their work is actually done.",
+              },
+              {
+                label: "Vision",
+                body: "A region where public services run on systems that are designed, built and maintained locally, by people accountable to the institutions using them.",
+              },
+              {
+                label: "Goal",
+                body: "To close the distance between what an organisation needs and what technology delivers to it — through analysis first, restraint in scope, and capability that stays behind after handover.",
+              },
+            ].map((block, i) => (
+              <Reveal
+                key={block.label}
+                delay={i * 70}
+                className="bg-background p-8 sm:p-10"
+              >
+                <h2 className="display text-3xl text-foreground">
+                  {block.label}
+                </h2>
+                <p className="mt-5 text-muted-foreground">{block.body}</p>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      {/* How we work */}
+      <Section tone="paper" space="xl" id="how-we-work" className="scroll-mt-20">
+        <Container>
+          <div className="max-w-2xl">
+            <p className="eyebrow text-brand">How we work</p>
+            <h2 className="display mt-6 text-4xl sm:text-5xl lg:text-6xl">
+              Six stages, each with something you can sign off.
+            </h2>
+            <p className="mt-6 text-lg text-muted-foreground">
+              Institutions cannot plan around a progress percentage. Every stage
+              below produces an artefact — a process map, a specification, a
+              working increment — that the client reviews before the next stage
+              begins.
+            </p>
+          </div>
+          <ProcessTrack />
+        </Container>
+      </Section>
+
+      {/* Values */}
+      <Section tone="sunken" space="xl" rule>
+        <Container>
+          <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-4">
+              <Reveal>
+                <p className="eyebrow text-brand">Values</p>
+                <h2 className="display mt-6 text-4xl sm:text-5xl">
+                  What we hold ourselves to.
+                </h2>
+              </Reveal>
+            </div>
+            <div className="lg:col-span-8">
+              <ul className="border-t border-border">
+                {values.map((v, i) => (
+                  <Reveal
+                    as="li"
+                    key={v.name}
+                    delay={Math.min(i, 4) * 60}
+                    className="grid gap-3 border-b border-border py-7 sm:grid-cols-12 sm:gap-8"
+                  >
+                    <h3 className="text-xl font-medium text-foreground sm:col-span-4">
+                      {v.name}
+                    </h3>
+                    <p className="text-muted-foreground sm:col-span-8">
+                      {v.body}
+                    </p>
+                  </Reveal>
+                ))}
+              </ul>
+              <Reveal className="mt-10">
+                <ArrowLink href="/work">See how this shows up in our work</ArrowLink>
+              </Reveal>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      <ClientLogos />
+
+      <CTABand />
+    </>
+  )
+}

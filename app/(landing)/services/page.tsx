@@ -1,188 +1,175 @@
-import {
-  Code,
-  Palette,
-  ShoppingBag,
-  ArrowRight,
-  Smartphone,
-  Monitor,
-  Headphones,
-} from "lucide-react"
-import { Button } from "@/components/ui/button"
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion"
+import type { Metadata } from "next"
+import Link from "next/link"
 
-const services = [
-  {
-    icon: <Code className="h-8 w-8 text-primary" />,
-    title: "Web Development",
-    description:
-      "Custom web applications built with cutting-edge technologies.",
-    features: [
-      "Responsive Design",
-      "Custom CMS Integration",
-      "Performance Optimization",
-      "SEO Best Practices",
-    ],
-    benefits: [
-      "Increased Online Presence",
-      "Better User Experience",
-      "Higher Conversion Rates",
-      "Improved Search Rankings",
-    ],
-  },
-  {
-    icon: <Smartphone className="h-8 w-8 text-primary" />,
-    title: "Mobile App Development",
-    description:
-      "Native and cross-platform mobile applications for iOS and Android.",
-    features: [
-      "Cross-Platform Development",
-      "Native App Development",
-      "UI/UX Design",
-      "App Store Optimization",
-    ],
-    benefits: [
-      "Wider Market Reach",
-      "Enhanced User Engagement",
-      "Improved Customer Service",
-      "Increased Brand Loyalty",
-    ],
-  },
-  {
-    icon: <Monitor className="h-8 w-8 text-primary" />,
-    title: "Software Development",
-    description: "Custom software solutions tailored to your business needs.",
-    features: [
-      "Custom Software Solutions",
-      "Legacy System Integration",
-      "Cloud Migration",
-      "API Development",
-    ],
-    benefits: [
-      "Improved Efficiency",
-      "Cost Reduction",
-      "Scalable Solutions",
-      "Better Data Management",
-    ],
-  },
-  {
-    icon: <Headphones className="h-8 w-8 text-primary" />,
-    title: "IT Consulting",
-    description: "Expert guidance on technology strategy and implementation.",
-    features: [
-      "Technology Assessment",
-      "Digital Transformation",
-      "Security Consulting",
-      "Project Management",
-    ],
-    benefits: [
-      "Strategic Growth",
-      "Risk Mitigation",
-      "Competitive Advantage",
-      "Optimized Operations",
-    ],
-  },
-  {
-    icon: <ShoppingBag className="h-8 w-8 text-primary" />,
-    title: "E-commerce Solutions",
-    description: "Scalable online stores that drive sales and growth.",
-    features: [
-      "Custom E-commerce Platforms",
-      "Payment Gateway Integration",
-      "Inventory Management",
-      "Analytics Integration",
-    ],
-    benefits: [
-      "Increased Sales",
-      "Global Market Access",
-      "Automated Operations",
-      "Better Customer Insights",
-    ],
-  },
-  {
-    icon: <Palette className="h-8 w-8 text-primary" />,
-    title: "UI/UX Design",
-    description: "Beautiful, intuitive interfaces that users love.",
-    features: [
-      "User Research",
-      "Wireframing",
-      "Prototyping",
-      "Usability Testing",
-    ],
-    benefits: [
-      "Enhanced User Experience",
-      "Higher User Retention",
-      "Reduced Support Costs",
-      "Increased Satisfaction",
-    ],
-  },
-]
+import { Section, Container } from "@/components/section"
+import { Reveal } from "@/components/reveal"
+import { ArrowLink } from "@/components/arrow-link"
+import { CTABand } from "@/components/blocks/cta-band"
+import { ProcessTrack } from "@/components/blocks/process-track"
+import { services } from "@/content/services"
+import { getCaseStudy } from "@/content/work"
 
-const ServicesPage = () => {
-  return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16 animate-fade-up">
-          <h2 className="text-3xl font-bold text-secondary mb-4">
-            Our Services
-          </h2>
-          <p className="text-secondary/80 max-w-2xl mx-auto">
-            We offer a comprehensive range of web development services to help
-            your business succeed in the digital world.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <div
-              key={service.title}
-              className="bg-white p-8 rounded-xl shadow-lg animate-fade-up"
-              style={{ animationDelay: `${index * 200}ms` }}
-            >
-              <div className="mb-4">{service.icon}</div>
-              <h3 className="text-xl font-bold text-secondary mb-2">
-                {service.title}
-              </h3>
-              <p className="text-secondary/80 mb-4">{service.description}</p>
-              <Accordion type="single" collapsible>
-                <AccordionItem value="features">
-                  <AccordionTrigger>Features</AccordionTrigger>
-                  <AccordionContent>
-                    <ul className="list-disc pl-5 space-y-2">
-                      {service.features.map((feature, i) => (
-                        <li key={i} className="text-secondary/80">
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem value="benefits">
-                  <AccordionTrigger>Benefits</AccordionTrigger>
-                  <AccordionContent>
-                    <ul className="list-disc pl-5 space-y-2">
-                      {service.benefits.map((benefit, i) => (
-                        <li key={i} className="text-secondary/80">
-                          {benefit}
-                        </li>
-                      ))}
-                    </ul>
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-              <Button variant="ghost" className="group mt-4">
-                Learn More
-                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
+export const metadata: Metadata = {
+  title: "Services",
+  description:
+    "Custom software, management information systems, digital transformation, ICT consultancy, systems analysis, website development, and training — for institutions and organisations.",
+  alternates: { canonical: "/services" },
+  openGraph: {
+    title: "Services · Casritek",
+    description:
+      "Custom software, management information systems, digital transformation, ICT consultancy, systems analysis, website development, and training.",
+    url: "/services",
+  },
 }
 
-export default ServicesPage
+export default function ServicesPage() {
+  return (
+    <>
+      <Section tone="paper" space="lg" className="border-b border-border">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <Reveal>
+                <p className="eyebrow text-brand">Services</p>
+                <h1 className="display mt-6 text-[2.75rem] sm:text-6xl lg:text-7xl">
+                  We start with the problem, not the platform.
+                </h1>
+                <p className="mt-7 max-w-xl text-lg text-muted-foreground sm:text-xl">
+                  Every capability below exists because a client arrived with a
+                  process that had outgrown the way it was recorded. What follows
+                  is what that situation usually looks like, and what we do about it.
+                </p>
+              </Reveal>
+            </div>
+
+            <nav aria-label="Services" className="lg:col-span-5 lg:pl-8">
+              <Reveal delay={80}>
+                <h2 className="eyebrow text-muted-foreground">On this page</h2>
+                <ul className="mt-6 border-t border-border">
+                  {services.map((s) => (
+                    <li key={s.slug} className="border-b border-border">
+                      <Link
+                        href={`#${s.slug}`}
+                        className="block py-3.5 text-[0.9375rem] text-muted-foreground transition-colors hover:text-brand"
+                      >
+                        {s.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </nav>
+          </div>
+        </Container>
+      </Section>
+
+      {services.map((service, i) => {
+        const evidence = (service.evidence ?? [])
+          .map((slug) => getCaseStudy(slug))
+          .filter((c): c is NonNullable<typeof c> => Boolean(c))
+
+        return (
+          <Section
+            key={service.slug}
+            id={service.slug}
+            tone={i % 2 === 0 ? "paper" : "sunken"}
+            space="lg"
+            rule={i > 0}
+            className="scroll-mt-20"
+          >
+            <Container>
+              <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+                <div className="lg:col-span-5">
+                  <Reveal>
+                    <span
+                      className="text-sm tabular-nums text-brand"
+                      aria-hidden="true"
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h2 className="display mt-4 text-3xl sm:text-4xl lg:text-5xl">
+                      {service.title}
+                    </h2>
+                  </Reveal>
+                </div>
+
+                <div className="lg:col-span-7">
+                  <Reveal delay={60}>
+                    <div className="space-y-8">
+                      <div>
+                        <h3 className="eyebrow text-muted-foreground">
+                          The problem
+                        </h3>
+                        <p className="mt-3 max-w-prose text-lg text-foreground/90">
+                          {service.problem}
+                        </p>
+                      </div>
+                      <div>
+                        <h3 className="eyebrow text-muted-foreground">
+                          How we approach it
+                        </h3>
+                        <p className="mt-3 max-w-prose text-lg text-foreground/90">
+                          {service.approach}
+                        </p>
+                      </div>
+                      <div>
+                        <h3 className="eyebrow text-muted-foreground">
+                          What you get
+                        </h3>
+                        <ul className="mt-4 border-t border-border">
+                          {service.deliverables.map((d) => (
+                            <li
+                              key={d}
+                              className="flex items-baseline gap-4 border-b border-border py-3.5 text-[0.9375rem]"
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand"
+                              />
+                              {d}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {evidence.length ? (
+                        <div className="pt-2">
+                          <h3 className="eyebrow text-muted-foreground">
+                            Where we&apos;ve done this
+                          </h3>
+                          <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
+                            {evidence.map((c) => (
+                              <li key={c.slug}>
+                                <ArrowLink href={`/work/${c.slug}`}>
+                                  {c.client} — {c.title}
+                                </ArrowLink>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ) : null}
+                    </div>
+                  </Reveal>
+                </div>
+              </div>
+            </Container>
+          </Section>
+        )
+      })}
+
+      <Section tone="ink" space="xl">
+        <Container>
+          <div className="max-w-2xl">
+            <p className="eyebrow text-brand">How we work</p>
+            <h2 className="display mt-6 text-4xl sm:text-5xl lg:text-6xl">
+              The same six stages, whatever the engagement.
+            </h2>
+          </div>
+          <ProcessTrack />
+        </Container>
+      </Section>
+
+      <CTABand />
+    </>
+  )
+}
