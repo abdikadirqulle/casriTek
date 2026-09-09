@@ -1,73 +1,92 @@
 import Link from "next/link"
-import { Container } from "@/components/section"
+import { Container, Eyebrow } from "@/components/section"
 import { Button } from "@/components/ui/button"
 import { Reveal } from "@/components/reveal"
+import { Icon } from "@/components/icon"
+import { SystemPlate } from "@/components/system-plate"
 import { audiences } from "@/content/company"
+import { featuredWork } from "@/content/work"
 
 export function Hero() {
+  const lead = featuredWork[0]
+
   return (
     <section className="relative isolate overflow-hidden border-b border-border bg-background">
-      {/* One restrained wash, anchored top-left, to give the plate depth. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(80%_60%_at_0%_0%,hsl(var(--brand)/0.07)_0%,transparent_60%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_55%_at_0%_0%,hsl(var(--brand)/0.08)_0%,transparent_58%)]"
       />
 
       <Container>
-        <div className="grid gap-16 py-20 sm:py-24 lg:grid-cols-12 lg:gap-12 lg:py-32">
-          <div className="lg:col-span-7">
+        <div className="grid items-center gap-10 py-14 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
+          <div className="lg:col-span-6">
             <Reveal>
-              <p className="eyebrow text-brand">
-                ICT Solutions &amp; Consultancy · Kismayo, Somalia
-              </p>
+              <Eyebrow>ICT Solutions &amp; Consultancy · Kismayo, Somalia</Eyebrow>
             </Reveal>
 
             <Reveal delay={60}>
-              <h1 className="display mt-6 text-[2.75rem] sm:text-6xl lg:text-7xl">
+              <h1 className="display mt-4 text-[2.5rem] sm:text-5xl lg:text-6xl">
                 Systems that public institutions can actually run.
               </h1>
             </Reveal>
 
-            <Reveal delay={120}>
-              <p className="mt-7 max-w-xl text-lg text-muted-foreground sm:text-xl">
-                Casritek analyses how the work is really done, then builds the
-                software that supports it — case management, records, reporting
-                and the websites institutions are judged by. We stay through
-                training and handover so the capability remains with your team.
+            <Reveal delay={110}>
+              <p className="mt-5 max-w-lg text-lg text-muted-foreground">
+                We analyse how the work is really done, then build the software
+                that supports it — case management, records, planning and
+                reporting. Training and handover included.
               </p>
             </Reveal>
 
-            <Reveal delay={180}>
-              <div className="mt-10 flex flex-wrap items-center gap-3">
-                <Button asChild size="xl">
+            <Reveal delay={160}>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Button asChild size="lg">
                   <Link href="/contact">Start a Project</Link>
                 </Button>
-                <Button asChild size="xl" variant="outline">
+                <Button asChild size="lg" variant="outline">
                   <Link href="/work">See our work</Link>
                 </Button>
               </div>
             </Reveal>
+
+            <Reveal delay={210}>
+              <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-border pt-5">
+                {audiences.map((a) => (
+                  <li
+                    key={a.title}
+                    className="flex items-center gap-2 text-sm text-muted-foreground"
+                  >
+                    <Icon name={a.icon} className="size-4 text-brand-text" />
+                    {a.title}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
 
-          <div className="lg:col-span-5 lg:pl-8">
-            <Reveal delay={240} className="lg:h-full">
-              <div className="flex h-full flex-col justify-end">
-                <h2 className="eyebrow text-muted-foreground">Who we work with</h2>
-                <ul className="mt-6 border-t border-border">
-                  {audiences.map((a) => (
-                    <li
-                      key={a}
-                      className="flex items-baseline gap-4 border-b border-border py-4"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="mt-1 size-1.5 shrink-0 rounded-full bg-brand"
-                      />
-                      <span className="text-lg text-foreground">{a}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          {/* Lead project, presented as the hero visual. */}
+          <div className="lg:col-span-6 lg:pl-4">
+            <Reveal delay={240}>
+              <Link href={`/work/${lead.slug}`} className="group block">
+                <SystemPlate
+                  variant={lead.plate}
+                  seed={lead.slug}
+                  className="aspect-[4/3] transition-colors duration-300 group-hover:border-ink-700 sm:aspect-[16/11]"
+                />
+                <div className="mt-4 flex items-baseline justify-between gap-4">
+                  <div className="min-w-0">
+                    <p className="text-2xs uppercase tracking-[0.14em] text-muted-foreground">
+                      {lead.client} · {lead.category}
+                    </p>
+                    <p className="mt-1 truncate font-medium text-foreground transition-colors group-hover:text-brand-text">
+                      {lead.title}
+                    </p>
+                  </div>
+                  <span className="shrink-0 text-sm text-muted-foreground transition-colors group-hover:text-brand-text">
+                    View →
+                  </span>
+                </div>
+              </Link>
             </Reveal>
           </div>
         </div>

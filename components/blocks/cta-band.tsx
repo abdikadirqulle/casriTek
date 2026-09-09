@@ -6,25 +6,27 @@ import { company } from "@/content/company"
 
 export function CTABand({
   title = "Tell us what you're building.",
-  lede = "Send us the problem in a sentence or two — a process that isn't working, a system that needs replacing, a decision you need an independent view on. We'll tell you honestly whether we're the right people for it.",
+  lede = "A broken process, a system that needs replacing, or a proposal you need an independent view on. One or two sentences is enough to start.",
 }: {
   title?: string
   lede?: string
 }) {
   return (
-    <Section tone="ink" space="lg">
+    <Section tone="ink" space="md">
       <Container>
-        <Reveal className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+        <Reveal className="grid gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
-            <h2 className="display text-4xl sm:text-5xl lg:text-6xl">{title}</h2>
-            <p className="mt-6 max-w-xl text-lg text-muted-foreground">{lede}</p>
+            <h2 className="display text-3xl sm:text-4xl lg:text-5xl">{title}</h2>
+            <p className="mt-4 max-w-lg text-[1.0625rem] text-muted-foreground">
+              {lede}
+            </p>
           </div>
-          <div className="flex flex-col justify-end gap-6 lg:col-span-5 lg:items-end">
+          <div className="flex flex-col justify-end gap-4 lg:col-span-5 lg:items-end">
             <div className="flex flex-wrap gap-3">
-              <Button asChild size="xl">
+              <Button asChild size="lg">
                 <Link href="/contact">Start a Project</Link>
               </Button>
-              <Button asChild size="xl" variant="outline">
+              <Button asChild size="lg" variant="outline">
                 <a href={`mailto:${company.email}`}>{company.email}</a>
               </Button>
             </div>
@@ -32,7 +34,7 @@ export function CTABand({
               Or call{" "}
               <a
                 href={`tel:${company.phoneHref}`}
-                className="text-foreground underline underline-offset-4 hover:text-brand"
+                className="text-foreground underline underline-offset-4 hover:text-brand-text"
               >
                 {company.phone}
               </a>

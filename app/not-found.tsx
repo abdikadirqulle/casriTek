@@ -14,7 +14,7 @@ export default function NotFound() {
       <body>
         <main className="flex min-h-screen items-center bg-background px-5 py-24 text-foreground">
           <div className="mx-auto w-full max-w-xl">
-            <p className="eyebrow text-brand">404</p>
+            <p className="eyebrow text-brand-text">404</p>
             <h1 className="display mt-6 text-5xl sm:text-6xl">
               That page isn&apos;t here.
             </h1>

@@ -7,6 +7,7 @@ import { Reveal } from "@/components/reveal"
 import { ArrowLink } from "@/components/arrow-link"
 import { BrowserFrame, Plate } from "@/components/browser-frame"
 import { SystemPlate } from "@/components/system-plate"
+import { Icon } from "@/components/icon"
 import { CTABand } from "@/components/blocks/cta-band"
 import { WorkCardStandard } from "@/components/blocks/work-card"
 import { getWorkAssets } from "@/lib/work-assets"
@@ -84,10 +85,10 @@ export default async function CaseStudyPage({
 
   return (
     <>
-      <Section tone="ink" space="lg">
+      <Section tone="ink" space="md">
         <Container>
           <Reveal>
-            <nav aria-label="Breadcrumb" className="mb-10">
+            <nav aria-label="Breadcrumb" className="mb-6">
               <ol className="flex items-center gap-2 text-sm text-muted-foreground">
                 <li>
                   <Link href="/work" className="transition-colors hover:text-foreground">
@@ -102,22 +103,24 @@ export default async function CaseStudyPage({
             <p className="eyebrow text-brand-text">
               {sameName ? (item.category ?? "Project") : item.client}
             </p>
-            <h1 className="display mt-5 max-w-4xl text-[2.75rem] sm:text-6xl lg:text-7xl">
+            <h1 className="display mt-4 max-w-4xl text-[2.5rem] sm:text-5xl lg:text-6xl">
               {item.title}
             </h1>
-            <p className="mt-7 max-w-2xl text-lg text-muted-foreground sm:text-xl">
+            <p className="mt-4 max-w-xl text-lg text-muted-foreground">
               {item.summary}
             </p>
           </Reveal>
 
           <Reveal delay={80}>
-            <dl className="mt-14 grid gap-x-8 gap-y-8 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-4">
+            <dl className="mt-8 grid gap-x-8 gap-y-6 border-t border-border pt-6 sm:grid-cols-2 lg:grid-cols-4">
               {facts.map((f) => (
                 <div key={f.label}>
-                  <dt className="text-xs uppercase tracking-wider text-muted-foreground">
+                  <dt className="text-2xs uppercase tracking-[0.14em] text-muted-foreground">
                     {f.label}
                   </dt>
-                  <dd className="mt-2 text-foreground">{f.value}</dd>
+                  <dd className="mt-1.5 text-sm font-medium text-foreground">
+                    {f.value}
+                  </dd>
                 </div>
               ))}
               {item.website ? (
@@ -164,10 +167,10 @@ export default async function CaseStudyPage({
       </Section>
 
       {showNarrative ? (
-        <Section tone="paper" space="xl">
+        <Section tone="paper" space="lg">
           <Container>
-            <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-              <div className="space-y-14 lg:col-span-7">
+            <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+              <div className="space-y-8 lg:col-span-7">
                 {item.description ? (
                   <Reveal>
                     <Block title="Overview">{item.description}</Block>
@@ -235,10 +238,10 @@ export default async function CaseStudyPage({
       ) : null}
 
       {gallery.length ? (
-        <Section tone="sunken" space="xl" rule>
+        <Section tone="sunken" space="lg" rule>
           <Container>
             <h2 className="eyebrow text-muted-foreground">System showcase</h2>
-            <div className="mt-12 grid gap-10 sm:grid-cols-2">
+            <div className="mt-8 grid gap-8 sm:grid-cols-2">
               {gallery.map((shot) => (
                 <Reveal key={shot.src}>
                   <Plate
@@ -274,17 +277,20 @@ export default async function CaseStudyPage({
       ) : null}
 
       {servicesDelivered.length ? (
-        <Section tone="paper" space="xl">
+        <Section tone="paper" space="lg">
           <Container>
             <h2 className="eyebrow text-muted-foreground">Services drawn on</h2>
-            <ul className="mt-10 border-t border-border">
+            <ul className="mt-6 border-t border-border">
               {servicesDelivered.map((s, i) => (
                 <Reveal as="li" key={s.slug} delay={Math.min(i, 4) * 50}>
                   <Link
                     href={`/services#${s.slug}`}
-                    className="group flex items-baseline justify-between gap-6 border-b border-border py-6 transition-colors hover:text-brand-text"
+                    className="group flex items-center justify-between gap-6 border-b border-border py-4 transition-colors hover:text-brand-text"
                   >
-                    <span className="text-lg font-medium sm:text-xl">{s.title}</span>
+                    <span className="flex items-center gap-3 font-medium">
+                      <Icon name={s.icon} className="size-4 text-brand-text" />
+                      {s.title}
+                    </span>
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 16 16"
@@ -306,13 +312,13 @@ export default async function CaseStudyPage({
       ) : null}
 
       {related.length ? (
-        <Section tone="sunken" space="xl" rule>
+        <Section tone="sunken" space="lg" rule>
           <Container>
             <div className="flex items-end justify-between gap-6">
               <h2 className="eyebrow text-muted-foreground">More work</h2>
               <ArrowLink href="/work">All work</ArrowLink>
             </div>
-            <ul className="mt-12 grid gap-x-10 gap-y-14 sm:grid-cols-2">
+            <ul className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2">
               {related.map((r, i) => (
                 <Reveal as="li" key={r.slug} delay={i * 70}>
                   <WorkCardStandard item={r} />
@@ -335,7 +341,7 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
   return (
     <div>
       <h2 className="eyebrow text-muted-foreground">{title}</h2>
-      <div className="mt-5 max-w-prose text-lg leading-relaxed text-foreground/90">
+      <div className="mt-3 max-w-prose text-[1.0625rem] leading-relaxed text-foreground/90">
         {children}
       </div>
     </div>

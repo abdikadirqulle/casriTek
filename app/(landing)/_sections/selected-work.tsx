@@ -14,7 +14,7 @@ export function SelectedWork() {
   const rest = featuredWork.slice(3)
 
   return (
-    <Section tone="ink" space="xl" id="work">
+    <Section tone="ink" space="lg" id="work">
       <Container>
         <SectionHeader
           eyebrow="Selected work"
@@ -23,7 +23,7 @@ export function SelectedWork() {
           actions={<ArrowLink href="/work">All work</ArrowLink>}
         />
 
-        <div className="mt-16 space-y-20 sm:mt-20 lg:space-y-28">
+        <div className="mt-10 space-y-14 lg:space-y-16">
           {lead.map((item, i) => (
             <Reveal key={item.slug}>
               <WorkCardFeatured item={item} index={i} priority={i === 0} />
@@ -32,7 +32,7 @@ export function SelectedWork() {
         </div>
 
         {rest.length ? (
-          <ul className="mt-20 grid gap-x-10 gap-y-14 border-t border-border pt-16 sm:grid-cols-2 lg:mt-28">
+          <ul className="mt-14 grid gap-x-8 gap-y-12 border-t border-border pt-10 sm:grid-cols-2">
             {rest.map((item, i) => (
               <Reveal as="li" key={item.slug} delay={i * 70}>
                 <WorkCardStandard item={item} />

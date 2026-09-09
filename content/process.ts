@@ -1,32 +1,56 @@
-export const process = [
+import type { IconName } from "@/components/icon"
+
+/**
+ * Kept deliberately terse — this renders as a visual track, not prose.
+ * One line per stage, plus the artefact the client actually signs off.
+ */
+export const process: readonly {
+  step: string
+  name: string
+  icon: IconName
+  body: string
+  output: string
+}[] = [
   {
     step: "01",
     name: "Discover",
-    body: "We meet the people who do the work and the people accountable for it. We read the forms, follow a case end to end, and find out where the process actually breaks.",
+    icon: "discover",
+    body: "We follow a real case end to end and find where the process breaks.",
+    output: "Process map",
   },
   {
     step: "02",
     name: "Define",
-    body: "We write down what the system must do, in language a non-technical sponsor can approve and an engineer can build from. Scope, sequence and acceptance criteria are agreed before anything is built.",
+    icon: "define",
+    body: "Scope and acceptance criteria agreed before anything is built.",
+    output: "Specification",
   },
   {
     step: "03",
     name: "Design",
-    body: "We design the screens around the tasks staff perform most often. Interfaces are reviewed with real users before a line of production code is written.",
+    icon: "design",
+    body: "Screens built around the tasks staff perform most often.",
+    output: "Reviewed prototype",
   },
   {
     step: "04",
     name: "Build",
-    body: "We build in short increments, each one demonstrable. Progress is something you can open and click through, not a percentage in a status report.",
+    icon: "build",
+    body: "Short increments you can open and click through.",
+    output: "Working release",
   },
   {
     step: "05",
     name: "Deploy",
-    body: "We migrate existing records, deploy to the environment the institution can actually run — on-premise, intranet or cloud — and train staff on the system before it goes live.",
+    icon: "deploy",
+    body: "Records migrated, staff trained, live on infrastructure you can run.",
+    output: "Live system",
   },
   {
     step: "06",
     name: "Support",
-    body: "We stay available after handover: fixes, refinements, and administrator training so the client's own team can carry the system forward.",
+    icon: "support",
+    body: "Fixes, refinements and admin training after handover.",
+    output: "Handover pack",
   },
-] as const
+]

@@ -69,7 +69,7 @@ export async function WorkCardFeatured({
         <p className="eyebrow text-brand-text">
           {item.client === item.title ? (item.category ?? "Project") : item.client}
         </p>
-        <h3 className="display mt-4 text-3xl sm:text-4xl">
+        <h3 className="mt-3 text-2xl font-medium leading-snug sm:text-[1.75rem]">
           <Link
             href={`/work/${item.slug}`}
             className="after:absolute after:inset-0 focus-visible:outline-none"
@@ -77,17 +77,17 @@ export async function WorkCardFeatured({
             {item.title}
           </Link>
         </h3>
-        <p className="mt-5 text-muted-foreground">{item.summary}</p>
+        <p className="mt-3 text-muted-foreground">{item.summary}</p>
 
         {item.category || item.sector || item.year ? (
-          <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4 border-t border-border pt-6">
+          <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-3 border-t border-border pt-4">
             {item.category ? <Fact label="Discipline" value={item.category} /> : null}
             {item.sector ? <Fact label="Sector" value={item.sector} /> : null}
             {item.year ? <Fact label="Year" value={item.year} /> : null}
           </dl>
         ) : null}
 
-        <p className="mt-7 inline-flex items-center gap-2 text-[0.9375rem] font-medium text-foreground transition-colors group-hover:text-brand-text">
+        <p className="mt-5 inline-flex items-center gap-2 text-[0.9375rem] font-medium text-foreground transition-colors group-hover:text-brand-text">
           <span className="border-b border-current/25 pb-0.5">View project</span>
           <Arrow />
         </p>
@@ -105,13 +105,13 @@ export async function WorkCardStandard({ item }: { item: CaseStudy }) {
         sizes="(min-width: 1024px) 45vw, 100vw"
         className="transition-shadow duration-300 group-hover:shadow-frame-lg"
       />
-      <div className="mt-6">
-        <p className="text-xs uppercase tracking-wider text-muted-foreground">
+      <div className="mt-4">
+        <p className="text-2xs uppercase tracking-[0.14em] text-muted-foreground">
           {[item.client === item.title ? null : item.client, item.category]
             .filter(Boolean)
             .join(" · ")}
         </p>
-        <h3 className="display mt-2 text-2xl sm:text-3xl">
+        <h3 className="mt-2 text-xl font-medium leading-snug sm:text-2xl">
           <Link
             href={`/work/${item.slug}`}
             className="after:absolute after:inset-0 focus-visible:outline-none"
@@ -119,7 +119,7 @@ export async function WorkCardStandard({ item }: { item: CaseStudy }) {
             {item.title}
           </Link>
         </h3>
-        <p className="mt-3 text-muted-foreground">{item.summary}</p>
+        <p className="mt-2.5 text-sm text-muted-foreground">{item.summary}</p>
       </div>
     </article>
   )
@@ -131,12 +131,12 @@ export function WorkRow({ item }: { item: CaseStudy }) {
     <article className="group relative border-b border-border">
       <Link
         href={`/work/${item.slug}`}
-        className="grid gap-2 py-7 sm:grid-cols-12 sm:items-baseline sm:gap-8"
+        className="grid gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-8"
       >
-        <h3 className="text-xl font-medium text-foreground transition-colors group-hover:text-brand-text sm:col-span-4">
+        <h3 className="font-medium text-foreground transition-colors group-hover:text-brand-text sm:col-span-4">
           {item.title}
         </h3>
-        <p className="text-muted-foreground sm:col-span-6">{item.summary}</p>
+        <p className="text-sm text-muted-foreground sm:col-span-6">{item.summary}</p>
         <span className="hidden justify-end sm:col-span-2 sm:flex">
           <Arrow className="text-muted-foreground transition-colors group-hover:text-brand-text" />
         </span>
@@ -148,10 +148,10 @@ export function WorkRow({ item }: { item: CaseStudy }) {
 function Fact({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-xs uppercase tracking-wider text-muted-foreground">
+      <dt className="text-2xs uppercase tracking-[0.14em] text-muted-foreground">
         {label}
       </dt>
-      <dd className="mt-1 text-sm text-foreground">{value}</dd>
+      <dd className="mt-1 text-sm font-medium text-foreground">{value}</dd>
     </div>
   )
 }

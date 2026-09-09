@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils"
 
 type Tone = "paper" | "surface" | "sunken" | "ink"
-type Space = "sm" | "md" | "lg" | "xl"
+type Space = "xs" | "sm" | "md" | "lg" | "xl"
 
 const tones: Record<Tone, string> = {
   paper: "bg-background",
@@ -11,10 +11,11 @@ const tones: Record<Tone, string> = {
 }
 
 const spacing: Record<Space, string> = {
-  sm: "py-14 sm:py-16",
-  md: "py-16 sm:py-20 lg:py-24",
-  lg: "py-20 sm:py-28 lg:py-32",
-  xl: "py-24 sm:py-32 lg:py-40",
+  xs: "py-8 sm:py-10",
+  sm: "py-10 sm:py-12",
+  md: "py-12 sm:py-14 lg:py-16",
+  lg: "py-14 sm:py-18 lg:py-20",
+  xl: "py-16 sm:py-20 lg:py-24",
 }
 
 export function Section({
@@ -77,10 +78,7 @@ export function Eyebrow({
   className?: string
 }) {
   return (
-    <p className={cn("eyebrow text-brand", className)}>
-      <span className="sr-only">Section: </span>
-      {children}
-    </p>
+    <p className={cn("eyebrow text-brand-text", className)}>{children}</p>
   )
 }
 
@@ -104,7 +102,7 @@ export function SectionHeader({
   return (
     <div
       className={cn(
-        "flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between",
+        "flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between",
         align === "center" && "lg:flex-col lg:items-center",
         className
       )}
@@ -115,12 +113,14 @@ export function SectionHeader({
           align === "center" && "mx-auto text-center"
         )}
       >
-        {eyebrow ? <Eyebrow className="mb-4">{eyebrow}</Eyebrow> : null}
-        <Heading className="display text-4xl sm:text-5xl lg:text-6xl">
+        {eyebrow ? <Eyebrow className="mb-3">{eyebrow}</Eyebrow> : null}
+        <Heading className="display text-3xl sm:text-4xl lg:text-5xl">
           {title}
         </Heading>
         {lede ? (
-          <p className="mt-5 text-lg text-muted-foreground sm:text-xl">{lede}</p>
+          <p className="mt-4 max-w-xl text-[1.0625rem] text-muted-foreground">
+            {lede}
+          </p>
         ) : null}
       </div>
       {actions ? <div className="shrink-0">{actions}</div> : null}

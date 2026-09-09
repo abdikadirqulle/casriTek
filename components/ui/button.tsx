@@ -15,7 +15,7 @@ const buttonVariants = cva(
         outline:
           "border border-border-strong bg-transparent text-foreground hover:border-foreground hover:bg-foreground/[0.04]",
         ghost: "text-foreground hover:bg-foreground/[0.06]",
-        link: "text-foreground underline underline-offset-4 hover:text-brand",
+        link: "text-foreground underline underline-offset-4 hover:text-brand-text",
       },
       size: {
         sm: "h-9 px-3.5 text-sm",

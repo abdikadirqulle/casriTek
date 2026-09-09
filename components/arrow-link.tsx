@@ -34,7 +34,7 @@ export function ArrowLink({
   )
 
   const classes = cn(
-    "group inline-flex items-center gap-2 text-[0.9375rem] font-medium text-foreground hover:text-brand transition-colors",
+    "group inline-flex items-center gap-2 text-[0.9375rem] font-medium text-foreground hover:text-brand-text transition-colors",
     className
   )
 

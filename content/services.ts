@@ -1,6 +1,11 @@
+import type { IconName } from "@/components/icon"
+
 export type Service = {
   slug: string
   title: string
+  icon: IconName
+  /** One line for scanning — used on the home page list and service headers. */
+  short: string
   /** The client-side problem this service answers. */
   problem: string
   /** What Casritek actually does about it. */
@@ -15,10 +20,13 @@ export const services: Service[] = [
   {
     slug: "custom-software",
     title: "Custom Software & Web Applications",
+    icon: "software",
+    short:
+      "Systems built around the real workflow, not around a product's assumptions.",
     problem:
-      "Off-the-shelf products rarely match how an institution actually works. Teams end up bending their process around the software, or abandoning it for spreadsheets and paper.",
+      "Off-the-shelf products rarely match how an institution works. Teams bend their process around the software — or abandon it for spreadsheets.",
     approach:
-      "We build the system around the real workflow — the forms staff already fill in, the approvals that already exist, the reports that are already required — and deliver it in stages so it can be used before it is finished.",
+      "We build around the forms staff already fill in and the approvals that already exist, delivered in stages so it can be used before it is finished.",
     deliverables: [
       "Web applications built for the workflow, not around it",
       "Role-based access reflecting the real chain of authority",
@@ -31,10 +39,13 @@ export const services: Service[] = [
   {
     slug: "management-information-systems",
     title: "Management Information Systems",
+    icon: "mis",
+    short:
+      "One system of record, and the reports management actually needs.",
     problem:
-      "Records exist, but they sit in ledgers, folders and individual spreadsheets. Nobody can answer a simple question about the whole organisation without a week of manual collation.",
+      "Records exist, but sit in ledgers, folders and individual spreadsheets. Nobody can answer a question about the whole organisation without a week of collation.",
     approach:
-      "We consolidate records into one system with a single definition of each entity, then build the views and reports that turn day-to-day data entry into management information.",
+      "We consolidate records under a single definition of each entity, then build the views that turn daily data entry into management information.",
     deliverables: [
       "Centralised record management with audit trails",
       "Dashboards and periodic reports for decision-makers",
@@ -46,10 +57,13 @@ export const services: Service[] = [
   {
     slug: "digital-transformation",
     title: "Digital Transformation",
+    icon: "transformation",
+    short:
+      "Examine the process before automating it.",
     problem:
-      "Digitising a paper process one-to-one usually reproduces its bottlenecks on a screen. The process itself has to be examined first.",
+      "Digitising a paper process one-to-one reproduces its bottlenecks on a screen.",
     approach:
-      "We map the process as it is actually performed, identify what can be removed rather than automated, and sequence the change so staff are carried through it instead of surprised by it.",
+      "We map the process as performed, identify what can be removed rather than automated, and sequence the change so staff are carried through it.",
     deliverables: [
       "Current-state process mapping",
       "Target operating model and phased roadmap",
@@ -60,10 +74,13 @@ export const services: Service[] = [
   {
     slug: "ict-consultancy",
     title: "ICT Consultancy",
+    icon: "consultancy",
+    short:
+      "An independent technical view, written for the people signing it off.",
     problem:
-      "Technology decisions get made under procurement pressure, without an independent view of what is actually needed or what it will cost to run.",
+      "Technology decisions get made under procurement pressure, with no independent view of what is needed or what it costs to run.",
     approach:
-      "We provide an independent technical assessment — of a proposal, a vendor, an existing system, or a plan — written for the people who have to sign it off.",
+      "We assess the proposal, the vendor, the existing system or the plan, and report in terms a non-technical sponsor can act on.",
     deliverables: [
       "Technical assessment and options appraisal",
       "Architecture and infrastructure review",
@@ -74,10 +91,13 @@ export const services: Service[] = [
   {
     slug: "systems-analysis",
     title: "Systems Analysis & Requirements Gathering",
+    icon: "analysis",
+    short:
+      "Specifications precise enough to build from, plain enough to approve.",
     problem:
-      "Most failed systems were specified before anyone spoke to the people who would use them. The requirement document described the org chart, not the work.",
+      "Most failed systems were specified before anyone spoke to the people who would use them.",
     approach:
-      "We sit with the staff who do the work, document the process as performed, and produce a specification precise enough to build from and plain enough for a non-technical sponsor to approve.",
+      "We sit with the staff who do the work, document the process as performed, and agree acceptance criteria before build begins.",
     deliverables: [
       "Stakeholder interviews and workshops",
       "As-is and to-be process documentation",
@@ -89,10 +109,13 @@ export const services: Service[] = [
   {
     slug: "website-development",
     title: "Website Development",
+    icon: "website",
+    short:
+      "Fast, accessible sites your own team can maintain.",
     problem:
-      "An institution's website is often the first thing a citizen, donor or partner checks — and often the least maintained thing it owns.",
+      "An institution's website is often the first thing a citizen, donor or partner checks — and the least maintained thing it owns.",
     approach:
-      "We build fast, accessible, content-managed sites that internal staff can actually update, and that work on the connections and devices the audience really has.",
+      "We build content-managed sites that work on the connections and devices the audience really has.",
     deliverables: [
       "Institutional and corporate websites",
       "Content management the client's own team can run",
@@ -105,10 +128,13 @@ export const services: Service[] = [
   {
     slug: "training-capacity-building",
     title: "Training & Capacity Building",
+    icon: "training",
+    short:
+      "The capability stays after the contract ends.",
     problem:
-      "A system that only the vendor understands is a liability. When the contract ends, the capability leaves with it.",
+      "A system only the vendor understands is a liability.",
     approach:
-      "We train the client's staff to operate and administer what we build, and document it well enough that the training holds after we are gone.",
+      "We train client staff to operate and administer what we build, and document it well enough that the training holds.",
     deliverables: [
       "Role-based user training for operational staff",
       "Administrator and technical handover training",

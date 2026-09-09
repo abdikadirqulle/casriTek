@@ -63,7 +63,7 @@ export function ContactForm() {
           address you gave us. If it&apos;s urgent, call{" "}
           <a
             href="tel:+252612037075"
-            className="text-foreground underline underline-offset-4 hover:text-brand"
+            className="text-foreground underline underline-offset-4 hover:text-brand-text"
           >
             +252 61 2037075
           </a>
@@ -266,7 +266,7 @@ function Field({
       <label htmlFor={id} className="block text-sm font-medium text-foreground">
         {label}
         {required ? (
-          <span className="ml-1 text-brand" aria-hidden="true">
+          <span className="ml-1 text-brand-text" aria-hidden="true">
             *
           </span>
         ) : (

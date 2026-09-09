@@ -16,7 +16,7 @@ export function SiteFooter() {
   return (
     <footer className="on-ink border-t border-border bg-background">
       <Container>
-        <div className="grid gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:gap-8">
+        <div className="grid gap-10 py-12 sm:py-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <Image
@@ -30,15 +30,15 @@ export function SiteFooter() {
                 Casritek
               </span>
             </Link>
-            <p className="mt-5 max-w-xs text-sm text-muted-foreground">
+            <p className="mt-4 max-w-xs text-sm text-muted-foreground">
               {company.positioning}
             </p>
-            <address className="mt-6 space-y-1 text-sm not-italic text-muted-foreground">
+            <address className="mt-5 space-y-1 text-sm not-italic text-muted-foreground">
               <p>{company.location.display}</p>
               <p>
                 <a
                   href={`mailto:${company.email}`}
-                  className="text-foreground transition-colors hover:text-brand"
+                  className="text-foreground transition-colors hover:text-brand-text"
                 >
                   {company.email}
                 </a>
@@ -46,7 +46,7 @@ export function SiteFooter() {
               <p>
                 <a
                   href={`tel:${company.phoneHref}`}
-                  className="text-foreground transition-colors hover:text-brand"
+                  className="text-foreground transition-colors hover:text-brand-text"
                 >
                   {company.phone}
                 </a>
@@ -58,7 +58,7 @@ export function SiteFooter() {
             <div className="grid gap-10 sm:grid-cols-3">
               <div>
                 <h2 className="eyebrow text-ink-400">Services</h2>
-                <ul className="mt-5 space-y-3">
+                <ul className="mt-4 space-y-2.5">
                   {services.slice(0, 5).map((s) => (
                     <li key={s.slug}>
                       <Link
@@ -72,7 +72,7 @@ export function SiteFooter() {
                   <li>
                     <Link
                       href="/services"
-                      className="text-sm text-foreground transition-colors hover:text-brand"
+                      className="text-sm text-foreground transition-colors hover:text-brand-text"
                     >
                       All services
                     </Link>
@@ -82,7 +82,7 @@ export function SiteFooter() {
 
               <div>
                 <h2 className="eyebrow text-ink-400">Work</h2>
-                <ul className="mt-5 space-y-3">
+                <ul className="mt-4 space-y-2.5">
                   {featuredWork.slice(0, 4).map((w) => (
                     <li key={w.slug}>
                       <Link
@@ -96,7 +96,7 @@ export function SiteFooter() {
                   <li>
                     <Link
                       href="/work"
-                      className="text-sm text-foreground transition-colors hover:text-brand"
+                      className="text-sm text-foreground transition-colors hover:text-brand-text"
                     >
                       All work
                     </Link>
@@ -106,7 +106,7 @@ export function SiteFooter() {
 
               <div>
                 <h2 className="eyebrow text-ink-400">Company</h2>
-                <ul className="mt-5 space-y-3">
+                <ul className="mt-4 space-y-2.5">
                   <li>
                     <Link
                       href="/about"
@@ -134,7 +134,7 @@ export function SiteFooter() {
                 </ul>
 
                 <h2 className="eyebrow mt-8 text-ink-400">Follow</h2>
-                <ul className="mt-5 space-y-3">
+                <ul className="mt-4 space-y-2.5">
                   {social.map((s) => (
                     <li key={s.name}>
                       <a
@@ -153,7 +153,7 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-border py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 border-t border-border py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {company.name}. All rights reserved.
           </p>
