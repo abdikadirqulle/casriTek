@@ -14,12 +14,12 @@ import { getCaseStudy } from "@/content/work"
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Website design and development, custom software, web applications and systems, digital transformation, ICT consultancy, systems analysis and training.",
+    "Website design and development, mobile app development, custom software, publications and reports design, ICT consultancy and technical advisory, and training.",
   alternates: { canonical: "/services" },
   openGraph: {
-    title: "Services · Casritek",
+    title: "Services · CasriTek",
     description:
-      "Website design and development, custom software, web applications and systems, digital transformation, ICT consultancy, systems analysis and training.",
+      "Website design and development, mobile app development, custom software, publications and reports design, ICT consultancy and technical advisory, and training.",
     url: "/services",
   },
 }
@@ -29,8 +29,8 @@ export default function ServicesPage() {
     <>
       <PageBanner
         crumbs={[{ name: "Services" }]}
-        title="We start with the problem, not the platform."
-        lede="Seven services. Each one exists because clients keep arriving with the same situation, so each is described that way: the problem, what we do about it, and what you end up with."
+        title="Six core services, built around what you need."
+        lede="Our services combine technology, creativity and professional expertise to help organisations achieve their goals."
       />
 
       <Section tone="sunken" space="lg">
@@ -81,8 +81,8 @@ export default function ServicesPage() {
                           <h2 className="display mt-3 text-2xl sm:text-3xl">
                             {service.title}
                           </h2>
-                          <p className="mt-3 max-w-xl text-lg text-muted-foreground">
-                            {service.short}
+                          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+                            {service.description}
                           </p>
                         </div>
                         <IconTile className="hidden size-14 sm:flex">
@@ -90,31 +90,12 @@ export default function ServicesPage() {
                         </IconTile>
                       </div>
 
-                      <div className="mt-8 grid gap-8 border-t border-border pt-8 md:grid-cols-2">
-                        <div>
-                          <h3 className="text-sm font-semibold text-foreground">
-                            The situation
-                          </h3>
-                          <p className="mt-2 text-[0.9375rem] text-muted-foreground">
-                            {service.problem}
-                          </p>
-                        </div>
-                        <div>
-                          <h3 className="text-sm font-semibold text-foreground">
-                            What we do about it
-                          </h3>
-                          <p className="mt-2 text-[0.9375rem] text-muted-foreground">
-                            {service.approach}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="mt-8">
+                      <div className="mt-8 border-t border-border pt-8">
                         <h3 className="text-sm font-semibold text-foreground">
-                          What you get
+                          Services include
                         </h3>
                         <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-                          {service.deliverables.map((d) => (
+                          {service.includes.map((d) => (
                             <li
                               key={d}
                               className="flex items-start gap-3 text-[0.9375rem] text-foreground"
@@ -166,8 +147,8 @@ export default function ServicesPage() {
           <SectionHeader
             align="center"
             eyebrow="How we work"
-            title="The same six stages, whatever we build."
-            lede="A five-page website and a full system follow the same path. One just takes longer than the other."
+            title="The same five stages, whatever we deliver."
+            lede="The details are adapted to each project, whether it is a website, a software application, a publication or a consultancy assignment."
           />
           <ProcessTrack />
         </Container>

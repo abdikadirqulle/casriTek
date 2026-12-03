@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og"
 
 export const runtime = "nodejs"
-export const alt = "Casritek — ICT Solutions, Software & Digital Agency"
+export const alt = "CasriTek — ICT Solutions & Consultancy"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -30,7 +30,7 @@ export default async function OpengraphImage() {
             }}
           />
           <div style={{ color: "#FAFAF8", fontSize: 34, fontWeight: 600 }}>
-            Casritek
+            CasriTek
           </div>
         </div>
 
@@ -53,7 +53,7 @@ export default async function OpengraphImage() {
             The website your customers see. The software your team runs on.
           </div>
           <div style={{ color: "#8C939C", fontSize: 28 }}>
-            ICT Solutions, Software &amp; Digital Agency
+            ICT Solutions &amp; Consultancy
           </div>
         </div>
       </div>

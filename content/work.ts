@@ -1,5 +1,5 @@
 /**
- * Portfolio source of truth — real Casritek projects only.
+ * Portfolio source of truth — real CasriTek projects only.
  *
  * IMAGERY: one image per project — public/work/<slug>/cover.png. That single
  * file serves the home page, /work and the case-study hero. Projects without
@@ -88,9 +88,8 @@ export const work: CaseStudy[] = [
       "Operational workflows",
     ],
     services: [
-      "systems-analysis",
+      "ict-consultancy",
       "custom-software",
-      "management-information-systems",
     ],
     needs: [
       "Client / institution name, if it may be published",
@@ -120,9 +119,8 @@ export const work: CaseStudy[] = [
       "Prison administrative workflows",
     ],
     services: [
-      "systems-analysis",
+      "ict-consultancy",
       "custom-software",
-      "management-information-systems",
       "training-capacity-building",
     ],
     needs: [
@@ -154,9 +152,8 @@ export const work: CaseStudy[] = [
       "Digital certificate with QR code",
     ],
     services: [
-      "systems-analysis",
+      "ict-consultancy",
       "custom-software",
-      "management-information-systems",
     ],
     needs: [
       "Year delivered",
@@ -190,9 +187,8 @@ export const work: CaseStudy[] = [
       "Notary office operations",
     ],
     services: [
-      "systems-analysis",
+      "ict-consultancy",
       "custom-software",
-      "management-information-systems",
     ],
     needs: [
       "Year delivered",
@@ -228,7 +224,6 @@ export const work: CaseStudy[] = [
     services: [
       "website-development",
       "custom-software",
-      "management-information-systems",
     ],
     needs: [
       "CONFIRM: I have described this as a website plus the staff platform behind it, based on the storefront cover and its Staff sign-in. Tell me if the balance is wrong.",
@@ -307,7 +302,7 @@ export const work: CaseStudy[] = [
       "Official website work for the Ministry of Justice and Constitutional Affairs.",
     description:
       "The ministry's public face: departments, news and media, and laws and publications, presented so citizens and partners can find what they need.",
-    services: ["website-development", "digital-transformation"],
+    services: ["website-development"],
     needs: [
       "Live URL",
       "Year delivered",

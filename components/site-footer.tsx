@@ -33,13 +33,16 @@ export function SiteFooter() {
                 className="size-8"
               />
               <span className="text-[1.3rem] font-semibold tracking-tight text-foreground">
-                Casritek
+                CasriTek
               </span>
             </Link>
             <p className="mt-5 max-w-sm text-[0.9375rem] text-muted-foreground">
-              A digital and software agency. We design and build websites,
-              custom software and business systems, and stay on after launch to
-              keep them running.
+              A Somalia-based ICT solutions and consultancy company, providing
+              technology, design and advisory services to businesses, government
+              institutions and NGOs.
+            </p>
+            <p className="mt-4 text-sm font-semibold text-foreground">
+              {company.motto}
             </p>
             <SocialLinks variant="tile" className="mt-6" />
           </div>

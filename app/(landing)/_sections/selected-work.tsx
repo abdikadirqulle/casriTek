@@ -11,7 +11,7 @@ export function SelectedWork() {
         <SectionHeader
           eyebrow="Selected work"
           title="Work you can open and look at."
-          lede={`${featuredWork.length} of the ${work.length} projects in our portfolio. Websites for businesses, and the systems running behind them.`}
+          lede={`${featuredWork.length} of the ${work.length} projects in our portfolio. Websites for businesses and institutions, and custom digital systems.`}
           actions={<ArrowLink href="/work">View all projects</ArrowLink>}
         />
 

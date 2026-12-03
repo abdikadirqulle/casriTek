@@ -24,7 +24,7 @@ export function SocialLinks({
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Casritek on ${name}`}
+            aria-label={`CasriTek on ${name}`}
             className={cn(
               "flex items-center justify-center text-muted-foreground transition-colors hover:text-brand-text",
               variant === "tile"

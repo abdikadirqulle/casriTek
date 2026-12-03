@@ -8,8 +8,8 @@ export function HowWeWork() {
       <Container>
         <SectionHeader
           eyebrow="How we work"
-          title="Six stages. Something to sign off at each one."
-          lede="You see the project at every step, so nothing arrives as a surprise at the end."
+          title="A clear process, from first conversation to handover."
+          lede="We work the same way whether it is a website, a software application, a publication or a consultancy assignment."
           actions={<ArrowLink href="/about#how-we-work">Our approach</ArrowLink>}
         />
         <ProcessTrack />

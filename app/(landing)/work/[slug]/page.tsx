@@ -44,7 +44,7 @@ export async function generateMetadata({
     description: item.summary,
     alternates: { canonical: `/work/${item.slug}` },
     openGraph: {
-      title: `${name} · Casritek`,
+      title: `${name} · CasriTek`,
       description: item.summary,
       url: `/work/${item.slug}`,
       type: "article",

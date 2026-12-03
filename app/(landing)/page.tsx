@@ -4,13 +4,15 @@ import { AboutIntro } from "./_sections/about-intro"
 import { ServicesOverview } from "./_sections/services-overview"
 import { Numbers } from "./_sections/numbers"
 import { SelectedWork } from "./_sections/selected-work"
+import { Product } from "./_sections/product"
+import { WhyChoose } from "./_sections/why-choose"
 import { HowWeWork } from "./_sections/how-we-work"
 import { CTABand } from "@/components/blocks/cta-band"
 
 export const metadata: Metadata = {
-  title: { absolute: "Casritek — ICT Solutions, Software & Digital Agency" },
+  title: { absolute: "CasriTek — ICT Solutions & Consultancy" },
   description:
-    "Casritek is a digital and software agency. Website design, custom software and business systems for companies, NGOs and government institutions.",
+    "CasriTek is a Somalia-based ICT solutions and consultancy company. Websites, mobile apps, custom software, publications, consultancy and training for businesses, government institutions and NGOs.",
   alternates: { canonical: "/" },
 }
 
@@ -22,6 +24,8 @@ export default function HomePage() {
       <ServicesOverview />
       <Numbers />
       <SelectedWork />
+      <Product />
+      <WhyChoose />
       <HowWeWork />
       <CTABand tone="sunken" />
     </>

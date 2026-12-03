@@ -9,31 +9,32 @@ const layers: {
     label: "Who we work with",
     nodes: [
       { name: "Businesses", icon: "business" },
-      { name: "NGOs", icon: "ngo" },
       { name: "Government", icon: "government" },
-      { name: "Schools", icon: "education" },
+      { name: "NGOs", icon: "ngo" },
+      { name: "Education", icon: "education" },
     ],
   },
   {
     label: "What we build",
     nodes: [
       { name: "Websites" },
-      { name: "Web apps & systems" },
+      { name: "Mobile apps" },
       { name: "Custom software" },
+      { name: "Publications" },
     ],
   },
   {
-    label: "What it runs on",
+    label: "What supports it",
     nodes: [
-      { name: "On-premise" },
-      { name: "Intranet" },
-      { name: "Cloud" },
+      { name: "Consultancy" },
+      { name: "Technical advisory" },
+      { name: "Training" },
     ],
   },
 ]
 
 /**
- * A stacked schematic of what Casritek does — who it is for, what gets built,
+ * A stacked schematic of what CasriTek does — who it is for, what gets built,
  * and where it runs. Deliberately abstract; asserts nothing about a specific
  * project.
  */

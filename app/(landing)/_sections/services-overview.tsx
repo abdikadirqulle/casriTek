@@ -2,6 +2,7 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { Section, Container, SectionHeader, IconTile } from "@/components/section"
 import { Reveal } from "@/components/reveal"
+import { ArrowLink } from "@/components/arrow-link"
 import { Icon } from "@/components/icon"
 import { services } from "@/content/services"
 
@@ -12,16 +13,16 @@ export function ServicesOverview() {
         <SectionHeader
           align="center"
           eyebrow="What we do"
-          title="Seven services, one way of working."
-          lede="Design and build come first. Analysis, advice and training are there to make the build go right."
+          title="Six core services."
+          lede="Technology, creativity and professional expertise, combined to help organisations reach their goals."
         />
 
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, i) => (
-            <Reveal as="li" key={service.slug} delay={(i % 4) * 60}>
+            <Reveal as="li" key={service.slug} delay={(i % 3) * 60}>
               <Link
                 href={`/services#${service.slug}`}
-                className="card card-lift group flex h-full flex-col p-6"
+                className="card card-lift group flex h-full flex-col p-6 sm:p-7"
               >
                 <div className="flex items-start justify-between">
                   <IconTile>
@@ -47,32 +48,12 @@ export function ServicesOverview() {
               </Link>
             </Reveal>
           ))}
-
-          {/* Eighth cell: closes the grid and catches the undecided. */}
-          <Reveal as="li" delay={180}>
-            <Link
-              href="/contact"
-              className="on-ink group flex h-full flex-col justify-between rounded-[0.875rem] bg-background p-6"
-            >
-              <h3 className="text-lg font-semibold leading-snug tracking-tight">
-                Not sure which one you need?
-              </h3>
-              <div>
-                <p className="mt-2 text-[0.9375rem] text-muted-foreground">
-                  Describe the problem and we&apos;ll tell you where we&apos;d
-                  start.
-                </p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-text">
-                  Ask us
-                  <ArrowRight
-                    className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </span>
-              </div>
-            </Link>
-          </Reveal>
         </ul>
+
+        <p className="mt-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center text-muted-foreground">
+          Not sure which one you need?
+          <ArrowLink href="/contact">Tell us the problem</ArrowLink>
+        </p>
       </Container>
     </Section>
   )

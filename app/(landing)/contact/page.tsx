@@ -10,12 +10,12 @@ import { company } from "@/content/company"
 export const metadata: Metadata = {
   title: "Start a Project",
   description:
-    "Tell us what you need. Casritek builds websites, software and systems for businesses, NGOs and government institutions.",
+    "Tell us what you need. CasriTek builds websites, software and systems for businesses, NGOs and government institutions.",
   alternates: { canonical: "/contact" },
   openGraph: {
-    title: "Start a Project · Casritek",
+    title: "Start a Project · CasriTek",
     description:
-      "Tell us what you need. Casritek builds websites, software and systems for businesses, NGOs and government institutions.",
+      "Tell us what you need. CasriTek builds websites, software and systems for businesses, NGOs and government institutions.",
     url: "/contact",
   },
 }

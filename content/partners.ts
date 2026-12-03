@@ -1,5 +1,5 @@
 /**
- * Organisations Casritek partners with.
+ * Organisations CasriTek partners with.
  *
  * Deliberately empty. No partner assets exist in the repository yet, and a
  * relationship is never inferred from a logo file alone.

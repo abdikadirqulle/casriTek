@@ -30,21 +30,23 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://casritek.com"
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Casritek — ICT Solutions, Software & Digital Agency",
-    template: "%s · Casritek",
+    default: "CasriTek — ICT Solutions & Consultancy",
+    template: "%s · CasriTek",
   },
   description:
-    "Casritek is a digital and software agency. We build websites, custom software and business systems for companies, NGOs and government institutions.",
+    "CasriTek is a Somalia-based ICT solutions and consultancy company. Websites, mobile apps, custom software, publications, consultancy and training for businesses, government institutions and NGOs.",
   applicationName: company.name,
   keywords: [
-    "web design agency",
+    "ICT solutions Somalia",
+    "mobile app development",
+    "annual report design",
     "website development",
     "custom software development",
     "web application development",
     "ICT consultancy",
     "management information systems",
-    "digital agency",
-    "software development agency",
+    "technical advisory",
+    "ICT training",
   ],
   authors: [{ name: company.name }],
   creator: company.name,
@@ -55,15 +57,15 @@ export const metadata: Metadata = {
     locale: "en",
     url: siteUrl,
     siteName: company.name,
-    title: "Casritek — ICT Solutions, Software & Digital Agency",
+    title: "CasriTek — ICT Solutions & Consultancy",
     description:
-      "We design and build websites, software and systems that help organisations work better.",
+      "Technology, design and advisory services for businesses, government institutions and NGOs.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Casritek — ICT Solutions, Software & Digital Agency",
+    title: "CasriTek — ICT Solutions & Consultancy",
     description:
-      "We design and build websites, software and systems that help organisations work better.",
+      "Technology, design and advisory services for businesses, government institutions and NGOs.",
   },
   robots: {
     index: true,
@@ -89,7 +91,9 @@ const organizationSchema = {
   url: siteUrl,
   logo: `${siteUrl}/casritek/logo.png`,
   description:
-    "Digital and software agency building websites, custom software and business systems for companies, NGOs and government institutions.",
+    "Somalia-based ICT solutions and consultancy company providing technology, design and advisory services to businesses, government institutions and NGOs.",
+  foundingDate: String(company.founded),
+  slogan: company.motto,
   email: company.email,
   telephone: company.phone,
   sameAs: Object.values(company.social),

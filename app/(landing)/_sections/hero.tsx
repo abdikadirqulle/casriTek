@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Reveal } from "@/components/reveal"
 import { Icon } from "@/components/icon"
 import { TeamAtWork } from "@/components/illustrations/team-at-work"
-import { audiences } from "@/content/company"
+import { audiences, company } from "@/content/company"
 
 export function Hero() {
   return (
@@ -15,7 +15,7 @@ export function Hero() {
           <div className="grid items-center gap-12 pb-28 pt-12 sm:pb-32 sm:pt-16 lg:grid-cols-12 lg:gap-10 lg:pb-36 lg:pt-20">
             <div className="lg:col-span-6">
               <Reveal>
-                <Eyebrow>Digital &amp; software agency</Eyebrow>
+                <Eyebrow>{company.tagline}</Eyebrow>
               </Reveal>
 
               <Reveal delay={60}>
@@ -29,10 +29,10 @@ export function Hero() {
 
               <Reveal delay={110}>
                 <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-                  Casritek designs and builds websites, custom software and
-                  business systems for companies, NGOs, government offices and
-                  schools. One team does the design and the engineering, and we
-                  stay on after launch.
+                  CasriTek is a Somalia-based ICT solutions and consultancy
+                  company. We design websites, build mobile apps and custom
+                  software, produce reports and publications, and advise
+                  businesses, government institutions and NGOs on technology.
                 </p>
               </Reveal>
 
@@ -58,19 +58,17 @@ export function Hero() {
         </Container>
       </section>
 
-      {/* Who we work with — rides up over the foot of the hero. */}
+      {/* Industries we serve — rides up over the foot of the hero. */}
       <div className="relative z-10 -mt-16 sm:-mt-20">
         <Container>
           <Reveal>
-            <ul className="card grid overflow-hidden shadow-frame sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="grid gap-px overflow-hidden rounded-[0.875rem] border border-border bg-border shadow-frame sm:grid-cols-2 lg:grid-cols-5">
               {audiences.map((a, i) => (
                 <li
                   key={a.title}
                   className={
-                    "flex gap-4 border-border p-5 sm:p-6 " +
-                    (i > 0 ? "border-t sm:border-t-0 " : "") +
-                    (i % 2 === 1 ? "sm:border-l " : "") +
-                    (i >= 2 ? "sm:border-t lg:border-t-0 lg:border-l " : "")
+                    "flex gap-4 bg-surface p-5 lg:flex-col lg:gap-3 " +
+                    (i === audiences.length - 1 ? "sm:col-span-2 lg:col-span-1" : "")
                   }
                 >
                   <IconTile>
@@ -80,7 +78,7 @@ export function Hero() {
                     <h2 className="font-semibold leading-snug text-foreground">
                       {a.title}
                     </h2>
-                    <p className="mt-1 text-sm text-muted-foreground">{a.body}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{a.short}</p>
                   </div>
                 </li>
               ))}

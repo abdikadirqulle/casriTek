@@ -7,7 +7,7 @@ export function WhatsAppButton() {
       href={`https://wa.me/${company.whatsapp}`}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with Casritek on WhatsApp"
+      aria-label="Chat with CasriTek on WhatsApp"
       className="group fixed bottom-5 right-5 z-40 flex h-14 items-center rounded-full bg-[hsl(var(--whatsapp))] pl-4 pr-4 text-white shadow-[0_10px_30px_-8px_hsl(var(--whatsapp)/0.7)] transition-transform duration-200 ease-out hover:-translate-y-0.5 sm:bottom-6 sm:right-6"
     >
       <svg viewBox="0 0 24 24" className="size-6 shrink-0" fill="currentColor" aria-hidden="true">

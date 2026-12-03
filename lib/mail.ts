@@ -52,7 +52,7 @@ export async function sendContactEmail(
 
   const apiKey = process.env.RESEND_API_KEY
   const to = process.env.CONTACT_INBOX ?? "info@casritek.com"
-  const from = process.env.CONTACT_FROM ?? "Casritek Website <onboarding@resend.dev>"
+  const from = process.env.CONTACT_FROM ?? "CasriTek Website <onboarding@resend.dev>"
 
   if (!apiKey) {
     console.error("[contact] RESEND_API_KEY is not set — email was not sent.")

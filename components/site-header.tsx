@@ -56,7 +56,7 @@ export function SiteHeader() {
         <Link
           href="/"
           className="flex shrink-0 items-center gap-2.5"
-          aria-label="Casritek — home"
+          aria-label="CasriTek — home"
         >
           <Image
             src="/casritek/logo.png"
@@ -67,7 +67,7 @@ export function SiteHeader() {
             priority
           />
           <span className="text-[1.3rem] font-semibold tracking-tight text-foreground">
-            Casritek
+            CasriTek
           </span>
         </Link>
 

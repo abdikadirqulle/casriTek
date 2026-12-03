@@ -11,12 +11,12 @@ import { groupLabels, groupOrder, work, workByGroup } from "@/content/work"
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Websites, software products and business systems built by Casritek — for companies, NGOs and government institutions.",
+    "Websites, software products and business systems built by CasriTek — for companies, NGOs and government institutions.",
   alternates: { canonical: "/work" },
   openGraph: {
-    title: "Work · Casritek",
+    title: "Work · CasriTek",
     description:
-      "Websites, software products and business systems built by Casritek.",
+      "Websites, software products and business systems built by CasriTek.",
     url: "/work",
   },
 }

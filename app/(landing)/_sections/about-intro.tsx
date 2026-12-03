@@ -4,13 +4,14 @@ import { Section, Container, Eyebrow } from "@/components/section"
 import { Button } from "@/components/ui/button"
 import { Reveal } from "@/components/reveal"
 import { PlanningSession } from "@/components/illustrations/planning-session"
+import { company } from "@/content/company"
 import { work } from "@/content/work"
 
 const points = [
-  "Design and engineering in one team",
-  "Built around how you already work",
-  "Fast on phones and slow connections",
-  "Training and handover included",
+  "Software development",
+  "Creative design",
+  "Technical advisory",
+  "Training and handover",
 ]
 
 export function AboutIntro() {
@@ -31,15 +32,16 @@ export function AboutIntro() {
           </Reveal>
 
           <Reveal delay={80} className="lg:col-span-6">
-            <Eyebrow>About Casritek</Eyebrow>
+            <Eyebrow>About CasriTek</Eyebrow>
             <h2 className="display mt-4 text-3xl sm:text-4xl lg:text-[2.25rem]">
-              One team for the part people see and the part that does the work.
+              Technology, design and advice from one team.
             </h2>
             <p className="mt-5 text-lg text-muted-foreground">
-              Some clients come to us for a website that finally does them
-              justice. Others need software to replace a pile of spreadsheets.
-              Often it&apos;s both, and we would rather build both than hand
-              half the job to someone else.
+              Established in {company.founded}, CasriTek brings software
+              development, creative design and technical expertise together.
+              From a modern website to a tailored software system or a
+              professionally designed annual report, we turn ideas and
+              organisational needs into practical solutions.
             </p>
 
             <ul className="mt-7 grid gap-x-8 gap-y-3.5 sm:grid-cols-2">

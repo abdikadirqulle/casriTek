@@ -1,11 +1,11 @@
 import { z } from "zod"
 
 export const projectTypes = [
-  "Custom software / web application",
-  "Management information system",
-  "Website development",
-  "ICT consultancy / assessment",
-  "Systems analysis & requirements",
+  "Website design & development",
+  "Mobile app development",
+  "Custom software development",
+  "Publications & reports design",
+  "ICT consultancy & technical advisory",
   "Training & capacity building",
   "Something else",
 ] as const

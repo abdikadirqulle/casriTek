@@ -1,56 +1,35 @@
-import type { IconName } from "@/components/icon"
-
 /**
- * Deliberately terse — this renders as a visual track, not prose.
- * One line per stage, plus the thing the client actually signs off.
+ * Our approach, from the company profile. The details adapt to each project —
+ * a website, a software application, a publication or a consultancy assignment.
  */
 export const process: readonly {
   step: string
   name: string
-  icon: IconName
   body: string
-  output: string
 }[] = [
   {
     step: "01",
     name: "Discover",
-    icon: "discover",
-    body: "We sit with your team and find out how the work really happens.",
-    output: "Process map",
+    body: "We understand your goals, audience, needs and existing challenges.",
   },
   {
     step: "02",
-    name: "Define",
-    icon: "define",
-    body: "We agree what gets built, and what done looks like.",
-    output: "Specification",
+    name: "Plan & design",
+    body: "We define the scope, agree on deliverables and set the solution or creative direction.",
   },
   {
     step: "03",
-    name: "Design",
-    icon: "design",
-    body: "We design the screens around the things people do most.",
-    output: "Reviewed prototype",
+    name: "Develop & create",
+    body: "We build the solution or produce the content and design, sharing progress and gathering feedback.",
   },
   {
     step: "04",
-    name: "Build",
-    icon: "build",
-    body: "We build in short stages you can open and click through.",
-    output: "Working release",
+    name: "Review & refine",
+    body: "We test functionality, review content and design, and refine the work with you.",
   },
   {
     step: "05",
-    name: "Deploy",
-    icon: "deploy",
-    body: "Data moved over, your team trained, and it goes live.",
-    output: "Live system",
-  },
-  {
-    step: "06",
-    name: "Support",
-    icon: "support",
-    body: "Fixes, improvements and someone to call after launch.",
-    output: "Handover pack",
+    name: "Deliver & empower",
+    body: "We deliver the approved outputs, provide training and documentation, and agree any follow-up.",
   },
 ]

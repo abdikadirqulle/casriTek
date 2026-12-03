@@ -1,43 +1,29 @@
 import type { Metadata } from "next"
-import Link from "next/link"
-import { ArrowRight } from "lucide-react"
 
 import { Section, Container, Eyebrow, SectionHeader, IconTile } from "@/components/section"
 import { PageBanner } from "@/components/page-banner"
 import { Reveal } from "@/components/reveal"
+import { ArrowLink } from "@/components/arrow-link"
 import { Icon } from "@/components/icon"
 import { CTABand } from "@/components/blocks/cta-band"
 import { ProcessTrack } from "@/components/blocks/process-track"
 import { Partners } from "@/components/blocks/partners"
 import { ArchitectureDiagram } from "@/components/blocks/architecture-diagram"
-import { values, audiences } from "@/content/company"
+import { company, values, audiences, vision, mission } from "@/content/company"
+
+const description =
+  "CasriTek is a Somalia-based ICT solutions and consultancy company, established in 2024, providing technology, design and advisory services to businesses, government institutions and NGOs."
 
 export const metadata: Metadata = {
   title: "About",
-  description:
-    "Casritek is a digital and software agency building websites, software and systems for businesses, NGOs and government institutions.",
+  description,
   alternates: { canonical: "/about" },
-  openGraph: {
-    title: "About · Casritek",
-    description:
-      "Casritek is a digital and software agency building websites, software and systems for businesses, NGOs and government institutions.",
-    url: "/about",
-  },
+  openGraph: { title: "About · CasriTek", description, url: "/about" },
 }
 
 const direction = [
-  {
-    label: "Mission",
-    body: "Build technology organisations can rely on, and can run themselves.",
-  },
-  {
-    label: "Vision",
-    body: "A region where good software is designed and built locally.",
-  },
-  {
-    label: "Goal",
-    body: "Close the gap between what an organisation needs and what it actually gets.",
-  },
+  { label: "Our vision", body: vision },
+  { label: "Our mission", body: mission },
 ]
 
 export default function AboutPage() {
@@ -45,8 +31,8 @@ export default function AboutPage() {
     <>
       <PageBanner
         crumbs={[{ name: "About" }]}
-        title="We help organisations use technology properly."
-        lede="Casritek is a digital and software agency. We build websites, software and systems for businesses, NGOs, government institutions and schools."
+        title="Empowering organisations through practical digital solutions."
+        lede={`Established in ${company.founded}, CasriTek is a Somalia-based ICT solutions and consultancy company.`}
       />
 
       {/* Who we are */}
@@ -56,33 +42,39 @@ export default function AboutPage() {
             <Reveal className="lg:col-span-6">
               <Eyebrow>Who we are</Eyebrow>
               <h2 className="display mt-4 text-3xl sm:text-4xl lg:text-[2.25rem]">
-                A small team that designs it, builds it and keeps it running.
+                Software development, creative design and technical expertise.
               </h2>
               <div className="mt-5 space-y-4 text-lg text-muted-foreground">
                 <p>
-                  Most of what we do falls into two kinds of job. The first is
-                  the public side: a website that shows an organisation as it
-                  really is and loads quickly on a phone. The second is the
-                  working side: the software a team signs in to every morning
-                  to do its job.
+                  CasriTek provides technology, design and advisory services to
+                  businesses, government institutions, NGOs and organisations
+                  across different industries.
                 </p>
                 <p>
-                  We do both under one roof, which matters more than it sounds.
-                  The people designing your site are the same people who know
-                  how the system behind it stores its data.
+                  We help our clients strengthen their digital presence,
+                  improve operations, communicate effectively and grow. From a
+                  modern website to a tailored software system or a
+                  professionally designed annual report, we turn ideas and
+                  organisational needs into practical solutions.
                 </p>
               </div>
-              <dl className="mt-8 grid gap-6 border-t border-border pt-6 sm:grid-cols-2">
+              <dl className="mt-8 grid gap-6 border-t border-border pt-6 sm:grid-cols-3">
                 <div>
-                  <dt className="text-sm text-muted-foreground">We build</dt>
+                  <dt className="text-sm text-muted-foreground">Established</dt>
                   <dd className="mt-1 font-semibold text-foreground">
-                    Websites, software and systems
+                    {company.founded}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-sm text-muted-foreground">We work with</dt>
+                  <dt className="text-sm text-muted-foreground">We provide</dt>
                   <dd className="mt-1 font-semibold text-foreground">
-                    Businesses, NGOs, government and schools
+                    Technology, design and advisory
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm text-muted-foreground">Our ambition</dt>
+                  <dd className="mt-1 font-semibold text-foreground">
+                    Serving clients across Somalia
                   </dd>
                 </div>
               </dl>
@@ -95,75 +87,42 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      {/* Mission / Vision / Goal */}
+      {/* Vision & mission */}
       <Section tone="ink" space="lg">
         <Container>
           <SectionHeader
             align="center"
             eyebrow="Our direction"
-            title="What we're here to do."
+            title="Vision and mission."
           />
-          <ol className="mt-12 grid gap-5 lg:grid-cols-3">
+          <ol className="mt-12 grid gap-5 lg:grid-cols-2">
             {direction.map((block, i) => (
               <Reveal
                 as="li"
                 key={block.label}
                 delay={i * 70}
-                className="card p-7 sm:p-8"
+                className="card p-7 sm:p-9"
               >
-                <span className="flex size-11 items-center justify-center rounded-lg bg-brand text-lg font-semibold text-brand-foreground">
-                  {i + 1}
+                <span className="numeral text-[3.25rem] text-brand-text">
+                  {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-6 text-xl font-semibold tracking-tight">
+                <h3 className="mt-5 text-xl font-semibold tracking-tight">
                   {block.label}
                 </h3>
-                <p className="mt-2 text-lg leading-snug text-muted-foreground">
-                  {block.body}
-                </p>
+                <p className="mt-3 text-lg text-muted-foreground">{block.body}</p>
               </Reveal>
             ))}
           </ol>
         </Container>
       </Section>
 
-      {/* Who we work with */}
-      <Section tone="sunken" space="lg">
-        <Container>
-          <SectionHeader
-            eyebrow="Who we work with"
-            title="Four kinds of client."
-            lede="A shop and a ministry want different things. Both want something that works and that they can keep running."
-          />
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {audiences.map((a, i) => (
-              <Reveal
-                as="li"
-                key={a.title}
-                delay={i * 60}
-                className="card p-6"
-              >
-                <IconTile>
-                  <Icon name={a.icon} />
-                </IconTile>
-                <h3 className="mt-5 text-lg font-semibold leading-snug tracking-tight text-foreground">
-                  {a.title}
-                </h3>
-                <p className="mt-2 text-[0.9375rem] text-muted-foreground">
-                  {a.body}
-                </p>
-              </Reveal>
-            ))}
-          </ul>
-        </Container>
-      </Section>
-
-      {/* Values */}
+      {/* Core values */}
       <Section tone="paper" space="lg">
         <Container>
           <SectionHeader
             align="center"
             eyebrow="What we stand for"
-            title="Five things we hold ourselves to."
+            title="Our core values."
           />
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {values.map((v, i) => (
@@ -184,34 +143,80 @@ export default function AboutPage() {
                 </p>
               </Reveal>
             ))}
-            <Reveal as="li" delay={120}>
-              <Link
-                href="/work"
-                className="on-ink group flex h-full flex-col justify-between rounded-[0.875rem] bg-background p-6 sm:p-7"
-              >
-                <h3 className="text-lg font-semibold leading-snug tracking-tight">
-                  Easier to show than to say.
-                </h3>
-                <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand-text">
-                  See it in our work
-                  <ArrowRight
-                    className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </span>
-              </Link>
-            </Reveal>
           </ul>
         </Container>
       </Section>
 
-      {/* How we work */}
+      {/* Industries */}
+      <Section tone="sunken" space="lg" id="industries">
+        <Container>
+          <SectionHeader
+            eyebrow="Industries we serve"
+            title="Organisations of different sizes and sectors."
+            lede="We adapt our approach to the goals, audiences and operating environment of each client."
+          />
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+            {audiences.map((a, i) => (
+              <Reveal
+                as="li"
+                key={a.title}
+                delay={(i % 3) * 60}
+                className={
+                  "card p-6 sm:p-7 " + (i < 3 ? "lg:col-span-2" : "lg:col-span-3")
+                }
+              >
+                <IconTile>
+                  <Icon name={a.icon} />
+                </IconTile>
+                <h3 className="mt-5 text-lg font-semibold leading-snug tracking-tight text-foreground">
+                  {a.title}
+                </h3>
+                <p className="mt-2 text-[0.9375rem] text-muted-foreground">
+                  {a.body}
+                </p>
+              </Reveal>
+            ))}
+          </ul>
+        </Container>
+      </Section>
+
+      {/* Team */}
+      <Section tone="paper" space="lg">
+        <Container>
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+            <Reveal className="lg:col-span-5">
+              <Eyebrow>Our team</Eyebrow>
+              <h2 className="display mt-4 text-3xl sm:text-4xl lg:text-[2.25rem]">
+                A small professional team.
+              </h2>
+            </Reveal>
+            <Reveal delay={80} className="space-y-4 text-lg text-muted-foreground lg:col-span-7">
+              <p>
+                CasriTek is built around a small professional team that brings
+                together technology, design and problem-solving skills. Working
+                collaboratively lets us adapt delivery to the needs of each
+                client and bring in specialised expertise when a project
+                requires it.
+              </p>
+              <p>
+                We are committed to continuous learning, professional
+                development and building solutions that create lasting value.
+              </p>
+              <ArrowLink href="/work" className="pt-2">
+                See what the team has built
+              </ArrowLink>
+            </Reveal>
+          </div>
+        </Container>
+      </Section>
+
+      {/* Approach */}
       <Section tone="sunken" space="lg" id="how-we-work">
         <Container>
           <SectionHeader
-            eyebrow="How we work"
+            eyebrow="Our approach"
             title="How a project runs."
-            lede="Every stage ends in something you can look at and approve, so you always know where the project is."
+            lede="A collaborative process that turns ideas into well-executed solutions."
           />
           <ProcessTrack />
         </Container>
