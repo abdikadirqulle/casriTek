@@ -3,9 +3,8 @@ import { ArrowRight, Check } from "lucide-react"
 import { Section, Container, Eyebrow } from "@/components/section"
 import { Button } from "@/components/ui/button"
 import { Reveal } from "@/components/reveal"
-import { BrowserFrame } from "@/components/browser-frame"
-import { getCoverImage } from "@/lib/work-assets"
-import { getCaseStudy, work } from "@/content/work"
+import { PlanningSession } from "@/components/illustrations/planning-session"
+import { work } from "@/content/work"
 
 const points = [
   "Design and engineering in one team",
@@ -14,35 +13,24 @@ const points = [
   "Training and handover included",
 ]
 
-export async function AboutIntro() {
-  const shown = getCaseStudy("ngo-registration-system")
-  const cover = shown ? await getCoverImage(shown.slug) : null
-
+export function AboutIntro() {
   return (
     <Section tone="paper" space="lg">
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {cover && shown ? (
-            <Reveal className="relative pb-8 pr-6 sm:pr-10 lg:col-span-6">
-              <BrowserFrame
-                src={cover.src}
-                alt={`${shown.client} — ${shown.title}`}
-                width={cover.width}
-                height={cover.height}
-                sizes="(min-width: 1024px) 40vw, 100vw"
-              />
-              <div className="absolute bottom-0 right-0 rounded-xl bg-brand px-6 py-5 text-brand-foreground shadow-frame-lg">
-                <p className="numeral text-[3.25rem]">{work.length}</p>
-                <p className="mt-2 text-sm font-semibold">
-                  projects in
-                  <br />
-                  the portfolio
-                </p>
-              </div>
-            </Reveal>
-          ) : null}
+          <Reveal className="relative pb-7 lg:col-span-6">
+            <PlanningSession className="h-auto w-full" />
+            <div className="absolute bottom-0 left-1/2 flex -translate-x-1/2 items-center gap-4 whitespace-nowrap rounded-xl bg-brand px-6 py-4 text-brand-foreground shadow-frame-lg">
+              <p className="numeral text-5xl">{work.length}</p>
+              <p className="text-sm font-semibold leading-snug">
+                projects in
+                <br />
+                the portfolio
+              </p>
+            </div>
+          </Reveal>
 
-          <Reveal delay={80} className={cover ? "lg:col-span-6" : "lg:col-span-8"}>
+          <Reveal delay={80} className="lg:col-span-6">
             <Eyebrow>About Casritek</Eyebrow>
             <h2 className="display mt-4 text-3xl sm:text-4xl lg:text-[2.75rem]">
               One team for the part people see and the part that does the work.

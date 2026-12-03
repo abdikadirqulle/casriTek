@@ -39,6 +39,7 @@
     --border-strong: 214 15% 80%;
 
     --ring: 24 98% 60%;
+    --whatsapp: 142 70% 40%;
     --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
 
@@ -89,8 +90,8 @@
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    line-height: 1.6;
+    font-size: 1rem;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-feature-settings: "kern", "liga", "calt";
@@ -121,8 +122,8 @@
   .display {
     font-family: var(--font-sans);
     font-weight: 700;
-    letter-spacing: -0.028em;
-    line-height: 1.08;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
   }
 
   .numeral {

@@ -1,6 +1,6 @@
-import { UtilityBar } from "@/components/utility-bar"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
+import { WhatsAppButton } from "@/components/whatsapp-button"
 
 export default function SiteLayout({
   children,
@@ -10,10 +10,10 @@ export default function SiteLayout({
   return (
     <>
       <div id="top" />
-      <UtilityBar />
       <SiteHeader />
       <main id="main">{children}</main>
       <SiteFooter />
+      <WhatsAppButton />
     </>
   )
 }

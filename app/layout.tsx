@@ -1,15 +1,16 @@
 import type { Metadata, Viewport } from "next"
 import localFont from "next/font/local"
+import { Poppins } from "next/font/google"
 import Script from "next/script"
 import { Analytics } from "@vercel/analytics/react"
 
 import "./globals.css"
 import { company } from "@/content/company"
 
-const sans = localFont({
-  src: "./fonts/WorkSansVF.ttf",
+const sans = Poppins({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
-  weight: "100 900",
   display: "swap",
   fallback: ["ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
 })
