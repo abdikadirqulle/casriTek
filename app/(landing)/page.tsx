@@ -1,8 +1,9 @@
 import type { Metadata } from "next"
 import { Hero } from "./_sections/hero"
-import { CapabilityStrip } from "./_sections/capability-strip"
-import { SelectedWork } from "./_sections/selected-work"
+import { AboutIntro } from "./_sections/about-intro"
 import { ServicesOverview } from "./_sections/services-overview"
+import { Numbers } from "./_sections/numbers"
+import { SelectedWork } from "./_sections/selected-work"
 import { HowWeWork } from "./_sections/how-we-work"
 import { CTABand } from "@/components/blocks/cta-band"
 
@@ -17,11 +18,12 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <CapabilityStrip />
-      <SelectedWork />
+      <AboutIntro />
       <ServicesOverview />
+      <Numbers />
+      <SelectedWork />
       <HowWeWork />
-      <CTABand />
+      <CTABand tone="sunken" />
     </>
   )
 }

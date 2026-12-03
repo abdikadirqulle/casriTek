@@ -16,7 +16,7 @@ import {
 } from "@/lib/contact-schema"
 
 const fieldBase =
-  "w-full rounded-md border border-border bg-surface px-3.5 py-3 text-[0.9375rem] text-foreground placeholder:text-ink-400 transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
+  "w-full rounded-lg border border-border-strong bg-surface px-3.5 py-3 text-[0.9375rem] text-foreground placeholder:text-ink-400 transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sent">("idle")
@@ -55,7 +55,6 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="rounded-lg border border-border bg-surface p-8 sm:p-10"
       >
         <h2 className="display text-3xl text-foreground">Message received.</h2>
         <p className="mt-4 text-muted-foreground">

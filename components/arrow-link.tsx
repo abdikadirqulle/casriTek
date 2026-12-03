@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 /** The text-plus-arrow link used for every secondary action on the site. */
@@ -13,29 +14,18 @@ export function ArrowLink({
   className?: string
   external?: boolean
 }) {
+  const classes = cn(
+    "group inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-brand-text transition-colors hover:text-foreground",
+    className
+  )
   const content = (
     <>
-      <span className="border-b border-current/25 pb-0.5 transition-colors group-hover:border-current">
-        {children}
-      </span>
-      <svg
+      {children}
+      <ArrowRight
         aria-hidden="true"
-        viewBox="0 0 16 16"
-        className="size-3.5 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M3 8h10M9 4l4 4-4 4" />
-      </svg>
+        className="size-4 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1"
+      />
     </>
-  )
-
-  const classes = cn(
-    "group inline-flex items-center gap-2 text-[0.9375rem] font-medium text-foreground hover:text-brand-text transition-colors",
-    className
   )
 
   if (external) {

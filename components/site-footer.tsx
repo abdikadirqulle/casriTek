@@ -1,164 +1,153 @@
 import Link from "next/link"
 import Image from "next/image"
+import { ArrowUp, Clock, Mail, MessageCircle, Phone } from "lucide-react"
 import { Container } from "@/components/section"
+import { SocialLinks } from "@/components/social-links"
 import { company } from "@/content/company"
 import { services } from "@/content/services"
-import { featuredWork } from "@/content/work"
 
-const social = [
-  { name: "LinkedIn", href: company.social.linkedin },
-  { name: "Facebook", href: company.social.facebook },
-  { name: "X", href: company.social.twitter },
-  { name: "Instagram", href: company.social.instagram },
+const pages = [
+  { name: "Home", href: "/" },
+  { name: "Services", href: "/services" },
+  { name: "Work", href: "/work" },
+  { name: "About", href: "/about" },
+  { name: "How we work", href: "/about#how-we-work" },
+  { name: "Start a Project", href: "/contact" },
 ]
+
+const linkClass =
+  "text-[0.9375rem] text-muted-foreground transition-colors hover:text-foreground"
 
 export function SiteFooter() {
   return (
-    <footer className="on-ink border-t border-border bg-background">
+    <footer className="on-ink bg-surface-sunken">
       <Container>
-        <div className="grid gap-10 py-12 sm:py-14 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
+        <div className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-16">
+          <div className="sm:col-span-2 lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <Image
                 src="/casritek/logo.png"
                 alt=""
-                width={28}
-                height={28}
-                className="size-7"
+                width={32}
+                height={32}
+                className="size-8"
               />
-              <span className="text-[1.35rem] font-semibold tracking-tight text-foreground">
+              <span className="text-[1.4rem] font-bold tracking-tight text-foreground">
                 Casritek
               </span>
             </Link>
-            <p className="mt-4 max-w-xs text-sm text-muted-foreground">
-              {company.positioning}
+            <p className="mt-5 max-w-sm text-[0.9375rem] text-muted-foreground">
+              A digital and software agency. We design and build websites,
+              custom software and business systems, and stay on after launch to
+              keep them running.
             </p>
-            <address className="mt-5 space-y-1 text-sm not-italic text-muted-foreground">
-              <p>
-                <a
-                  href={`mailto:${company.email}`}
-                  className="text-foreground transition-colors hover:text-brand-text"
-                >
-                  {company.email}
-                </a>
-              </p>
-              <p>
-                <a
-                  href={`tel:${company.phoneHref}`}
-                  className="text-foreground transition-colors hover:text-brand-text"
-                >
-                  {company.phone}
-                </a>
+            <SocialLinks variant="tile" className="mt-6" />
+          </div>
+
+          <nav aria-label="Pages" className="lg:col-span-2">
+            <h2 className="text-sm font-semibold text-brand-text">Pages</h2>
+            <ul className="mt-5 space-y-3">
+              {pages.map((p) => (
+                <li key={p.href}>
+                  <Link href={p.href} className={linkClass}>
+                    {p.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Services" className="lg:col-span-3">
+            <h2 className="text-sm font-semibold text-brand-text">Services</h2>
+            <ul className="mt-5 space-y-3">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/services#${s.slug}`} className={linkClass}>
+                    {s.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="lg:col-span-3">
+            <h2 className="text-sm font-semibold text-brand-text">Contact</h2>
+            <address className="mt-5 space-y-3 not-italic">
+              <FooterContact href={`mailto:${company.email}`} icon={Mail}>
+                {company.email}
+              </FooterContact>
+              <FooterContact href={`tel:${company.phoneHref}`} icon={Phone}>
+                {company.phone}
+              </FooterContact>
+              <FooterContact
+                href={`https://wa.me/${company.whatsapp}`}
+                icon={MessageCircle}
+                external
+              >
+                Message us on WhatsApp
+              </FooterContact>
+              <p className="flex items-start gap-3 text-[0.9375rem] text-muted-foreground">
+                <Clock
+                  className="mt-1 size-4 shrink-0 text-brand-text"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span>
+                  {company.hours[0].days}
+                  <br />
+                  {company.hours[0].time}
+                </span>
               </p>
             </address>
           </div>
-
-          <nav className="lg:col-span-8" aria-label="Footer">
-            <div className="grid gap-10 sm:grid-cols-3">
-              <div>
-                <h2 className="eyebrow text-ink-400">Services</h2>
-                <ul className="mt-4 space-y-2.5">
-                  {services.slice(0, 5).map((s) => (
-                    <li key={s.slug}>
-                      <Link
-                        href={`/services#${s.slug}`}
-                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                      >
-                        {s.title}
-                      </Link>
-                    </li>
-                  ))}
-                  <li>
-                    <Link
-                      href="/services"
-                      className="text-sm text-foreground transition-colors hover:text-brand-text"
-                    >
-                      All services
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <h2 className="eyebrow text-ink-400">Work</h2>
-                <ul className="mt-4 space-y-2.5">
-                  {featuredWork.slice(0, 4).map((w) => (
-                    <li key={w.slug}>
-                      <Link
-                        href={`/work/${w.slug}`}
-                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                      >
-                        {w.title}
-                      </Link>
-                    </li>
-                  ))}
-                  <li>
-                    <Link
-                      href="/work"
-                      className="text-sm text-foreground transition-colors hover:text-brand-text"
-                    >
-                      All work
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <h2 className="eyebrow text-ink-400">Company</h2>
-                <ul className="mt-4 space-y-2.5">
-                  <li>
-                    <Link
-                      href="/about"
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      About
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/about#how-we-work"
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      How we work
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/contact"
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      Contact
-                    </Link>
-                  </li>
-                </ul>
-
-                <h2 className="eyebrow mt-8 text-ink-400">Follow</h2>
-                <ul className="mt-4 space-y-2.5">
-                  {social.map((s) => (
-                    <li key={s.name}>
-                      <a
-                        href={s.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                      >
-                        {s.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </nav>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-border py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-t border-border py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {company.name}. All rights reserved.
+            © {new Date().getFullYear()} {company.legalName}. All rights
+            reserved.
           </p>
-          <p>{company.legalName}</p>
+          <a
+            href="#top"
+            className="group inline-flex items-center gap-2 self-start transition-colors hover:text-foreground sm:self-auto"
+          >
+            Back to top
+            <span className="flex size-8 items-center justify-center rounded-lg bg-brand text-brand-foreground transition-transform duration-200 group-hover:-translate-y-0.5">
+              <ArrowUp className="size-4" aria-hidden="true" />
+            </span>
+          </a>
         </div>
       </Container>
     </footer>
+  )
+}
+
+function FooterContact({
+  href,
+  icon: Icon,
+  external = false,
+  children,
+}: {
+  href: string
+  icon: typeof Mail
+  external?: boolean
+  children: React.ReactNode
+}) {
+  return (
+    <p>
+      <a
+        href={href}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+        className="flex items-center gap-3 text-[0.9375rem] text-muted-foreground transition-colors hover:text-foreground"
+      >
+        <Icon
+          className="size-4 shrink-0 text-brand-text"
+          strokeWidth={1.75}
+          aria-hidden="true"
+        />
+        {children}
+      </a>
+    </p>
   )
 }

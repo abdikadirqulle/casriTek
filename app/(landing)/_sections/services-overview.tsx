@@ -1,73 +1,75 @@
 import Link from "next/link"
-import { Section, Container, SectionHeader } from "@/components/section"
+import { ArrowRight } from "lucide-react"
+import { Section, Container, SectionHeader, IconTile } from "@/components/section"
 import { Reveal } from "@/components/reveal"
-import { ArrowLink } from "@/components/arrow-link"
 import { Icon } from "@/components/icon"
 import { services } from "@/content/services"
 
 export function ServicesOverview() {
   return (
-    <Section tone="paper" space="lg" id="services">
+    <Section tone="sunken" space="lg" id="services">
       <Container>
         <SectionHeader
-          eyebrow="Capabilities"
-          title="What we do."
-          lede="Design and build first, with consultancy in support of it."
-          actions={<ArrowLink href="/services">All services</ArrowLink>}
+          align="center"
+          eyebrow="What we do"
+          title="Seven services, one way of working."
+          lede="Design and build come first. Analysis, advice and training are there to make the build go right."
         />
 
-        <ul className="mt-10 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service, i) => (
-            <Reveal
-              as="li"
-              key={service.slug}
-              delay={Math.min(i, 6) * 45}
-              className="bg-background"
-            >
+            <Reveal as="li" key={service.slug} delay={(i % 4) * 60}>
               <Link
                 href={`/services#${service.slug}`}
-                className="group flex h-full flex-col p-5 transition-colors hover:bg-foreground/[0.02] sm:p-6"
+                className="card card-lift group flex h-full flex-col p-6"
               >
-                <div className="flex items-center justify-between">
-                  <Icon name={service.icon} className="size-5 text-brand-text" />
-                  <span className="text-2xs tabular-nums text-muted-foreground">
+                <div className="flex items-start justify-between">
+                  <IconTile>
+                    <Icon name={service.icon} />
+                  </IconTile>
+                  <span className="numeral text-3xl text-ink-300">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className="mt-3.5 font-medium leading-snug text-foreground transition-colors group-hover:text-brand-text">
+                <h3 className="mt-5 text-lg font-semibold leading-snug tracking-tight text-foreground">
                   {service.title}
                 </h3>
-                <p className="mt-2 text-sm text-muted-foreground">
+                <p className="mt-2 text-[0.9375rem] text-muted-foreground">
                   {service.short}
                 </p>
+                <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-brand-text">
+                  Learn more
+                  <ArrowRight
+                    className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </span>
               </Link>
             </Reveal>
           ))}
 
-          {/* Fills the eighth cell so the grid closes cleanly. */}
-          <Reveal as="li" delay={315} className="bg-surface-sunken">
+          {/* Eighth cell: closes the grid and catches the undecided. */}
+          <Reveal as="li" delay={180}>
             <Link
-              href="/services"
-              className="group flex h-full flex-col justify-between p-5 transition-colors hover:bg-foreground/[0.03] sm:p-6"
+              href="/contact"
+              className="on-ink group flex h-full flex-col justify-between rounded-[0.875rem] bg-background p-6"
             >
-              <p className="text-sm text-muted-foreground">
-Not sure which one you need?
-              </p>
-              <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors group-hover:text-brand-text">
-                Compare all services
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 16 16"
-                  className="size-3.5 transition-transform duration-200 ease-out group-hover:translate-x-1"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M3 8h10M9 4l4 4-4 4" />
-                </svg>
-              </span>
+              <h3 className="text-lg font-semibold leading-snug tracking-tight">
+                Not sure which one you need?
+              </h3>
+              <div>
+                <p className="mt-2 text-[0.9375rem] text-muted-foreground">
+                  Describe the problem and we&apos;ll tell you where we&apos;d
+                  start.
+                </p>
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-text">
+                  Ask us
+                  <ArrowRight
+                    className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </span>
+              </div>
             </Link>
           </Reveal>
         </ul>

@@ -19,6 +19,7 @@ import {
   Phone,
   MessageCircle,
   MapPin,
+  Clock,
   FileSearch,
   PenTool,
   Hammer,
@@ -58,6 +59,7 @@ export const icons = {
   phone: Phone,
   whatsapp: MessageCircle,
   location: MapPin,
+  hours: Clock,
   // Process
   discover: FileSearch,
   define: ClipboardCheck,

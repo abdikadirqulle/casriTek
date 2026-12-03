@@ -1,9 +1,12 @@
 import type { Metadata } from "next"
+import Link from "next/link"
+import { ArrowDown } from "lucide-react"
 import { Section, Container, Eyebrow } from "@/components/section"
+import { PageBanner } from "@/components/page-banner"
 import { Reveal } from "@/components/reveal"
 import { CTABand } from "@/components/blocks/cta-band"
-import { WorkCardFeatured, WorkCardStandard } from "@/components/blocks/work-card"
-import { groupLabels, workByGroup } from "@/content/work"
+import { ProjectCard } from "@/components/blocks/work-card"
+import { groupLabels, groupOrder, work, workByGroup } from "@/content/work"
 
 export const metadata: Metadata = {
   title: "Work",
@@ -19,94 +22,89 @@ export const metadata: Metadata = {
 }
 
 export default function WorkPage() {
-  const websites = workByGroup("websites")
-  const products = workByGroup("products")
-  const systems = workByGroup("systems")
+  const groups = groupOrder.map((key) => ({
+    key,
+    ...groupLabels[key],
+    items: workByGroup(key),
+  }))
 
   return (
     <>
-      <Section tone="paper" space="md" className="border-b border-border">
+      <PageBanner
+        crumbs={[{ name: "Work" }]}
+        title={`${work.length} projects, from websites to full systems.`}
+        lede="Sites for businesses and ministries, products we built from scratch, and the systems that run behind the scenes."
+        overlap
+      />
+
+      {/* Index of the three groups — counts are read from the content file. */}
+      <div className="relative z-10 -mt-16 bg-transparent sm:-mt-20">
         <Container>
           <Reveal>
-            <Eyebrow>Work</Eyebrow>
-            <h1 className="display mt-4 max-w-3xl text-[2.5rem] sm:text-5xl lg:text-6xl">
-              Twelve projects, from websites to full systems.
-            </h1>
-            <p className="mt-5 max-w-lg text-lg text-muted-foreground">
-              Sites for businesses and ministries, products we built from
-              scratch, and the systems running behind them.
-            </p>
+            <ul className="card grid overflow-hidden shadow-frame md:grid-cols-3">
+              {groups.map((g, i) => (
+                <li
+                  key={g.key}
+                  className={i > 0 ? "border-t border-border md:border-l md:border-t-0" : ""}
+                >
+                  <Link
+                    href={`#${g.key}`}
+                    className="group flex h-full items-center gap-5 p-6 transition-colors hover:bg-surface-sunken sm:p-7"
+                  >
+                    <span className="numeral text-6xl text-brand-text">
+                      {String(g.items.length).padStart(2, "0")}
+                    </span>
+                    <span className="min-w-0 flex-1 font-semibold leading-snug text-foreground">
+                      {g.title}
+                    </span>
+                    <ArrowDown
+                      className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-y-1 group-hover:text-brand-text"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </Container>
-      </Section>
+      </div>
 
-      {/* Websites lead — the most immediately visual work. */}
-      <Section tone="ink" space="lg">
-        <Container>
-          <GroupHeader group="websites" />
-          <div className="mt-10 space-y-14 lg:space-y-16">
-            {websites.slice(0, 3).map((item, i) => (
-              <Reveal key={item.slug}>
-                <WorkCardFeatured item={item} index={i} priority={i === 0} />
-              </Reveal>
-            ))}
-          </div>
-          {websites.length > 3 ? (
-            <ul className="mt-14 grid gap-x-8 gap-y-12 border-t border-border pt-10 sm:grid-cols-2 lg:grid-cols-3">
-              {websites.slice(3).map((item, i) => (
-                <Reveal as="li" key={item.slug} delay={Math.min(i, 3) * 60}>
-                  <WorkCardStandard item={item} />
+      {groups.map((g, gi) => (
+        <Section
+          key={g.key}
+          id={g.key}
+          tone={gi % 2 === 0 ? "paper" : "sunken"}
+          space="lg"
+        >
+          <Container>
+            <Reveal className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+              <div>
+                <Eyebrow>
+                  {String(gi + 1).padStart(2, "0")} / {String(groups.length).padStart(2, "0")}
+                </Eyebrow>
+                <h2 className="display mt-4 text-3xl sm:text-4xl">{g.title}</h2>
+              </div>
+              <p className="max-w-md text-lg text-muted-foreground lg:text-right">
+                {g.lede}
+              </p>
+            </Reveal>
+
+            <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {g.items.map((item, i) => (
+                <Reveal as="li" key={item.slug} delay={(i % 3) * 70}>
+                  <ProjectCard item={item} priority={gi === 0 && i < 3} />
                 </Reveal>
               ))}
             </ul>
-          ) : null}
-        </Container>
-      </Section>
-
-      {/* Products */}
-      <Section tone="paper" space="lg">
-        <Container>
-          <GroupHeader group="products" />
-          <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {products.map((item, i) => (
-              <Reveal as="li" key={item.slug} delay={Math.min(i, 3) * 60}>
-                <WorkCardStandard item={item} />
-              </Reveal>
-            ))}
-          </ul>
-        </Container>
-      </Section>
-
-      {/* Systems */}
-      <Section tone="sunken" space="lg" rule>
-        <Container>
-          <GroupHeader group="systems" />
-          <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {systems.map((item, i) => (
-              <Reveal as="li" key={item.slug} delay={Math.min(i, 3) * 60}>
-                <WorkCardStandard item={item} />
-              </Reveal>
-            ))}
-          </ul>
-        </Container>
-      </Section>
+          </Container>
+        </Section>
+      ))}
 
       <CTABand
+        tone="paper"
         title="Got a project in mind?"
         lede="A new website, a system that needs replacing, or something you're not sure how to scope yet. Tell us what you need."
       />
     </>
-  )
-}
-
-function GroupHeader({ group }: { group: keyof typeof groupLabels }) {
-  const { title, lede } = groupLabels[group]
-  return (
-    <Reveal className="flex flex-col gap-3 border-b border-border pb-5 lg:flex-row lg:items-baseline lg:justify-between lg:gap-10">
-      <h2 className="display shrink-0 text-2xl sm:text-3xl">{title}</h2>
-      <p className="max-w-xl text-sm text-muted-foreground lg:text-right">
-        {lede}
-      </p>
-    </Reveal>
   )
 }

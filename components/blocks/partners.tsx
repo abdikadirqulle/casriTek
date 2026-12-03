@@ -11,7 +11,7 @@ export function Partners() {
   if (partners.length === 0) return null
 
   return (
-    <Section tone="sunken" space="md" rule>
+    <Section tone="sunken" space="md" className="pt-0 sm:pt-0">
       <Container>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
           <div>

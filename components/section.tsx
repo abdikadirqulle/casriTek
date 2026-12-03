@@ -13,9 +13,9 @@ const tones: Record<Tone, string> = {
 const spacing: Record<Space, string> = {
   xs: "py-8 sm:py-10",
   sm: "py-10 sm:py-12",
-  md: "py-12 sm:py-14 lg:py-16",
-  lg: "py-14 sm:py-18 lg:py-20",
-  xl: "py-16 sm:py-20 lg:py-24",
+  md: "py-12 sm:py-16",
+  lg: "py-16 sm:py-20 lg:py-24",
+  xl: "py-20 sm:py-24 lg:py-28",
 }
 
 export function Section({
@@ -70,15 +70,40 @@ export function Container({
   )
 }
 
+/** A node and a spoke, taken from the logo mark. */
+function Spoke({ flip = false }: { flip?: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn("flex items-center", flip && "flex-row-reverse")}
+    >
+      <span className="size-1.5 rounded-full bg-brand" />
+      <span className="h-px w-7 bg-brand" />
+    </span>
+  )
+}
+
 export function Eyebrow({
   children,
+  align = "start",
   className,
 }: {
   children: React.ReactNode
+  align?: "start" | "center"
   className?: string
 }) {
   return (
-    <p className={cn("eyebrow text-brand-text", className)}>{children}</p>
+    <p
+      className={cn(
+        "eyebrow flex items-center gap-3 text-brand-text",
+        align === "center" && "justify-center",
+        className
+      )}
+    >
+      <Spoke />
+      {children}
+      {align === "center" ? <Spoke flip /> : null}
+    </p>
   )
 }
 
@@ -99,31 +124,58 @@ export function SectionHeader({
   actions?: React.ReactNode
   className?: string
 }) {
+  const centered = align === "center"
   return (
     <div
       className={cn(
-        "flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between",
-        align === "center" && "lg:flex-col lg:items-center",
+        "flex flex-col gap-6",
+        centered
+          ? "items-center text-center"
+          : "lg:flex-row lg:items-end lg:justify-between",
         className
       )}
     >
-      <div
-        className={cn(
-          "max-w-2xl",
-          align === "center" && "mx-auto text-center"
-        )}
-      >
-        {eyebrow ? <Eyebrow className="mb-3">{eyebrow}</Eyebrow> : null}
-        <Heading className="display text-3xl sm:text-4xl lg:text-5xl">
+      <div className={cn(centered ? "max-w-2xl" : "max-w-2xl")}>
+        {eyebrow ? (
+          <Eyebrow align={align} className="mb-4">
+            {eyebrow}
+          </Eyebrow>
+        ) : null}
+        <Heading className="display text-3xl sm:text-4xl lg:text-[2.75rem]">
           {title}
         </Heading>
         {lede ? (
-          <p className="mt-4 max-w-xl text-[1.0625rem] text-muted-foreground">
+          <p
+            className={cn(
+              "mt-4 text-lg text-muted-foreground",
+              centered ? "mx-auto max-w-xl" : "max-w-xl"
+            )}
+          >
             {lede}
           </p>
         ) : null}
       </div>
       {actions ? <div className="shrink-0">{actions}</div> : null}
     </div>
+  )
+}
+
+/** Square tinted tile that carries an icon at the head of a card. */
+export function IconTile({
+  children,
+  className,
+}: {
+  children: React.ReactNode
+  className?: string
+}) {
+  return (
+    <span
+      className={cn(
+        "flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand/[0.12] text-brand-text",
+        className
+      )}
+    >
+      {children}
+    </span>
   )
 }

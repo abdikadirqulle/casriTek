@@ -2,14 +2,17 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
-import { Section, Container } from "@/components/section"
+import { ArrowUpRight, Check } from "lucide-react"
+import { Section, Container, Eyebrow, SectionHeader } from "@/components/section"
+import { PageBanner } from "@/components/page-banner"
+import { Button } from "@/components/ui/button"
 import { Reveal } from "@/components/reveal"
 import { ArrowLink } from "@/components/arrow-link"
 import { BrowserFrame, Plate } from "@/components/browser-frame"
 import { SystemPlate } from "@/components/system-plate"
 import { Icon } from "@/components/icon"
 import { CTABand } from "@/components/blocks/cta-band"
-import { WorkCardStandard } from "@/components/blocks/work-card"
+import { ProjectCard } from "@/components/blocks/work-card"
 import { InternalSystemNote } from "@/components/blocks/internal-system-note"
 import { getCoverImage, getSupportingImages } from "@/lib/work-assets"
 import { getCaseStudy, hasNarrative, work } from "@/content/work"
@@ -69,7 +72,20 @@ export default async function CaseStudyPage({
     .map((s) => getService(s))
     .filter((s): s is NonNullable<typeof s> => Boolean(s))
 
-  const related = work.filter((w) => w.slug !== item.slug).slice(0, 2)
+  // Same kind of work first, then whatever else is strongest.
+  const related = [
+    ...work.filter((w) => w.slug !== item.slug && w.group === item.group),
+    ...work.filter((w) => w.slug !== item.slug && w.group !== item.group),
+  ].slice(0, 3)
+
+  // Projects with no written material show the fact sheet on its own, centred.
+  const hasBody = hasNarrative(item) || Boolean(item.internalSystem)
+
+  const narrative = [
+    item.challenge ? { label: "The challenge", body: item.challenge } : null,
+    item.solution ? { label: "What we built", body: item.solution } : null,
+    item.outcome ? { label: "The outcome", body: item.outcome } : null,
+  ].filter((n): n is { label: string; body: string } => Boolean(n))
 
   const facts = [
     sameName ? null : { label: "Client", value: item.client },
@@ -80,64 +96,16 @@ export default async function CaseStudyPage({
 
   return (
     <>
-      {/* Header */}
-      <Section tone="ink" space="md">
-        <Container>
-          <Reveal>
-            <nav aria-label="Breadcrumb" className="mb-6">
-              <ol className="flex items-center gap-2 text-sm text-muted-foreground">
-                <li>
-                  <Link href="/work" className="transition-colors hover:text-foreground">
-                    Work
-                  </Link>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li className="text-foreground">{item.title}</li>
-              </ol>
-            </nav>
+      <PageBanner
+        crumbs={[{ name: "Work", href: "/work" }, { name: item.title }]}
+        kicker={sameName ? (item.category ?? "Project") : item.client}
+        title={item.title}
+        lede={item.summary}
+        overlap
+      />
 
-            <p className="eyebrow text-brand-text">
-              {sameName ? (item.category ?? "Project") : item.client}
-            </p>
-            <h1 className="display mt-4 max-w-4xl text-[2.5rem] sm:text-5xl lg:text-6xl">
-              {item.title}
-            </h1>
-            <p className="mt-4 max-w-xl text-lg text-muted-foreground">
-              {item.summary}
-            </p>
-          </Reveal>
-
-          <Reveal delay={80}>
-            <dl className="mt-8 grid gap-x-8 gap-y-6 border-t border-border pt-6 sm:grid-cols-2 lg:grid-cols-4">
-              {facts.map((f) => (
-                <div key={f.label}>
-                  <dt className="text-2xs uppercase tracking-[0.14em] text-muted-foreground">
-                    {f.label}
-                  </dt>
-                  <dd className="mt-1.5 text-sm font-medium text-foreground">
-                    {f.value}
-                  </dd>
-                </div>
-              ))}
-              {item.website ? (
-                <div>
-                  <dt className="text-2xs uppercase tracking-[0.14em] text-muted-foreground">
-                    Live
-                  </dt>
-                  <dd className="mt-1.5">
-                    <ArrowLink href={item.website} external>
-                      Visit site
-                    </ArrowLink>
-                  </dd>
-                </div>
-              ) : null}
-            </dl>
-          </Reveal>
-        </Container>
-      </Section>
-
-      {/* The one image, given real presence. */}
-      <Section tone="ink" space="sm" className="pt-0">
+      {/* The one image, riding up over the banner. */}
+      <div className="relative z-10 -mt-20 sm:-mt-28 lg:-mt-36">
         <Container>
           <Reveal>
             {cover ? (
@@ -148,6 +116,7 @@ export default async function CaseStudyPage({
                 height={cover.height}
                 priority
                 sizes="(min-width: 1280px) 76rem, 100vw"
+                className="shadow-frame-lg"
               />
             ) : (
               <SystemPlate
@@ -160,144 +129,146 @@ export default async function CaseStudyPage({
             )}
           </Reveal>
         </Container>
-      </Section>
+      </div>
 
-      {/* Overview + capabilities, carrying the page in place of a gallery. */}
-      {hasNarrative(item) || item.internalSystem ? (
-        <Section tone="paper" space="lg">
-          <Container>
-            <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-              <div className="lg:col-span-5">
-                {item.description ? (
-                  <Reveal>
-                    <h2 className="eyebrow text-muted-foreground">Overview</h2>
-                    <p className="mt-3 text-[1.0625rem] leading-relaxed text-foreground/90">
-                      {item.description}
-                    </p>
-                  </Reveal>
-                ) : null}
+      <Section tone="paper" space="lg">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className={hasBody ? "lg:col-span-7" : "hidden"}>
+              {item.description ? (
+                <Reveal>
+                  <Eyebrow>Overview</Eyebrow>
+                  <p className="mt-4 text-xl leading-relaxed text-foreground">
+                    {item.description}
+                  </p>
+                </Reveal>
+              ) : null}
 
-                {item.challenge ? (
-                  <Reveal className="mt-8">
-                    <h2 className="eyebrow text-muted-foreground">Challenge</h2>
-                    <p className="mt-3 text-[1.0625rem] leading-relaxed text-foreground/90">
-                      {item.challenge}
-                    </p>
-                  </Reveal>
-                ) : null}
+              {narrative.map((n) => (
+                <Reveal key={n.label} className="mt-10">
+                  <h2 className="text-xl font-semibold tracking-tight text-foreground">
+                    {n.label}
+                  </h2>
+                  <p className="mt-3 text-[1.0625rem] leading-relaxed text-muted-foreground">
+                    {n.body}
+                  </p>
+                </Reveal>
+              ))}
 
-                {item.solution ? (
-                  <Reveal className="mt-8">
-                    <h2 className="eyebrow text-muted-foreground">Solution</h2>
-                    <p className="mt-3 text-[1.0625rem] leading-relaxed text-foreground/90">
-                      {item.solution}
-                    </p>
-                  </Reveal>
-                ) : null}
+              {item.capabilities?.length ? (
+                <Reveal className={item.description ? "mt-10" : undefined}>
+                  <h2 className="text-xl font-semibold tracking-tight text-foreground">
+                    What it covers
+                  </h2>
+                  <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                    {item.capabilities.map((c) => (
+                      <li
+                        key={c}
+                        className="flex items-center gap-3 rounded-lg border border-border bg-surface px-4 py-3.5 text-[0.9375rem] font-medium text-foreground"
+                      >
+                        <Check
+                          className="size-4 shrink-0 text-brand-text"
+                          strokeWidth={2.5}
+                          aria-hidden="true"
+                        />
+                        {c}
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+              ) : null}
 
-                {item.outcome ? (
-                  <Reveal className="mt-8">
-                    <h2 className="eyebrow text-muted-foreground">Outcome</h2>
-                    <p className="mt-3 text-[1.0625rem] leading-relaxed text-foreground/90">
-                      {item.outcome}
-                    </p>
-                  </Reveal>
-                ) : null}
-
-                {item.internalSystem ? (
-                  <Reveal className="mt-8">
-                    <InternalSystemNote />
-                  </Reveal>
-                ) : null}
-              </div>
-
-              <div className="lg:col-span-7 lg:pl-4">
-                {item.capabilities?.length ? (
-                  <Reveal>
-                    <h2 className="eyebrow text-muted-foreground">
-                      Key capabilities
-                    </h2>
-                    <ul className="mt-4 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
-                      {item.capabilities.map((c) => (
-                        <li
-                          key={c}
-                          className="flex items-center gap-3 bg-background px-4 py-3.5 text-[0.9375rem] text-foreground"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="size-1.5 shrink-0 rounded-full bg-brand"
-                          />
-                          {c}
-                        </li>
-                      ))}
-                    </ul>
-                  </Reveal>
-                ) : null}
-
-                {item.technology?.length ? (
-                  <Reveal className="mt-8">
-                    <h2 className="eyebrow text-muted-foreground">Built with</h2>
-                    <ul className="mt-4 flex flex-wrap gap-2">
-                      {item.technology.map((t) => (
-                        <li
-                          key={t}
-                          className="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-                        >
-                          {t}
-                        </li>
-                      ))}
-                    </ul>
-                  </Reveal>
-                ) : null}
-
-                {servicesDelivered.length ? (
-                  <Reveal className="mt-8">
-                    <h2 className="eyebrow text-muted-foreground">
-                      Services drawn on
-                    </h2>
-                    <ul className="mt-4 border-t border-border">
-                      {servicesDelivered.map((s) => (
-                        <li key={s.slug}>
-                          <Link
-                            href={`/services#${s.slug}`}
-                            className="group flex items-center justify-between gap-6 border-b border-border py-3 transition-colors hover:text-brand-text"
-                          >
-                            <span className="flex items-center gap-3 text-[0.9375rem] font-medium">
-                              <Icon
-                                name={s.icon}
-                                className="size-4 text-brand-text"
-                              />
-                              {s.title}
-                            </span>
-                            <svg
-                              aria-hidden="true"
-                              viewBox="0 0 16 16"
-                              className="size-3.5 shrink-0 text-muted-foreground transition-transform duration-200 ease-out group-hover:translate-x-1 group-hover:text-brand-text"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            >
-                              <path d="M3 8h10M9 4l4 4-4 4" />
-                            </svg>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </Reveal>
-                ) : null}
-              </div>
+              {item.internalSystem ? (
+                <Reveal className="mt-10">
+                  <InternalSystemNote />
+                </Reveal>
+              ) : null}
             </div>
-          </Container>
-        </Section>
-      ) : null}
+
+            {/* Fact sheet */}
+            <aside
+              className={hasBody ? "lg:col-span-5" : "lg:col-span-6 lg:col-start-4"}
+            >
+              <Reveal delay={80} className="card overflow-hidden lg:sticky lg:top-28">
+                <h2 className="on-ink bg-background px-6 py-4 text-sm font-semibold uppercase tracking-[0.09em]">
+                  Project details
+                </h2>
+                <dl className="divide-y divide-border px-6">
+                  {facts.map((f) => (
+                    <div
+                      key={f.label}
+                      className="flex items-baseline justify-between gap-6 py-4"
+                    >
+                      <dt className="shrink-0 text-sm text-muted-foreground">
+                        {f.label}
+                      </dt>
+                      <dd className="text-right text-[0.9375rem] font-medium text-foreground">
+                        {f.value}
+                      </dd>
+                    </div>
+                  ))}
+                  {item.technology?.length ? (
+                    <div className="py-4">
+                      <dt className="text-sm text-muted-foreground">Built with</dt>
+                      <dd className="mt-3 flex flex-wrap gap-2">
+                        {item.technology.map((t) => (
+                          <span
+                            key={t}
+                            className="rounded-md border border-border px-2.5 py-1 text-sm text-foreground"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </dd>
+                    </div>
+                  ) : null}
+                  {servicesDelivered.length ? (
+                    <div className="py-4">
+                      <dt className="text-sm text-muted-foreground">
+                        Services involved
+                      </dt>
+                      <dd className="mt-3">
+                        <ul className="space-y-2.5">
+                          {servicesDelivered.map((s) => (
+                            <li key={s.slug}>
+                              <Link
+                                href={`/services#${s.slug}`}
+                                className="group flex items-center gap-3 text-[0.9375rem] font-medium text-foreground transition-colors hover:text-brand-text"
+                              >
+                                <Icon
+                                  name={s.icon}
+                                  className="size-4 shrink-0 text-brand-text"
+                                />
+                                {s.title}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </dd>
+                    </div>
+                  ) : null}
+                </dl>
+                {item.website ? (
+                  <div className="border-t border-border p-6">
+                    <Button asChild className="w-full">
+                      <a href={item.website} target="_blank" rel="noopener noreferrer">
+                        Visit the live site
+                        <ArrowUpRight aria-hidden="true" />
+                      </a>
+                    </Button>
+                  </div>
+                ) : null}
+              </Reveal>
+            </aside>
+          </div>
+        </Container>
+      </Section>
 
       {/* Only rendered when genuinely additional images exist. */}
       {supporting.length ? (
-        <Section tone="sunken" space="lg" rule>
+        <Section tone="sunken" space="lg">
           <Container>
-            <h2 className="eyebrow text-muted-foreground">More from the system</h2>
+            <Eyebrow>More from the project</Eyebrow>
             <div className="mt-8 grid gap-8 sm:grid-cols-2">
               {supporting.map((shot) => (
                 <Reveal key={shot.src}>
@@ -315,16 +286,17 @@ export default async function CaseStudyPage({
       ) : null}
 
       {related.length ? (
-        <Section tone="sunken" space="lg" rule={!supporting.length}>
+        <Section tone="sunken" space="lg" rule={supporting.length > 0}>
           <Container>
-            <div className="flex items-end justify-between gap-6">
-              <h2 className="eyebrow text-muted-foreground">More work</h2>
-              <ArrowLink href="/work">All work</ArrowLink>
-            </div>
-            <ul className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2">
+            <SectionHeader
+              eyebrow="More work"
+              title="Other projects."
+              actions={<ArrowLink href="/work">View all projects</ArrowLink>}
+            />
+            <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((r, i) => (
                 <Reveal as="li" key={r.slug} delay={i * 70}>
-                  <WorkCardStandard item={r} />
+                  <ProjectCard item={r} />
                 </Reveal>
               ))}
             </ul>
@@ -333,8 +305,9 @@ export default async function CaseStudyPage({
       ) : null}
 
       <CTABand
+        tone={related.length ? "sunken" : "paper"}
         title="Starting something similar?"
-        lede="If you want something along these lines, we can tell you what it would take — scope, timing and the decisions worth making early."
+        lede="If you want something along these lines, we can tell you what it would take: scope, timing and the decisions worth making early."
       />
     </>
   )

@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
-import { Section, Container, Eyebrow } from "@/components/section"
+import { Section, Container, SectionHeader, IconTile } from "@/components/section"
+import { PageBanner } from "@/components/page-banner"
 import { Reveal } from "@/components/reveal"
 import { Icon, type IconName } from "@/components/icon"
 import { ContactForm } from "@/components/blocks/contact-form"
@@ -48,124 +49,123 @@ const directContact: {
 ]
 
 const expectations = [
-  "We read every enquiry ourselves — no sales queue.",
-  "You get an honest answer on whether we're the right fit.",
-  "If it fits, a short call to understand the process.",
-  "No commitment until scope is agreed in writing.",
+  {
+    title: "We read it ourselves",
+    body: "Every enquiry is read by the people who would do the work. There is no sales queue.",
+  },
+  {
+    title: "You get a straight answer",
+    body: "We tell you honestly whether we're the right fit for what you need.",
+  },
+  {
+    title: "A short call",
+    body: "If it fits, we talk through how things work today and what you want to change.",
+  },
+  {
+    title: "Scope in writing",
+    body: "Nothing is committed until the scope is agreed and written down.",
+  },
 ]
 
 export default function ContactPage() {
   return (
     <>
-      <Section tone="paper" space="md" className="border-b border-border">
-        <Container>
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
-            <div className="lg:col-span-7">
-              <Reveal>
-                <Eyebrow>Start a project</Eyebrow>
-                <h1 className="display mt-4 text-[2.5rem] sm:text-5xl lg:text-6xl">
-                  Tell us what you need.
-                </h1>
-                <p className="mt-5 max-w-lg text-lg text-muted-foreground">
-                  A new website, software for your team, or something you&apos;re
-                  still figuring out. A sentence or two is enough to start.
-                </p>
-              </Reveal>
-            </div>
+      <PageBanner
+        crumbs={[{ name: "Start a Project" }]}
+        title="Tell us what you need."
+        lede="A new website, software for your team, or something you're still figuring out. A sentence or two is enough to start."
+      />
 
-            <div className="lg:col-span-5">
-              <Reveal delay={80}>
-                <ul className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3 lg:grid-cols-1">
-                  {directContact.map((c) => (
-                    <li key={c.label} className="bg-surface">
-                      <a
-                        href={c.href}
-                        target={c.external ? "_blank" : undefined}
-                        rel={c.external ? "noopener noreferrer" : undefined}
-                        className="group flex items-center gap-3 p-4 transition-colors hover:bg-foreground/[0.03]"
+      <Section tone="sunken" space="lg">
+        <Container>
+          <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+            <Reveal className="space-y-4 lg:col-span-4">
+              {directContact.map((c) => (
+                <a
+                  key={c.label}
+                  href={c.href}
+                  target={c.external ? "_blank" : undefined}
+                  rel={c.external ? "noopener noreferrer" : undefined}
+                  className="card card-lift group flex items-center gap-4 p-5"
+                >
+                  <IconTile>
+                    <Icon name={c.icon} />
+                  </IconTile>
+                  <span className="min-w-0">
+                    <span className="block font-semibold text-foreground">
+                      {c.label}
+                    </span>
+                    <span className="block truncate text-[0.9375rem] text-muted-foreground transition-colors group-hover:text-brand-text">
+                      {c.value}
+                    </span>
+                  </span>
+                </a>
+              ))}
+
+              <div className="card flex gap-4 p-5">
+                <IconTile>
+                  <Icon name="hours" />
+                </IconTile>
+                <div className="min-w-0 flex-1">
+                  <h2 className="font-semibold text-foreground">Office hours</h2>
+                  <dl className="mt-1 space-y-0.5 text-[0.9375rem] text-muted-foreground">
+                    {company.hours.map((h) => (
+                      <div
+                        key={h.days}
+                        className="flex flex-wrap justify-between gap-x-4"
                       >
-                        <Icon
-                          name={c.icon}
-                          className="size-4 shrink-0 text-brand-text"
-                        />
-                        <span className="min-w-0">
-                          <span className="block text-2xs uppercase tracking-[0.14em] text-muted-foreground">
-                            {c.label}
-                          </span>
-                          <span className="block truncate text-sm font-medium text-foreground transition-colors group-hover:text-brand-text">
-                            {c.value}
-                          </span>
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            </div>
+                        <dt className="whitespace-nowrap">{h.days}</dt>
+                        <dd className="whitespace-nowrap">{h.time}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={80} className="card p-6 sm:p-8 lg:col-span-8 lg:p-10">
+              <h2 className="display text-2xl sm:text-3xl">Send us an enquiry</h2>
+              <p className="mt-2 text-muted-foreground">
+                Only your name, email and a few lines about the project are
+                required.
+              </p>
+              <div className="mt-8">
+                <ContactForm />
+              </div>
+            </Reveal>
           </div>
         </Container>
       </Section>
 
       <Section tone="paper" space="lg">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <Reveal>
-                <ContactForm />
+          <SectionHeader
+            align="center"
+            eyebrow="What happens next"
+            title="After you press send."
+          />
+          <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {expectations.map((e, i) => (
+              <Reveal
+                as="li"
+                key={e.title}
+                delay={i * 60}
+                className="border-t-[3px] border-brand pt-5"
+              >
+                <span className="numeral text-[2.75rem] text-brand-text">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-4 text-lg font-semibold tracking-tight text-foreground">
+                  {e.title}
+                </h3>
+                <p className="mt-2 text-[0.9375rem] text-muted-foreground">
+                  {e.body}
+                </p>
               </Reveal>
-            </div>
-
-            <aside className="lg:col-span-5 lg:pl-8">
-              <Reveal delay={80}>
-                <div className="rounded-lg border border-border bg-surface-sunken p-6">
-                  <h2 className="eyebrow text-muted-foreground">
-                    What happens next
-                  </h2>
-                  <ol className="mt-4 space-y-3">
-                    {expectations.map((e, i) => (
-                      <li key={e} className="flex gap-4 text-[0.9375rem]">
-                        <span
-                          aria-hidden="true"
-                          className="mt-0.5 shrink-0 text-sm tabular-nums text-brand-text"
-                        >
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        <span className="text-muted-foreground">{e}</span>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-
-                <div className="mt-8">
-                  <h2 className="eyebrow text-muted-foreground">Office hours</h2>
-                  <ul className="mt-4 border-t border-border">
-                    {company.hours.map((h) => (
-                      <ContactRow key={h.days} label={h.days}>
-                        <span className="text-foreground">{h.time}</span>
-                      </ContactRow>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            </aside>
-          </div>
+            ))}
+          </ol>
         </Container>
       </Section>
     </>
-  )
-}
-
-function ContactRow({
-  label,
-  children,
-}: {
-  label: string
-  children: React.ReactNode
-}) {
-  return (
-    <li className="flex items-baseline justify-between gap-6 border-b border-border py-3.5 text-[0.9375rem]">
-      <span className="text-muted-foreground">{label}</span>
-      {children}
-    </li>
   )
 }

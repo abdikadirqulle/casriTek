@@ -4,12 +4,15 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
+import { ArrowRight, Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { company } from "@/content/company"
 import { cn } from "@/lib/utils"
 
 const nav = [
-  { name: "Work", href: "/work" },
+  { name: "Home", href: "/" },
   { name: "Services", href: "/services" },
+  { name: "Work", href: "/work" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
 ]
@@ -45,13 +48,11 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 border-b transition-colors duration-200",
-        scrolled || open
-          ? "border-border bg-background/85 backdrop-blur-md"
-          : "border-transparent bg-background"
+        "sticky top-0 z-50 border-b border-border bg-surface transition-shadow duration-200",
+        scrolled && !open && "shadow-[0_8px_24px_-16px_hsl(var(--ink-950)/0.3)]"
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-[80rem] items-center justify-between gap-6 px-5 sm:h-18 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 w-full max-w-[80rem] items-stretch justify-between gap-6 px-5 sm:px-6 lg:h-[4.5rem] lg:px-8">
         <Link
           href="/"
           className="flex shrink-0 items-center gap-2.5"
@@ -60,28 +61,28 @@ export function SiteHeader() {
           <Image
             src="/casritek/logo.png"
             alt=""
-            width={28}
-            height={28}
-            className="size-7"
+            width={32}
+            height={32}
+            className="size-8"
             priority
           />
-          <span className="text-[1.35rem] font-semibold tracking-tight text-foreground">
+          <span className="text-[1.4rem] font-bold tracking-tight text-foreground">
             Casritek
           </span>
         </Link>
 
         <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-8">
+          <ul className="flex h-full items-stretch gap-8 lg:gap-10">
             {nav.map((item) => (
-              <li key={item.href}>
+              <li key={item.href} className="flex">
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
-                    "text-[0.9375rem] transition-colors",
+                    "relative flex items-center text-[0.8125rem] font-semibold uppercase tracking-[0.09em] transition-colors after:absolute after:inset-x-0 after:bottom-[-1px] after:h-[3px] after:origin-left after:bg-brand after:transition-transform after:duration-200",
                     isActive(item.href)
-                      ? "font-medium text-foreground"
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "text-foreground after:scale-x-100"
+                      : "text-ink-600 after:scale-x-0 hover:text-foreground hover:after:scale-x-100"
                   )}
                 >
                   {item.name}
@@ -91,9 +92,12 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="hidden md:block">
-          <Button asChild size="sm">
-            <Link href="/contact">Start a Project</Link>
+        <div className="hidden items-center md:flex">
+          <Button asChild>
+            <Link href="/contact">
+              Start a Project
+              <ArrowRight aria-hidden="true" />
+            </Link>
           </Button>
         </div>
 
@@ -102,30 +106,23 @@ export function SiteHeader() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="mobile-nav"
-          className="-mr-2 inline-flex size-11 items-center justify-center rounded-md text-foreground md:hidden"
+          className="-mr-2 inline-flex size-11 items-center justify-center self-center rounded-md text-foreground md:hidden"
         >
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            className="size-6"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          >
-            {open ? (
-              <path d="M6 6l12 12M18 6L6 18" />
-            ) : (
-              <path d="M4 8h16M4 16h16" />
-            )}
-          </svg>
+          {open ? (
+            <X className="size-6" strokeWidth={1.75} aria-hidden="true" />
+          ) : (
+            <Menu className="size-6" strokeWidth={1.75} aria-hidden="true" />
+          )}
         </button>
       </div>
 
       {open ? (
-        <div id="mobile-nav" className="border-t border-border bg-background md:hidden">
-          <nav aria-label="Primary" className="px-5 py-4 sm:px-6">
+        <div
+          id="mobile-nav"
+          className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-surface md:hidden"
+        >
+          <nav aria-label="Primary" className="px-5 py-2 sm:px-6">
             <ul className="flex flex-col">
               {nav.map((item) => (
                 <li key={item.href}>
@@ -134,25 +131,12 @@ export function SiteHeader() {
                     onClick={() => setOpen(false)}
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className={cn(
-                      "flex items-center justify-between border-b border-border py-4 text-xl transition-colors",
-                      isActive(item.href)
-                        ? "text-foreground"
-                        : "text-muted-foreground"
+                      "flex items-center justify-between border-b border-border py-5 text-2xl font-semibold tracking-tight",
+                      isActive(item.href) ? "text-brand-text" : "text-foreground"
                     )}
                   >
                     {item.name}
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 16 16"
-                      className="size-4 text-ink-400"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
+                    <ArrowRight className="size-5 text-ink-400" aria-hidden="true" />
                   </Link>
                 </li>
               ))}
@@ -162,6 +146,18 @@ export function SiteHeader() {
                 Start a Project
               </Link>
             </Button>
+            <div className="mt-8 space-y-1.5 text-[0.9375rem]">
+              <p>
+                <a href={`mailto:${company.email}`} className="text-foreground">
+                  {company.email}
+                </a>
+              </p>
+              <p>
+                <a href={`tel:${company.phoneHref}`} className="text-foreground">
+                  {company.phone}
+                </a>
+              </p>
+            </div>
           </nav>
         </div>
       ) : null}

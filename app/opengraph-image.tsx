@@ -44,12 +44,13 @@ export default async function OpengraphImage() {
           <div
             style={{
               color: "#FAFAF8",
-              fontSize: 68,
+              fontSize: 62,
+              fontWeight: 700,
               lineHeight: 1.1,
               maxWidth: 900,
             }}
           >
-            Websites, software and systems that just work.
+            The website your customers see. The software your team runs on.
           </div>
           <div style={{ color: "#8C939C", fontSize: 28 }}>
             ICT Solutions, Software &amp; Digital Agency
