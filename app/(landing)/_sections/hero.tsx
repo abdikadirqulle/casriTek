@@ -19,7 +19,7 @@ export function Hero() {
               </Reveal>
 
               <Reveal delay={60}>
-                <h1 className="display mt-6 text-[2.25rem] sm:text-5xl lg:text-[3.5rem]">
+                <h1 className="display mt-6 text-[2rem] sm:text-5xl lg:text-[2.875rem]">
                   The website your customers see.{" "}
                   <span className="text-brand-text">
                     The software your team runs on.

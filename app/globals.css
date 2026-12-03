@@ -90,8 +90,8 @@
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
     font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.65;
+    font-size: 0.9375rem;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-feature-settings: "kern", "liga", "calt";
@@ -121,9 +121,9 @@
   /* Headings: heavy grotesque. The serif is kept for numerals only. */
   .display {
     font-family: var(--font-sans);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.12;
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.18;
   }
 
   .numeral {

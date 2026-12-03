@@ -32,7 +32,7 @@ export function SiteFooter() {
                 height={32}
                 className="size-8"
               />
-              <span className="text-[1.4rem] font-bold tracking-tight text-foreground">
+              <span className="text-[1.3rem] font-semibold tracking-tight text-foreground">
                 Casritek
               </span>
             </Link>

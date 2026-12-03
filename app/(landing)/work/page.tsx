@@ -51,7 +51,7 @@ export default function WorkPage() {
                     href={`#${g.key}`}
                     className="group flex h-full items-center gap-5 p-6 transition-colors hover:bg-surface-sunken sm:p-7"
                   >
-                    <span className="numeral text-6xl text-brand-text">
+                    <span className="numeral text-[3.5rem] text-brand-text">
                       {String(g.items.length).padStart(2, "0")}
                     </span>
                     <span className="min-w-0 flex-1 font-semibold leading-snug text-foreground">

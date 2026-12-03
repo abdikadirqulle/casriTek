@@ -66,7 +66,7 @@ export function SiteHeader() {
             className="size-8"
             priority
           />
-          <span className="text-[1.4rem] font-bold tracking-tight text-foreground">
+          <span className="text-[1.3rem] font-semibold tracking-tight text-foreground">
             Casritek
           </span>
         </Link>
@@ -79,7 +79,7 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
-                    "relative flex items-center text-[0.8125rem] font-semibold uppercase tracking-[0.09em] transition-colors after:absolute after:inset-x-0 after:bottom-[-1px] after:h-[3px] after:origin-left after:bg-brand after:transition-transform after:duration-200",
+                    "relative flex items-center text-[0.8125rem] font-medium uppercase tracking-[0.09em] transition-colors after:absolute after:inset-x-0 after:bottom-[-1px] after:h-[3px] after:origin-left after:bg-brand after:transition-transform after:duration-200",
                     isActive(item.href)
                       ? "text-foreground after:scale-x-100"
                       : "text-ink-600 after:scale-x-0 hover:text-foreground hover:after:scale-x-100"

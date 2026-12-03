@@ -32,7 +32,7 @@ export function AboutIntro() {
 
           <Reveal delay={80} className="lg:col-span-6">
             <Eyebrow>About Casritek</Eyebrow>
-            <h2 className="display mt-4 text-3xl sm:text-4xl lg:text-[2.75rem]">
+            <h2 className="display mt-4 text-3xl sm:text-4xl lg:text-[2.25rem]">
               One team for the part people see and the part that does the work.
             </h2>
             <p className="mt-5 text-lg text-muted-foreground">

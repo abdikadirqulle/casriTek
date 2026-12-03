@@ -37,7 +37,7 @@ export function Numbers() {
               <dt className="max-w-[12rem] text-[0.9375rem] font-medium leading-snug">
                 {f.label}
               </dt>
-              <dd className="numeral text-6xl sm:text-7xl">
+              <dd className="numeral text-[3.5rem] sm:text-7xl">
                 {String(f.value).padStart(2, "0")}
               </dd>
             </Reveal>

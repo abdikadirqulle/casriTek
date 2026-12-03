@@ -55,7 +55,7 @@ export default function AboutPage() {
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-6">
               <Eyebrow>Who we are</Eyebrow>
-              <h2 className="display mt-4 text-3xl sm:text-4xl lg:text-[2.75rem]">
+              <h2 className="display mt-4 text-3xl sm:text-4xl lg:text-[2.25rem]">
                 A small team that designs it, builds it and keeps it running.
               </h2>
               <div className="mt-5 space-y-4 text-lg text-muted-foreground">
@@ -111,7 +111,7 @@ export default function AboutPage() {
                 delay={i * 70}
                 className="card p-7 sm:p-8"
               >
-                <span className="flex size-11 items-center justify-center rounded-lg bg-brand text-lg font-bold text-brand-foreground">
+                <span className="flex size-11 items-center justify-center rounded-lg bg-brand text-lg font-semibold text-brand-foreground">
                   {i + 1}
                 </span>
                 <h3 className="mt-6 text-xl font-semibold tracking-tight">

@@ -141,7 +141,7 @@ export function SectionHeader({
             {eyebrow}
           </Eyebrow>
         ) : null}
-        <Heading className="display text-3xl sm:text-4xl lg:text-[2.75rem]">
+        <Heading className="display text-3xl sm:text-4xl lg:text-[2.25rem]">
           {title}
         </Heading>
         {lede ? (
