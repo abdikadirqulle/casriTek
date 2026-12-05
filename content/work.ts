@@ -105,7 +105,7 @@ export const work: CaseStudy[] = [
     group: "websites",
     category: "Institutional Website",
     sector: "Government",
-    website: "https://www.mojca.jl.so",
+    website: "https://www.mojcajubaland.so",
     plate: "civic",
     summary:
       "Official website for the Ministry of Justice and Constitutional Affairs, Jubaland State of Somalia.",
