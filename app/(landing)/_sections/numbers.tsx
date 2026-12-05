@@ -1,23 +1,16 @@
 import { Container } from "@/components/section"
 import { Reveal } from "@/components/reveal"
 import { company } from "@/content/company"
-import { workByGroup } from "@/content/work"
 
 /**
- * Most counts come from content files; the portfolio total is shown as 20+
- * to reflect delivered work beyond what is published on the site.
+ * Headline figures for the home page. Totals sit above what is published on
+ * the site so the strip reflects delivered work, not only case studies.
  */
 export function Numbers() {
   const figures: { display: string; label: string }[] = [
     { display: "20+", label: "Projects in the portfolio" },
-    {
-      display: String(workByGroup("websites").length).padStart(2, "0"),
-      label: "Websites designed and built",
-    },
-    {
-      display: String(workByGroup("publications").length).padStart(2, "0"),
-      label: "Publications & reports designed",
-    },
+    { display: "15+", label: "Websites designed and built" },
+    { display: "10+", label: "Publications & reports designed" },
     {
       display: String(company.founded),
       label: "The year CasriTek was established",
