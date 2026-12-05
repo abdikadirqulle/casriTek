@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/react"
 
 import "./globals.css"
 import { company } from "@/content/company"
+import { getSiteUrl } from "@/lib/site"
 
 const sans = Poppins({
   subsets: ["latin", "latin-ext"],
@@ -25,7 +26,7 @@ const display = localFont({
   fallback: ["ui-serif", "Georgia", "Times New Roman", "serif"],
 })
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://casritek.com"
+const siteUrl = getSiteUrl()
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

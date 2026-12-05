@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next"
 import { work } from "@/content/work"
+import { getSiteUrl } from "@/lib/site"
 
-const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://casritek.com"
+const base = getSiteUrl()
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
