@@ -104,10 +104,10 @@ export default async function CaseStudyPage({
         overlap
       />
 
-      {/* Cover — smaller than full bleed so the page stays balanced. */}
+      {/* Cover — smaller, offset to the side (not centered). */}
       <div className="relative z-10 -mt-10 sm:-mt-14 lg:-mt-16">
         <Container>
-          <Reveal className="mx-auto max-w-3xl lg:max-w-4xl">
+          <Reveal className="max-w-3xl lg:ml-0 lg:mr-auto lg:max-w-4xl">
             {cover ? (
               <BrowserFrame
                 src={cover.src}
@@ -117,6 +117,7 @@ export default async function CaseStudyPage({
                 priority
                 sizes="(min-width: 1024px) 56rem, 100vw"
                 className="shadow-frame"
+                uniform
               />
             ) : (
               <SystemPlate
@@ -264,28 +265,19 @@ export default async function CaseStudyPage({
         </Container>
       </Section>
 
-      {/* Gallery: drop 1.png … 6.png into public/work/<slug>/ to fill this. */}
+      {/* Gallery under project details — drop 1.png … 6.png into public/work/<slug>/. */}
       {supporting.length ? (
         <Section tone="sunken" space="lg">
           <Container>
-            <Reveal>
-              <Eyebrow>Gallery</Eyebrow>
-              <h2 className="display mt-3 text-2xl sm:text-3xl">
-                More from the project
-              </h2>
-              <p className="mt-3 max-w-xl text-muted-foreground">
-                Additional screens and details from {item.title}.
-              </p>
-            </Reveal>
-            <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+            <ul className="grid gap-6 sm:grid-cols-2">
               {supporting.map((shot, i) => (
                 <Reveal as="li" key={shot.src} delay={(i % 2) * 70}>
                   <Plate
                     src={shot.src}
-                    alt={`${item.client} — ${item.title} · image ${shot.slot ?? i + 1}`}
-                    caption={`Image ${shot.slot ?? i + 1}`}
+                    alt={`${item.client} — ${item.title}`}
                     width={shot.width}
                     height={shot.height}
+                    uniform
                   />
                 </Reveal>
               ))}

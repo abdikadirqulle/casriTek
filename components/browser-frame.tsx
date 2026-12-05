@@ -14,6 +14,7 @@ export function BrowserFrame({
   className,
   width = 1600,
   height = 910,
+  uniform = false,
 }: {
   src: string
   alt: string
@@ -23,6 +24,8 @@ export function BrowserFrame({
   className?: string
   width?: number
   height?: number
+  /** Fixed viewport; full image visible via object-contain. */
+  uniform?: boolean
 }) {
   return (
     <figure
@@ -46,15 +49,28 @@ export function BrowserFrame({
         ) : null}
         <div className="w-[42px] shrink-0" aria-hidden="true" />
       </div>
-      <Image
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        sizes={sizes}
-        priority={priority}
-        className="block h-auto w-full"
-      />
+      {uniform ? (
+        <div className="relative aspect-[16/10] bg-surface-sunken">
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes={sizes}
+            priority={priority}
+            className="object-contain p-2 sm:p-3"
+          />
+        </div>
+      ) : (
+        <Image
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          sizes={sizes}
+          priority={priority}
+          className="block h-auto w-full"
+        />
+      )}
     </figure>
   )
 }
@@ -62,6 +78,9 @@ export function BrowserFrame({
 /**
  * A plain framed screenshot without browser chrome — for application interiors
  * and mobile captures.
+ *
+ * Pass `uniform` for gallery grids: every cell shares the same frame size and
+ * the full image stays visible (object-contain), even when aspect ratios differ.
  */
 export function Plate({
   src,
@@ -71,6 +90,7 @@ export function Plate({
   height = 1000,
   sizes = "(min-width: 768px) 50vw, 100vw",
   className,
+  uniform = false,
 }: {
   src: string
   alt: string
@@ -79,18 +99,36 @@ export function Plate({
   height?: number
   sizes?: string
   className?: string
+  uniform?: boolean
 }) {
   return (
     <figure className={cn("space-y-3", className)}>
-      <div className="overflow-hidden rounded-lg border border-border bg-surface shadow-frame">
-        <Image
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          sizes={sizes}
-          className="block h-auto w-full"
-        />
+      <div
+        className={cn(
+          "overflow-hidden rounded-lg border border-border shadow-frame",
+          uniform
+            ? "relative aspect-[4/3] bg-surface-sunken"
+            : "bg-surface"
+        )}
+      >
+        {uniform ? (
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes={sizes}
+            className="object-contain p-2 sm:p-3"
+          />
+        ) : (
+          <Image
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
+            sizes={sizes}
+            className="block h-auto w-full"
+          />
+        )}
       </div>
       {caption ? (
         <figcaption className="text-sm text-muted-foreground">{caption}</figcaption>
