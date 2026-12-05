@@ -12,7 +12,7 @@ share image. No second screenshot is needed anywhere.
 Projects without a cover render a generated schematic instead and still look
 finished, so there is no rush and no gap.
 
-**Progress: 11 of 12 covers supplied.**
+**Progress: 12 of 13 covers supplied.**
 
 ## How to add one
 
@@ -27,13 +27,13 @@ the address bar or crop precisely.
 
 ## Choosing the screenshot
 
-| Project type | Use |
-|---|---|
-| Websites | The home page, captured from the top |
-| Web applications | The dashboard or main working screen |
+| Project type                 | Use                                                      |
+| ---------------------------- | -------------------------------------------------------- |
+| Websites                     | The home page, captured from the top                     |
+| Web applications             | The dashboard or main working screen                     |
 | Secure institutional systems | **The login screen** — or any other non-sensitive screen |
-| Mobile products | The best representative product screen |
-| No usable image | Leave it — the schematic stays |
+| Mobile products              | The best representative product screen                   |
+| No usable image              | Leave it — the schematic stays                           |
 
 ### Secure systems
 
@@ -52,25 +52,26 @@ That reads as a security position, which is what it is.
 
 ## Covers still to add
 
-| Project | Save as | Suggested screenshot |
-|---|---|---|
-| Trackly | `public/work/trackly/cover.png` | undefined |
+| Project    | Save as                         | Suggested screenshot |
+| ---------- | ------------------------------- | -------------------- |
+| Trackly ⭐ | `public/work/trackly/cover.png` | undefined            |
 
 ⭐ = appears on the home page, so these carry the most visual weight.
 
 ## Covers already in place
 
-- Annual Planning and Activities Management System — `public/work/apams/cover.png`
-- Prison Management System — `public/work/kismayo-prison/cover.png`
-- NGO Registration Portal — `public/work/ngo-registration-system/cover.png`
-- MaragCloud — `public/work/maragcloud/cover.png`
+- HARRDO — `public/work/harrdo/cover.png`
+- Noya SPA — `public/work/noya-spa/cover.png`
 - Blue Plastic Center — `public/work/blue-plastic/cover.png`
-- FixSnap — `public/work/fixsnap/cover.png`
-- Official Website — `public/work/mojca-website/cover.png`
-- Official Website — `public/work/moifar-website/cover.png`
 - Agan Place Hotel — `public/work/agan-hotel/cover.png`
 - BBC Materials — `public/work/bbs-company/cover.png`
-- Noya SPA — `public/work/noya-spa/cover.png`
+- Official Website — `public/work/mojca-website/cover.png`
+- MaragCloud — `public/work/maragcloud/cover.png`
+- FixSnap — `public/work/fixsnap/cover.png`
+- Annual Planning and Activities Management System — `public/work/apams/cover.png`
+- Prison Management System — `public/work/kismayo-prison/cover.png`
+- Ministry Performance Report — `public/work/mojca-performance-2025/cover.png`
+- Ministry Performance Report — `public/work/mojca-performance-2024/cover.png`
 
 ---
 
@@ -82,25 +83,16 @@ left out rather than filled. These are the gaps; none of them block anything.
 
 ### Websites & Digital Experiences
 
+**Noya SPA**
+
+- [ ] Live URL, if there is one
+- [ ] Year delivered
+
 **Blue Plastic Center**
 
 - [ ] CONFIRM: I have described this as a website plus the staff platform behind it, based on the storefront cover and its Staff sign-in. Tell me if the balance is wrong.
 - [ ] Year delivered
 - [ ] Technology stack
-
-**Official Website**
-
-- [ ] Live URL
-- [ ] Year delivered
-- [ ] Technology stack / CMS
-- [ ] A cover image: the home page
-
-**Official Website**
-
-- [ ] Live URL
-- [ ] Year delivered
-- [ ] Technology stack / CMS
-- [ ] A cover image: the home page
 
 **Agan Place Hotel**
 
@@ -113,10 +105,12 @@ left out rather than filled. These are the gaps; none of them block anything.
 - [ ] Live URL, if there is one
 - [ ] Year delivered
 
-**Noya SPA**
+**Official Website**
 
-- [ ] Live URL, if there is one
+- [ ] Live URL
 - [ ] Year delivered
+- [ ] Technology stack / CMS
+- [ ] A cover image: the home page
 
 ### Software & Digital Products
 
@@ -125,7 +119,6 @@ left out rather than filled. These are the gaps; none of them block anything.
 - [ ] Year delivered
 - [ ] Technology stack
 - [ ] Public URL, if there is one
-- [ ] A cover image: the dashboard or document register
 
 **Trackly**
 
@@ -157,12 +150,6 @@ left out rather than filled. These are the gaps; none of them block anything.
 - [ ] Year delivered
 - [ ] Technology stack
 - [ ] Anything verifiable about current operational use
-
-**NGO Registration Portal**
-
-- [ ] Year delivered
-- [ ] Technology stack
-- [ ] Live URL, if the portal is public
 
 ---
 

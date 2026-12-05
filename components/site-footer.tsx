@@ -9,6 +9,7 @@ import { services } from "@/content/services"
 const pages = [
   { name: "Home", href: "/" },
   { name: "Services", href: "/services" },
+  { name: "Portfolio", href: "/portfolio" },
   { name: "Work", href: "/work" },
   { name: "About", href: "/about" },
   { name: "How we work", href: "/about#how-we-work" },

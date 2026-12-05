@@ -12,7 +12,6 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      { source: "/portfolio", destination: "/work", permanent: true },
       { source: "/pricing", destination: "/services", permanent: true },
       { source: "/blog", destination: "/", permanent: true },
       { source: "/blog/:slug", destination: "/", permanent: true },

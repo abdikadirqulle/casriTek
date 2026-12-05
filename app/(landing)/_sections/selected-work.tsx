@@ -12,7 +12,7 @@ export function SelectedWork() {
           eyebrow="Selected work"
           title="Work you can open and look at."
           lede={`${featuredWork.length} of the ${work.length} projects in our portfolio. Websites for businesses and institutions, and custom digital systems.`}
-          actions={<ArrowLink href="/work">View all projects</ArrowLink>}
+          actions={<ArrowLink href="/portfolio">Our portfolio</ArrowLink>}
         />
 
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

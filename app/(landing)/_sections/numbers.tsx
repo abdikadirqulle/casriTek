@@ -1,7 +1,6 @@
 import { Container } from "@/components/section"
 import { Reveal } from "@/components/reveal"
 import { company } from "@/content/company"
-import { services } from "@/content/services"
 import { work, workByGroup } from "@/content/work"
 
 /**
@@ -12,7 +11,10 @@ export function Numbers() {
   const figures = [
     { value: work.length, label: "Projects in the portfolio" },
     { value: workByGroup("websites").length, label: "Websites designed and built" },
-    { value: services.length, label: "Core services" },
+    {
+      value: workByGroup("publications").length,
+      label: "Publications & reports designed",
+    },
     { value: company.founded, label: "The year CasriTek was established" },
   ]
 

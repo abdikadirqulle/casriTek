@@ -32,8 +32,8 @@ export default function WorkPage() {
     <>
       <PageBanner
         crumbs={[{ name: "Work" }]}
-        title={`${work.length} projects, from websites to full systems.`}
-        lede="Sites for businesses and ministries, products we built from scratch, and the systems that run behind the scenes."
+        title={`${work.length} projects — websites, products, systems and publications.`}
+        lede="Sites for businesses, NGOs and ministries, products we built from scratch, institutional systems, and report design."
         overlap
       />
 
@@ -41,11 +41,15 @@ export default function WorkPage() {
       <div className="relative z-10 -mt-16 bg-transparent sm:-mt-20">
         <Container>
           <Reveal>
-            <ul className="card grid overflow-hidden shadow-frame md:grid-cols-3">
+            <ul className="card grid overflow-hidden shadow-frame sm:grid-cols-2 lg:grid-cols-4">
               {groups.map((g, i) => (
                 <li
                   key={g.key}
-                  className={i > 0 ? "border-t border-border md:border-l md:border-t-0" : ""}
+                  className={
+                    i > 0
+                      ? "border-t border-border sm:border-l sm:[&:nth-child(2)]:border-t-0 lg:border-t-0"
+                      : ""
+                  }
                 >
                   <Link
                     href={`#${g.key}`}

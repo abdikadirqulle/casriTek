@@ -20,7 +20,7 @@
  * all that is required for it to appear.
  */
 
-export type WorkGroup = "websites" | "products" | "systems"
+export type WorkGroup = "websites" | "products" | "systems" | "publications"
 
 export type CaseStudy = {
   slug: string
@@ -66,142 +66,55 @@ export type CaseStudy = {
 }
 
 export const work: CaseStudy[] = [
-  // ── Institutional systems ────────────────────────────────────────────────
+  // ── Websites (order mirrors abdikadirqulle.com; HARRDO first) ────────────
   {
-    slug: "apams",
-    rank: 1,
-    featured: true,
-    featuredRank: 5,
-    title: "Annual Planning and Activities Management System",
-    client: "APAMS",
-    group: "systems",
-    category: "Management Information System",
-    plate: "planning",
-    summary:
-      "A digital management system supporting institutional annual planning and activity management.",
-    description:
-      "APAMS gives an institution one place to set its annual plan and manage the activities that deliver it — bringing structured planning, activity management and organisational visibility into a single operational workflow instead of parallel documents and spreadsheets.",
-    capabilities: [
-      "Structured annual planning",
-      "Activity management",
-      "Organisational visibility",
-      "Operational workflows",
-    ],
-    services: [
-      "ict-consultancy",
-      "custom-software",
-    ],
-    needs: [
-      "Client / institution name, if it may be published",
-      "Year delivered",
-      "Technology stack",
-      "A cover image: the annual plan view or main dashboard",
-      "Anything verifiable about who uses it today",
-      "Whether this should be marked an internal system like Kismayo Prison",
-    ],
-  },
-  {
-    slug: "kismayo-prison",
-    rank: 3,
-    title: "Prison Management System",
-    client: "Central Prison Kismayo",
-    group: "systems",
-    category: "Custodial Information System",
-    sector: "Government",
-    plate: "custody",
-    internalSystem: true,
-    summary:
-      "A prison management system developed for the Central Prison in Kismayo.",
-    description:
-      "An institutional information-management solution built to improve how prisoner records are maintained and how the facility's administrative workflows are run — operated under the Ministry of Justice and Constitutional Affairs, and the kind of specialised system a public institution cannot buy off the shelf.",
-    capabilities: [
-      "Prisoner record management",
-      "Prison administrative workflows",
-    ],
-    services: [
-      "ict-consultancy",
-      "custom-software",
-      "training-capacity-building",
-    ],
-    needs: [
-      "Year delivered",
-      "Technology stack",
-      "Anything verifiable about current operational use",
-    ],
-  },
-  {
-    slug: "ngo-registration-system",
-    rank: 2,
-    title: "NGO Registration Portal",
-    client: "Ministry of Planning, Investment and International Cooperation — Jubaland",
-    clientShort: "MoPIIC — Jubaland",
-    group: "systems",
-    category: "Government Portal",
-    sector: "Government",
-    plate: "records",
-    summary:
-      "The official portal for NGO registration, verification and compliance management under the Ministry of Planning, Investment and International Cooperation.",
-    description:
-      "Purpose-built government software rather than a general-purpose tool: the registration process, the ministry's review workflow and certification handled end to end in one place, for organisations that must be registered before they can operate.",
-    capabilities: [
-      "NGO registration",
-      "Verification",
-      "Compliance management",
-      "Step-by-step dossier builder",
-      "Ministry review workflow",
-      "Digital certificate with QR code",
-    ],
-    services: [
-      "ict-consultancy",
-      "custom-software",
-    ],
-    needs: [
-      "Year delivered",
-      "Technology stack",
-      "Live URL, if the portal is public",
-    ],
-  },
-
-  // ── Digital products ─────────────────────────────────────────────────────
-  {
-    slug: "maragcloud",
-    rank: 1,
-    featured: true,
-    featuredRank: 6,
-    title: "MaragCloud",
-    client: "MaragCloud",
-    group: "products",
-    category: "Notary Management System",
-    plate: "records",
-    summary:
-      "A modern notary management system that digitises and organises notary office operations.",
-    description:
-      "MaragCloud translates the working practice of a notary office into software — documents, clients, registrations and archives held in one system, with the workflows and reporting the office actually runs on. It is a clear demonstration of taking a specialised industry's process and building precisely for it.",
-    capabilities: [
-      "Document management",
-      "Client management",
-      "Document and reference registration",
-      "Digital records and archives",
-      "Document workflows",
-      "Reporting",
-      "Notary office operations",
-    ],
-    services: [
-      "ict-consultancy",
-      "custom-software",
-    ],
-    needs: [
-      "Year delivered",
-      "Technology stack",
-      "Public URL, if there is one",
-      "A cover image: the dashboard or document register",
-    ],
-  },
-  {
-    slug: "blue-plastic",
+    slug: "harrdo",
     rank: 1,
     featured: true,
     featuredRank: 1,
+    title: "HARRDO",
+    client:
+      "Horn Agro-Climate Resilience, Research & Developmental Organization",
+    clientShort: "HARRDO",
+    group: "websites",
+    category: "NGO Website",
+    sector: "Climate & environment",
+    year: "2025",
+    website: "https://harrdosomalia.org",
+    plate: "civic",
+    summary:
+      "Website for a Somali-led climate resilience organisation working across Jubaland and South West State — rangeland, farming, water and biodiversity.",
+    description:
+      "A public site for HARRDO that presents the organisation's mandate, thematic areas and presence in southern Somalia. Built to read clearly for partners, communities and funders, with climate and landscape work as the centre of the story.",
+    capabilities: [
+      "Institutional storytelling",
+      "Programme areas",
+      "Geographic presence",
+      "Partnership enquiries",
+    ],
+    services: ["website-development"],
+  },
+  {
+    slug: "noya-spa",
+    rank: 2,
+    featured: true,
+    featuredRank: 5,
+    title: "Noya SPA",
+    client: "Noya SPA",
+    group: "websites",
+    category: "Bilingual Booking Website",
+    sector: "Beauty & wellness",
+    plate: "product",
+    summary:
+      "A bilingual site for a Mogadishu beauty and wellness studio, built around appointment booking and WhatsApp enquiries.",
+    services: ["website-development"],
+    needs: ["Live URL, if there is one", "Year delivered"],
+  },
+  {
+    slug: "blue-plastic",
+    rank: 3,
+    featured: true,
+    featuredRank: 6,
     title: "Blue Plastic Center",
     client: "Blue Plastic Center",
     group: "websites",
@@ -221,10 +134,7 @@ export const work: CaseStudy[] = [
       "Reporting",
       "Multi-company operations",
     ],
-    services: [
-      "website-development",
-      "custom-software",
-    ],
+    services: ["website-development", "custom-software"],
     needs: [
       "CONFIRM: I have described this as a website plus the staff platform behind it, based on the storefront cover and its Staff sign-in. Tell me if the balance is wrong.",
       "Year delivered",
@@ -232,8 +142,96 @@ export const work: CaseStudy[] = [
     ],
   },
   {
+    slug: "agan-hotel",
+    rank: 4,
+    title: "Agan Place Hotel",
+    client: "Agan Place Hotel",
+    group: "websites",
+    category: "Hospitality Website",
+    sector: "Hospitality",
+    plate: "product",
+    summary:
+      "A hotel website covering rooms, events and enquiries, with booking as the primary call to action.",
+    services: ["website-development"],
+    needs: ["Live URL, if there is one", "Year delivered"],
+  },
+  {
+    slug: "bbs-company",
+    rank: 5,
+    title: "BBC Materials",
+    client: "Brothers Business Commercial",
+    group: "websites",
+    category: "Business Website",
+    sector: "Construction supply",
+    plate: "product",
+    summary:
+      "A website for a Kismayo wholesale supplier of plumbing, building materials and construction supplies.",
+    services: ["website-development"],
+    needs: [
+      "CONFIRM: the cover brands this as BBC Materials / Brothers Business Commercial, while the brief called it BBS Company. I have followed the screenshot — tell me which name to publish.",
+      "Live URL, if there is one",
+      "Year delivered",
+    ],
+  },
+  {
+    slug: "mojca-website",
+    rank: 6,
+    title: "Official Website",
+    client: "Ministry of Justice and Constitutional Affairs — Jubaland",
+    clientShort: "MOJCA — Jubaland",
+    group: "websites",
+    category: "Institutional Website",
+    sector: "Government",
+    plate: "civic",
+    summary:
+      "Official website work for the Ministry of Justice and Constitutional Affairs.",
+    description:
+      "The ministry's public face: departments, news and media, and laws and publications, presented so citizens and partners can find what they need.",
+    services: ["website-development"],
+    needs: [
+      "Live URL",
+      "Year delivered",
+      "Technology stack / CMS",
+      "A cover image: the home page",
+    ],
+  },
+
+  // ── Digital products (order mirrors abdikadirqulle.com) ──────────────────
+  {
+    slug: "maragcloud",
+    rank: 1,
+    featured: true,
+    featuredRank: 2,
+    title: "MaragCloud",
+    client: "MaragCloud",
+    group: "products",
+    category: "Notary Management System",
+    plate: "records",
+    summary:
+      "A modern notary management system that digitises and organises notary office operations.",
+    description:
+      "MaragCloud translates the working practice of a notary office into software — documents, clients, registrations and archives held in one system, with the workflows and reporting the office actually runs on. It is a clear demonstration of taking a specialised industry's process and building precisely for it.",
+    capabilities: [
+      "Document management",
+      "Client management",
+      "Document and reference registration",
+      "Digital records and archives",
+      "Document workflows",
+      "Reporting",
+      "Notary office operations",
+    ],
+    services: ["ict-consultancy", "custom-software"],
+    needs: [
+      "Year delivered",
+      "Technology stack",
+      "Public URL, if there is one",
+    ],
+  },
+  {
     slug: "trackly",
     rank: 2,
+    featured: true,
+    featuredRank: 3,
     title: "Trackly",
     client: "Trackly",
     group: "products",
@@ -287,111 +285,91 @@ export const work: CaseStudy[] = [
     ],
   },
 
-  // ── Government & institutional websites ──────────────────────────────────
+  // ── Institutional systems ────────────────────────────────────────────────
   {
-    slug: "mojca-website",
-    rank: 5,
-    title: "Official Website",
-    client: "Ministry of Justice and Constitutional Affairs — Jubaland",
-    clientShort: "MOJCA — Jubaland",
-    group: "websites",
-    category: "Institutional Website",
-    sector: "Government",
-    plate: "civic",
+    slug: "apams",
+    rank: 1,
+    featured: true,
+    featuredRank: 4,
+    title: "Annual Planning and Activities Management System",
+    client: "APAMS",
+    group: "systems",
+    category: "Management Information System",
+    plate: "planning",
     summary:
-      "Official website work for the Ministry of Justice and Constitutional Affairs.",
+      "A digital management system supporting institutional annual planning and activity management.",
     description:
-      "The ministry's public face: departments, news and media, and laws and publications, presented so citizens and partners can find what they need.",
-    services: ["website-development"],
+      "APAMS gives an institution one place to set its annual plan and manage the activities that deliver it — bringing structured planning, activity management and organisational visibility into a single operational workflow instead of parallel documents and spreadsheets.",
+    capabilities: [
+      "Structured annual planning",
+      "Activity management",
+      "Organisational visibility",
+      "Operational workflows",
+    ],
+    services: ["ict-consultancy", "custom-software"],
     needs: [
-      "Live URL",
+      "Client / institution name, if it may be published",
       "Year delivered",
-      "Technology stack / CMS",
-      "A cover image: the home page",
+      "Technology stack",
+      "A cover image: the annual plan view or main dashboard",
+      "Anything verifiable about who uses it today",
+      "Whether this should be marked an internal system like Kismayo Prison",
     ],
   },
   {
-    slug: "moifar-website",
-    rank: 6,
-    title: "Official Website",
-    client: "Ministry of Interior, Federal Affairs and Reconciliation — Jubaland",
-    clientShort: "MOIFAR — Jubaland",
-    group: "websites",
-    category: "Institutional Website",
+    slug: "kismayo-prison",
+    rank: 2,
+    title: "Prison Management System",
+    client: "Central Prison Kismayo",
+    group: "systems",
+    category: "Custodial Information System",
     sector: "Government",
-    plate: "civic",
+    plate: "custody",
+    internalSystem: true,
     summary:
-      "The official website of the Ministry of Interior, Federal Affairs and Reconciliation, Jubaland State of Somalia.",
+      "A prison management system developed for the Central Prison in Kismayo.",
     description:
-      "A public government portal covering the ministry's leadership, departments, programmes, news and publications — the reference point for citizens, partners and institutions across Jubaland.",
-    services: ["website-development"],
+      "An institutional information-management solution built to improve how prisoner records are maintained and how the facility's administrative workflows are run — operated under the Ministry of Justice and Constitutional Affairs, and the kind of specialised system a public institution cannot buy off the shelf.",
+    capabilities: [
+      "Prisoner record management",
+      "Prison administrative workflows",
+    ],
+    services: [
+      "ict-consultancy",
+      "custom-software",
+      "training-capacity-building",
+    ],
     needs: [
-      "Live URL",
       "Year delivered",
-      "Technology stack / CMS",
-      "A cover image: the home page",
+      "Technology stack",
+      "Anything verifiable about current operational use",
     ],
   },
 
-  // ── Additional client work ───────────────────────────────────────────────
+  // ── Publications & report design ─────────────────────────────────────────
   {
-    slug: "agan-hotel",
-    rank: 3,
-    featured: true,
-    featuredRank: 3,
-    title: "Agan Place Hotel",
-    client: "Agan Place Hotel",
-    group: "websites",
-    category: "Hospitality Website",
-    sector: "Hospitality",
-    plate: "product",
+    slug: "mojca-performance-2025",
+    rank: 1,
+    title: "Ministry Performance Report",
+    client: "Ministry of Justice and Constitutional Affairs — Jubaland",
+    clientShort: "MOJCA — Jubaland",
+    group: "publications",
+    category: "Annual Performance Report",
+    sector: "Government",
+    year: "2024–2025",
+    plate: "civic",
     summary:
-      "A hotel website covering rooms, events and enquiries, with booking as the primary call to action.",
-    services: ["website-development"],
-    needs: ["Live URL, if there is one", "Year delivered"],
-  },
-  {
-    slug: "bbs-company",
-    rank: 2,
-    featured: true,
-    featuredRank: 2,
-    title: "BBC Materials",
-    client: "Brothers Business Commercial",
-    group: "websites",
-    category: "Business Website",
-    sector: "Construction supply",
-    plate: "product",
-    summary:
-      "A website for a Kismayo wholesale supplier of plumbing, building materials and construction supplies.",
-    services: ["website-development"],
-    needs: [
-      "CONFIRM: the cover brands this as BBC Materials / Brothers Business Commercial, while the brief called it BBS Company. I have followed the screenshot — tell me which name to publish.",
-      "Live URL, if there is one",
-      "Year delivered",
-    ],
-  },
-  {
-    slug: "noya-spa",
-    rank: 4,
-    featured: true,
-    featuredRank: 4,
-    title: "Noya SPA",
-    client: "Noya SPA",
-    group: "websites",
-    category: "Bilingual Booking Website",
-    sector: "Beauty & wellness",
-    plate: "product",
-    summary:
-      "A bilingual site for a Mogadishu beauty and wellness studio, built around appointment booking and WhatsApp enquiries.",
-    services: ["website-development"],
-    needs: ["Live URL, if there is one", "Year delivered"],
+      "Cover and report design for the ministry's performance publication covering December 2024 to December 2025.",
+    description:
+      "A branded performance report for MOJCA Jubaland — cover design, layout structure and contact presentation prepared for print and digital distribution.",
+    services: ["publications-reports"],
   },
 ]
 
 export const groupLabels: Record<WorkGroup, { title: string; lede: string }> = {
   websites: {
     title: "Websites & Digital Experiences",
-    lede: "Sites for businesses, hotels, suppliers and ministries — built to look good and load fast.",
+    lede: "Sites for businesses, hotels, NGOs and ministries — built to look good and load fast.",
   },
   products: {
     title: "Software & Digital Products",
@@ -399,11 +377,20 @@ export const groupLabels: Record<WorkGroup, { title: string; lede: string }> = {
   },
   systems: {
     title: "Business & Institutional Systems",
-    lede: "Planning, registration and record systems for organisations that need them to be right.",
+    lede: "Planning and record systems for organisations that need them to be right.",
+  },
+  publications: {
+    title: "Publications & Report Design",
+    lede: "Annual reports and institutional publications — written, laid out and prepared for print and digital use.",
   },
 }
 
-export const groupOrder: WorkGroup[] = ["websites", "products", "systems"]
+export const groupOrder: WorkGroup[] = [
+  "websites",
+  "products",
+  "systems",
+  "publications",
+]
 
 export const featuredWork = work
   .filter((w) => w.featured)
@@ -426,6 +413,10 @@ export function workForService(serviceSlug: string) {
 /** True when there is enough written material to justify a full case-study body. */
 export function hasNarrative(w: CaseStudy) {
   return Boolean(
-    w.description || w.challenge || w.solution || w.outcome || w.capabilities?.length
+    w.description ||
+    w.challenge ||
+    w.solution ||
+    w.outcome ||
+    w.capabilities?.length,
   )
 }

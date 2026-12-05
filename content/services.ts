@@ -34,7 +34,7 @@ export const services: Service[] = [
       "Content management",
       "Search-friendly development",
     ],
-    evidence: ["blue-plastic", "agan-hotel", "mojca-website"],
+    evidence: ["harrdo", "blue-plastic", "noya-spa"],
   },
   {
     slug: "mobile-app-development",
@@ -64,7 +64,7 @@ export const services: Service[] = [
       "Dashboards",
       "Integrated reporting tools",
     ],
-    evidence: ["maragcloud", "ngo-registration-system", "kismayo-prison"],
+    evidence: ["maragcloud", "apams", "kismayo-prison"],
   },
   {
     slug: "publications-reports",
@@ -82,6 +82,7 @@ export const services: Service[] = [
       "Infographics",
       "Branded report templates",
     ],
+    evidence: ["mojca-performance-2025"],
   },
   {
     slug: "ict-consultancy",

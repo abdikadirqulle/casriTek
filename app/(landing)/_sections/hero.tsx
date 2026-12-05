@@ -45,7 +45,7 @@ export function Hero() {
                     </Link>
                   </Button>
                   <Button asChild size="xl" variant="outline">
-                    <Link href="/work">See our work</Link>
+                    <Link href="/portfolio">Our portfolio</Link>
                   </Button>
                 </div>
               </Reveal>
