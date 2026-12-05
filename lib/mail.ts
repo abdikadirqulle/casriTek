@@ -188,10 +188,14 @@ export async function sendContactEmail(
   // Honeypot filled — silently accept so the bot does not retry.
   if (data.website) return { success: true }
 
-  const apiKey = process.env.RESEND_API_KEY
-  const to = process.env.CONTACT_INBOX ?? "wlaaldaadaa33@gmail.com"
-  const from =
-    process.env.CONTACT_FROM ?? "CasriTek Website <onboarding@resend.dev>"
+  const apiKey = process.env.RESEND_API_KEY?.trim().replace(/^["']|["']$/g, "")
+  const to = (
+    process.env.CONTACT_INBOX?.trim() || "wlaaldaadaa33@gmail.com"
+  ).replace(/^["']|["']$/g, "")
+  const from = (
+    process.env.CONTACT_FROM?.trim() ||
+    "CasriTek <noreply@abdikadirqulle.com>"
+  ).replace(/^["']|["']$/g, "")
 
   if (!apiKey) {
     console.error("[contact] RESEND_API_KEY is not set — email was not sent.")
@@ -206,16 +210,20 @@ export async function sendContactEmail(
 
   try {
     const resend = new Resend(apiKey)
-    const { error } = await resend.emails.send({
+    const { data: sent, error } = await resend.emails.send({
       from,
-      to,
+      to: [to],
       replyTo: data.email,
       subject: `Project enquiry — ${data.name}${data.organisation ? ` (${data.organisation})` : ""}`,
       html,
     })
 
     if (error) {
-      console.error("[contact] Resend rejected the message:", error)
+      console.error("[contact] Resend rejected the message:", {
+        error,
+        from,
+        to,
+      })
       return {
         success: false,
         error:
@@ -223,6 +231,7 @@ export async function sendContactEmail(
       }
     }
 
+    console.info("[contact] Enquiry emailed", { id: sent?.id, to })
     return { success: true }
   } catch (err) {
     console.error("[contact] Unexpected failure sending message:", err)
