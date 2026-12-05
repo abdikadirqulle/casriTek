@@ -34,7 +34,7 @@ export const services: Service[] = [
       "Content management",
       "Search-friendly development",
     ],
-    evidence: ["harrdo", "blue-plastic", "noya-spa"],
+    evidence: ["mojca-website", "harrdo", "noya-spa"],
   },
   {
     slug: "mobile-app-development",

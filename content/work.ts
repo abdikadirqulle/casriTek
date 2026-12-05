@@ -66,7 +66,7 @@ export type CaseStudy = {
 }
 
 export const work: CaseStudy[] = [
-  // ── Websites (order mirrors abdikadirqulle.com; HARRDO first) ────────────
+  // ── Websites (MOJCA first, then HARRDO) ──────────────────────────────────
   {
     slug: "harrdo",
     rank: 1,
@@ -95,10 +95,30 @@ export const work: CaseStudy[] = [
     services: ["website-development"],
   },
   {
-    slug: "noya-spa",
+    slug: "mojca-website",
     rank: 2,
     featured: true,
-    featuredRank: 5,
+    featuredRank: 2,
+    title: "Ministry of Justice & Constitutional Affairs",
+    client: "Ministry of Justice and Constitutional Affairs — Jubaland",
+    clientShort: "MOJCA — Jubaland",
+    group: "websites",
+    category: "Institutional Website",
+    sector: "Government",
+    website: "https://www.mojca.jl.so",
+    plate: "civic",
+    summary:
+      "Official website for the Ministry of Justice and Constitutional Affairs, Jubaland State of Somalia.",
+    description:
+      "The ministry's public face: departments, news and media, and laws and publications, presented so citizens and partners can find what they need.",
+    services: ["website-development"],
+  },
+
+  {
+    slug: "noya-spa",
+    rank: 3,
+    featured: true,
+    featuredRank: 6,
     title: "Noya SPA",
     client: "Noya SPA",
     group: "websites",
@@ -112,9 +132,9 @@ export const work: CaseStudy[] = [
   },
   {
     slug: "blue-plastic",
-    rank: 3,
+    rank: 4,
     featured: true,
-    featuredRank: 6,
+    featuredRank: 7,
     title: "Blue Plastic Center",
     client: "Blue Plastic Center",
     group: "websites",
@@ -143,7 +163,7 @@ export const work: CaseStudy[] = [
   },
   {
     slug: "agan-hotel",
-    rank: 4,
+    rank: 5,
     title: "Agan Place Hotel",
     client: "Agan Place Hotel",
     group: "websites",
@@ -157,7 +177,7 @@ export const work: CaseStudy[] = [
   },
   {
     slug: "bbs-company",
-    rank: 5,
+    rank: 6,
     title: "BBC Materials",
     client: "Brothers Business Commercial",
     group: "websites",
@@ -173,35 +193,12 @@ export const work: CaseStudy[] = [
       "Year delivered",
     ],
   },
-  {
-    slug: "mojca-website",
-    rank: 6,
-    title: "Official Website",
-    client: "Ministry of Justice and Constitutional Affairs — Jubaland",
-    clientShort: "MOJCA — Jubaland",
-    group: "websites",
-    category: "Institutional Website",
-    sector: "Government",
-    plate: "civic",
-    summary:
-      "Official website work for the Ministry of Justice and Constitutional Affairs.",
-    description:
-      "The ministry's public face: departments, news and media, and laws and publications, presented so citizens and partners can find what they need.",
-    services: ["website-development"],
-    needs: [
-      "Live URL",
-      "Year delivered",
-      "Technology stack / CMS",
-      "A cover image: the home page",
-    ],
-  },
-
   // ── Digital products (order mirrors abdikadirqulle.com) ──────────────────
   {
     slug: "maragcloud",
     rank: 1,
     featured: true,
-    featuredRank: 2,
+    featuredRank: 3,
     title: "MaragCloud",
     client: "MaragCloud",
     group: "products",
@@ -231,7 +228,7 @@ export const work: CaseStudy[] = [
     slug: "trackly",
     rank: 2,
     featured: true,
-    featuredRank: 3,
+    featuredRank: 4,
     title: "Trackly",
     client: "Trackly",
     group: "products",
@@ -257,40 +254,12 @@ export const work: CaseStudy[] = [
       "A cover image: the best representative product screen",
     ],
   },
-  {
-    slug: "fixsnap",
-    rank: 3,
-    title: "FixSnap",
-    client: "FixSnap",
-    group: "products",
-    category: "Marketplace Application",
-    sector: "Home services",
-    plate: "product",
-    summary:
-      "A home-services marketplace connecting customers in Kenya with verified plumbers, electricians and carpenters.",
-    description:
-      "Two apps around one marketplace: a customer app for finding and booking a verified tradesperson nearby, and a provider app for the tradespeople taking the work. Booking and payment are handled in-app.",
-    capabilities: [
-      "Verified provider directory",
-      "In-app booking",
-      "Customer and provider applications",
-      "M-Pesa payment",
-    ],
-    services: ["custom-software"],
-    needs: [
-      "CONFIRM: the brief described FixSnap as an internal employee application, but the supplied cover is a public consumer marketplace. This entry now follows the screenshot — tell me if that is wrong.",
-      "Year delivered",
-      "Technology stack and platforms",
-      "App store links, if they may be published",
-    ],
-  },
-
   // ── Institutional systems ────────────────────────────────────────────────
   {
     slug: "apams",
     rank: 1,
     featured: true,
-    featuredRank: 4,
+    featuredRank: 5,
     title: "Annual Planning and Activities Management System",
     client: "APAMS",
     group: "systems",
@@ -350,7 +319,7 @@ export const work: CaseStudy[] = [
   {
     slug: "mojca-performance-2025",
     rank: 1,
-    title: "Ministry Performance Report",
+    title: "Annual Performance Report for MOJCA Jubaland",
     client: "Ministry of Justice and Constitutional Affairs — Jubaland",
     clientShort: "MOJCA — Jubaland",
     group: "publications",
@@ -359,7 +328,7 @@ export const work: CaseStudy[] = [
     year: "2024–2025",
     plate: "civic",
     summary:
-      "Cover and report design for the ministry's performance publication covering December 2024 to December 2025.",
+      "Annual performance report design for the ministry's performance publication covering December 2024 to December 2025.",
     description:
       "A branded performance report for MOJCA Jubaland — cover design, layout structure and contact presentation prepared for print and digital distribution.",
     services: ["publications-reports"],

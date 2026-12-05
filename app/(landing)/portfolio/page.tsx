@@ -31,12 +31,12 @@ export const metadata: Metadata = {
 
 /** Showcase spine: products first, then a short list of digital projects. */
 const showcaseSlugs = [
+  "mojca-website",
   "harrdo",
   "maragcloud",
   "trackly",
   "apams",
   "noya-spa",
-  "blue-plastic",
 ]
 
 export default async function PortfolioPage() {

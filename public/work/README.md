@@ -12,7 +12,7 @@ share image. No second screenshot is needed anywhere.
 Projects without a cover render a generated schematic instead and still look
 finished, so there is no rush and no gap.
 
-**Progress: 12 of 13 covers supplied.**
+**Progress: 10 of 11 covers supplied.**
 
 ## How to add one
 
@@ -27,13 +27,13 @@ the address bar or crop precisely.
 
 ## Choosing the screenshot
 
-| Project type                 | Use                                                      |
-| ---------------------------- | -------------------------------------------------------- |
-| Websites                     | The home page, captured from the top                     |
-| Web applications             | The dashboard or main working screen                     |
+| Project type | Use |
+|---|---|
+| Websites | The home page, captured from the top |
+| Web applications | The dashboard or main working screen |
 | Secure institutional systems | **The login screen** — or any other non-sensitive screen |
-| Mobile products              | The best representative product screen                   |
-| No usable image              | Leave it — the schematic stays                           |
+| Mobile products | The best representative product screen |
+| No usable image | Leave it — the schematic stays |
 
 ### Secure systems
 
@@ -52,26 +52,24 @@ That reads as a security position, which is what it is.
 
 ## Covers still to add
 
-| Project    | Save as                         | Suggested screenshot |
-| ---------- | ------------------------------- | -------------------- |
-| Trackly ⭐ | `public/work/trackly/cover.png` | undefined            |
+| Project | Save as | Suggested screenshot |
+|---|---|---|
+| Trackly ⭐ | `public/work/trackly/cover.png` | undefined |
 
 ⭐ = appears on the home page, so these carry the most visual weight.
 
 ## Covers already in place
 
+- Official Website — `public/work/mojca-website/cover.png`
 - HARRDO — `public/work/harrdo/cover.png`
 - Noya SPA — `public/work/noya-spa/cover.png`
 - Blue Plastic Center — `public/work/blue-plastic/cover.png`
 - Agan Place Hotel — `public/work/agan-hotel/cover.png`
 - BBC Materials — `public/work/bbs-company/cover.png`
-- Official Website — `public/work/mojca-website/cover.png`
 - MaragCloud — `public/work/maragcloud/cover.png`
-- FixSnap — `public/work/fixsnap/cover.png`
 - Annual Planning and Activities Management System — `public/work/apams/cover.png`
 - Prison Management System — `public/work/kismayo-prison/cover.png`
 - Ministry Performance Report — `public/work/mojca-performance-2025/cover.png`
-- Ministry Performance Report — `public/work/mojca-performance-2024/cover.png`
 
 ---
 
@@ -105,13 +103,6 @@ left out rather than filled. These are the gaps; none of them block anything.
 - [ ] Live URL, if there is one
 - [ ] Year delivered
 
-**Official Website**
-
-- [ ] Live URL
-- [ ] Year delivered
-- [ ] Technology stack / CMS
-- [ ] A cover image: the home page
-
 ### Software & Digital Products
 
 **MaragCloud**
@@ -126,13 +117,6 @@ left out rather than filled. These are the gaps; none of them block anything.
 - [ ] Technology stack and platforms (iOS / Android / web)
 - [ ] App store or public URL, if there is one
 - [ ] A cover image: the best representative product screen
-
-**FixSnap**
-
-- [ ] CONFIRM: the brief described FixSnap as an internal employee application, but the supplied cover is a public consumer marketplace. This entry now follows the screenshot — tell me if that is wrong.
-- [ ] Year delivered
-- [ ] Technology stack and platforms
-- [ ] App store links, if they may be published
 
 ### Business & Institutional Systems
 
