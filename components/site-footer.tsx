@@ -66,7 +66,7 @@ export function SiteFooter() {
             <ul className="mt-5 space-y-3">
               {services.map((s) => (
                 <li key={s.slug}>
-                  <Link href={`/services#${s.slug}`} className={linkClass}>
+                  <Link href={`/services/${s.slug}`} className={linkClass}>
                     {s.title}
                   </Link>
                 </li>

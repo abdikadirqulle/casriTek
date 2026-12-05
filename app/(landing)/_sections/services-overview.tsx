@@ -21,7 +21,7 @@ export function ServicesOverview() {
           {services.map((service, i) => (
             <Reveal as="li" key={service.slug} delay={(i % 3) * 60}>
               <Link
-                href={`/services#${service.slug}`}
+                href={`/services/${service.slug}`}
                 className="card card-lift group flex h-full flex-col p-6 sm:p-7"
               >
                 <div className="flex items-start justify-between">

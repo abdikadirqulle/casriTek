@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next"
+import { services } from "@/content/services"
 import { work } from "@/content/work"
 import { getSiteUrl } from "@/lib/site"
 
@@ -21,6 +22,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: r.priority,
   }))
 
+  const serviceRoutes = services.map((s) => ({
+    url: `${base}/services/${s.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.75,
+  }))
+
   const workRoutes = work.map((w) => ({
     url: `${base}/work/${w.slug}`,
     lastModified: now,
@@ -28,5 +36,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: w.featured ? 0.8 : 0.6,
   }))
 
-  return [...staticRoutes, ...workRoutes]
+  return [...staticRoutes, ...serviceRoutes, ...workRoutes]
 }

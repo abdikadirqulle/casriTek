@@ -232,7 +232,7 @@ export default async function CaseStudyPage({
                           {servicesDelivered.map((s) => (
                             <li key={s.slug}>
                               <Link
-                                href={`/services#${s.slug}`}
+                                href={`/services/${s.slug}`}
                                 className="group flex items-center gap-3 text-[0.9375rem] font-medium text-foreground transition-colors hover:text-brand-text"
                               >
                                 <Icon

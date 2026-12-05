@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowUpRight, Check } from "lucide-react"
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react"
 
 import { Section, Container, SectionHeader, IconTile } from "@/components/section"
 import { PageBanner } from "@/components/page-banner"
@@ -30,21 +30,20 @@ export default function ServicesPage() {
       <PageBanner
         crumbs={[{ name: "Services" }]}
         title="Six core services, built around what you need."
-        lede="Our services combine technology, creativity and professional expertise to help organisations achieve their goals."
+        lede="Our services combine technology, creativity and professional expertise to help organisations achieve their goals. Open any service for full detail."
       />
 
       <Section tone="sunken" space="lg">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Jump list — stays in view while the cards scroll past. */}
             <nav aria-label="Services" className="min-w-0 lg:col-span-3">
               <div className="lg:sticky lg:top-28">
-                <p className="eyebrow text-muted-foreground">On this page</p>
+                <p className="eyebrow text-muted-foreground">Jump to</p>
                 <ol className="mt-4 flex gap-2 overflow-x-auto pb-2 lg:block lg:space-y-1 lg:overflow-visible lg:pb-0">
                   {services.map((s, i) => (
                     <li key={s.slug} className="shrink-0">
                       <Link
-                        href={`#${s.slug}`}
+                        href={`/services/${s.slug}`}
                         className="group flex items-baseline gap-3 rounded-lg border border-border bg-surface px-3.5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-brand lg:border-transparent lg:bg-transparent lg:hover:border-transparent lg:hover:bg-surface"
                       >
                         <span className="text-xs tabular-nums text-brand-text">
@@ -72,14 +71,19 @@ export default function ServicesPage() {
                     key={service.slug}
                     className="card overflow-hidden"
                   >
-                    <div id={service.slug} className="p-6 sm:p-8 lg:p-10">
+                    <div className="p-6 sm:p-8 lg:p-10">
                       <div className="flex items-start justify-between gap-6">
                         <div>
                           <p className="eyebrow text-brand-text">
                             Service {String(i + 1).padStart(2, "0")}
                           </p>
                           <h2 className="display mt-3 text-2xl sm:text-3xl">
-                            {service.title}
+                            <Link
+                              href={`/services/${service.slug}`}
+                              className="transition-colors hover:text-brand-text"
+                            >
+                              {service.title}
+                            </Link>
                           </h2>
                           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
                             {service.description}
@@ -110,6 +114,16 @@ export default function ServicesPage() {
                           ))}
                         </ul>
                       </div>
+
+                      <div className="mt-8">
+                        <Link
+                          href={`/services/${service.slug}`}
+                          className="inline-flex items-center gap-2 text-sm font-semibold text-brand-text transition-colors hover:text-foreground"
+                        >
+                          View full details
+                          <ArrowRight className="size-4" aria-hidden="true" />
+                        </Link>
+                      </div>
                     </div>
 
                     {evidence.length ? (
@@ -127,7 +141,10 @@ export default function ServicesPage() {
                                 {c.client === c.title
                                   ? c.title
                                   : (c.clientShort ?? c.client)}
-                                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                                <ArrowUpRight
+                                  className="size-3.5"
+                                  aria-hidden="true"
+                                />
                               </Link>
                             </li>
                           ))}
