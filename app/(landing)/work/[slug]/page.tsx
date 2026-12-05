@@ -104,10 +104,10 @@ export default async function CaseStudyPage({
         overlap
       />
 
-      {/* The one image, riding up over the banner. */}
-      <div className="relative z-10 -mt-20 sm:-mt-28 lg:-mt-36">
+      {/* Cover — smaller than full bleed so the page stays balanced. */}
+      <div className="relative z-10 -mt-10 sm:-mt-14 lg:-mt-16">
         <Container>
-          <Reveal>
+          <Reveal className="mx-auto max-w-3xl lg:max-w-4xl">
             {cover ? (
               <BrowserFrame
                 src={cover.src}
@@ -115,8 +115,8 @@ export default async function CaseStudyPage({
                 width={cover.width}
                 height={cover.height}
                 priority
-                sizes="(min-width: 1280px) 76rem, 100vw"
-                className="shadow-frame-lg"
+                sizes="(min-width: 1024px) 56rem, 100vw"
+                className="shadow-frame"
               />
             ) : (
               <SystemPlate
@@ -124,7 +124,7 @@ export default async function CaseStudyPage({
                 seed={item.slug}
                 label={item.category}
                 title={item.title}
-                className="aspect-[16/9] sm:aspect-[16/7]"
+                className="aspect-[16/10]"
               />
             )}
           </Reveal>
@@ -264,23 +264,32 @@ export default async function CaseStudyPage({
         </Container>
       </Section>
 
-      {/* Only rendered when genuinely additional images exist. */}
+      {/* Gallery: drop 1.png … 6.png into public/work/<slug>/ to fill this. */}
       {supporting.length ? (
         <Section tone="sunken" space="lg">
           <Container>
-            <Eyebrow>More from the project</Eyebrow>
-            <div className="mt-8 grid gap-8 sm:grid-cols-2">
-              {supporting.map((shot) => (
-                <Reveal key={shot.src}>
+            <Reveal>
+              <Eyebrow>Gallery</Eyebrow>
+              <h2 className="display mt-3 text-2xl sm:text-3xl">
+                More from the project
+              </h2>
+              <p className="mt-3 max-w-xl text-muted-foreground">
+                Additional screens and details from {item.title}.
+              </p>
+            </Reveal>
+            <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+              {supporting.map((shot, i) => (
+                <Reveal as="li" key={shot.src} delay={(i % 2) * 70}>
                   <Plate
                     src={shot.src}
-                    alt={`${item.client} — ${item.title} interface`}
+                    alt={`${item.client} — ${item.title} · image ${shot.slot ?? i + 1}`}
+                    caption={`Image ${shot.slot ?? i + 1}`}
                     width={shot.width}
                     height={shot.height}
                   />
                 </Reveal>
               ))}
-            </div>
+            </ul>
           </Container>
         </Section>
       ) : null}

@@ -1,10 +1,9 @@
 /**
  * Portfolio source of truth — real CasriTek projects only.
  *
- * IMAGERY: one image per project — public/work/<slug>/cover.png. That single
- * file serves the home page, /work and the case-study hero. Projects without
- * one render the generated schematic and still read as finished. Extra images
- * are supported but never required.
+ * IMAGERY: cover.png for the hero/cards. Optional gallery shots as
+ * public/work/<slug>/1.png … 6.png (jpg/webp OK) appear on the case-study page.
+ * Projects without a cover render a schematic and still read as finished.
  *
  * REQUIRED: slug, title, client, group, summary.
  * EVERYTHING ELSE IS OPTIONAL, and every component that consumes an optional
@@ -79,7 +78,7 @@ export const work: CaseStudy[] = [
     group: "websites",
     category: "NGO Website",
     sector: "Climate & environment",
-    year: "2025",
+    year: "2026",
     website: "https://harrdosomalia.org",
     plate: "civic",
     summary:
@@ -246,7 +245,7 @@ export const work: CaseStudy[] = [
       "Habits and routines",
       "Progress tracking",
     ],
-    services: ["custom-software"],
+    services: ["mobile-app-development"],
     needs: [
       "Year delivered",
       "Technology stack and platforms (iOS / Android / web)",

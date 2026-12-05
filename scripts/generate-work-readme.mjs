@@ -38,27 +38,39 @@ let md = `<!-- GENERATED FILE — do not edit by hand.
 
 # Project images
 
-**One image per project. That is the whole ask.**
+## Cover (required for a photo hero)
 
-Save it as \`cover.png\` in that project's folder and the site does the rest — it
-becomes the home-page card, the \`/work\` card, the case-study hero and the social
-share image. No second screenshot is needed anywhere.
+Save \`cover.png\` in that project's folder — it becomes the home-page card, the
+\`/work\` card, the case-study hero and the social share image.
 
 Projects without a cover render a generated schematic instead and still look
-finished, so there is no rush and no gap.
+finished.
 
 **Progress: ${done.length} of ${projects.length} covers supplied.**
 
-## How to add one
+### How to add a cover
 
 1. Take one screenshot of the project.
 2. Name it exactly \`cover.png\` (\`.jpg\` and \`.webp\` also work).
 3. Drop it in \`public/work/<slug>/\`.
-4. Tell me, and I'll check each one renders correctly.
 
 **Recommended:** roughly 16:10, at least 1600px wide, browser zoom at 100%.
-Anything close works — the site frames it for you, so there's no need to include
-the address bar or crop precisely.
+
+## Gallery (optional — up to 6 extra shots)
+
+On the case-study page you can show more images. Drop files named:
+
+\`\`\`
+public/work/<slug>/1.png
+public/work/<slug>/2.png
+public/work/<slug>/3.png
+public/work/<slug>/4.png
+public/work/<slug>/5.png
+public/work/<slug>/6.png
+\`\`\`
+
+\`.jpg\` / \`.webp\` also work. Only add the numbers you have — empty slots are
+skipped. They appear under “More from the project” when you open the work page.
 
 ## Choosing the screenshot
 
