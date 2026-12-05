@@ -5,6 +5,11 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  experimental: {
+    // Same Hostinger fix as HARRDO: PostCSS/Tailwind runs in worker threads
+    // instead of child processes (shared hosts block the local sockets).
+    turbopackPluginRuntimeStrategy: "workerThreads",
+  },
   async redirects() {
     return [
       { source: "/portfolio", destination: "/work", permanent: true },
