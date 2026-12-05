@@ -6,7 +6,7 @@ import { PageBanner } from "@/components/page-banner"
 import { Reveal } from "@/components/reveal"
 import { CTABand } from "@/components/blocks/cta-band"
 import { ProjectCard } from "@/components/blocks/work-card"
-import { groupLabels, groupOrder, work, workByGroup } from "@/content/work"
+import { groupLabels, groupOrder, workByGroup } from "@/content/work"
 
 export const metadata: Metadata = {
   title: "Work",
@@ -32,7 +32,7 @@ export default function WorkPage() {
     <>
       <PageBanner
         crumbs={[{ name: "Work" }]}
-        title={`${work.length} projects — websites, products, systems and publications.`}
+        title="20+ projects — websites, products, systems and publications."
         lede="Sites for businesses, NGOs and ministries, products we built from scratch, institutional systems, and report design."
         overlap
       />

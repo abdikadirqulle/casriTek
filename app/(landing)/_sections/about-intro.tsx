@@ -5,8 +5,6 @@ import { Button } from "@/components/ui/button"
 import { Reveal } from "@/components/reveal"
 import { PlanningSession } from "@/components/illustrations/planning-session"
 import { company } from "@/content/company"
-import { work } from "@/content/work"
-
 const points = [
   "Software development",
   "Creative design",
@@ -22,7 +20,7 @@ export function AboutIntro() {
           <Reveal className="relative pb-7 lg:col-span-6">
             <PlanningSession className="h-auto w-full" />
             <div className="absolute bottom-0 left-1/2 flex -translate-x-1/2 items-center gap-4 whitespace-nowrap rounded-xl bg-brand px-6 py-4 text-brand-foreground shadow-frame-lg">
-              <p className="numeral text-5xl">{work.length}</p>
+              <p className="numeral text-5xl">20+</p>
               <p className="text-sm font-semibold leading-snug">
                 projects in
                 <br />

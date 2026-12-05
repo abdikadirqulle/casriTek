@@ -1,21 +1,27 @@
 import { Container } from "@/components/section"
 import { Reveal } from "@/components/reveal"
 import { company } from "@/content/company"
-import { work, workByGroup } from "@/content/work"
+import { workByGroup } from "@/content/work"
 
 /**
- * Counts are read from the content files at build time; the founding year
- * comes from the company profile. Nothing here is an estimate.
+ * Most counts come from content files; the portfolio total is shown as 20+
+ * to reflect delivered work beyond what is published on the site.
  */
 export function Numbers() {
-  const figures = [
-    { value: work.length, label: "Projects in the portfolio" },
-    { value: workByGroup("websites").length, label: "Websites designed and built" },
+  const figures: { display: string; label: string }[] = [
+    { display: "20+", label: "Projects in the portfolio" },
     {
-      value: workByGroup("publications").length,
+      display: String(workByGroup("websites").length).padStart(2, "0"),
+      label: "Websites designed and built",
+    },
+    {
+      display: String(workByGroup("publications").length).padStart(2, "0"),
       label: "Publications & reports designed",
     },
-    { value: company.founded, label: "The year CasriTek was established" },
+    {
+      display: String(company.founded),
+      label: "The year CasriTek was established",
+    },
   ]
 
   return (
@@ -37,9 +43,7 @@ export function Numbers() {
               <dt className="max-w-[12rem] text-[0.9375rem] font-medium leading-snug">
                 {f.label}
               </dt>
-              <dd className="numeral text-[3.5rem] sm:text-7xl">
-                {String(f.value).padStart(2, "0")}
-              </dd>
+              <dd className="numeral text-[3.5rem] sm:text-7xl">{f.display}</dd>
             </Reveal>
           ))}
         </dl>

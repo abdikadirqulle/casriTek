@@ -2,7 +2,7 @@ import { Section, Container, SectionHeader } from "@/components/section"
 import { Reveal } from "@/components/reveal"
 import { ArrowLink } from "@/components/arrow-link"
 import { ProjectCard } from "@/components/blocks/work-card"
-import { featuredWork, work } from "@/content/work"
+import { featuredWork } from "@/content/work"
 
 export function SelectedWork() {
   return (
@@ -11,7 +11,7 @@ export function SelectedWork() {
         <SectionHeader
           eyebrow="Selected work"
           title="Work you can open and look at."
-          lede={`${featuredWork.length} of the ${work.length} projects in our portfolio. Websites for businesses and institutions, and custom digital systems.`}
+          lede={`${featuredWork.length} featured projects from a portfolio of 20+. Websites for businesses and institutions, and custom digital systems.`}
           actions={<ArrowLink href="/portfolio">Our portfolio</ArrowLink>}
         />
 
