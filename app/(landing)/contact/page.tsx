@@ -126,7 +126,7 @@ export default function ContactPage() {
             <Reveal delay={80} className="card p-6 sm:p-8 lg:col-span-8 lg:p-10">
               <h2 className="display text-2xl sm:text-3xl">Send us an enquiry</h2>
               <p className="mt-2 text-muted-foreground">
-                Only your name, email and a few lines about the project are
+                Your name, email, phone and a few lines about the project are
                 required.
               </p>
               <div className="mt-8">

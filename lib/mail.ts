@@ -17,12 +17,150 @@ function esc(value: string) {
     .replace(/'/g, "&#39;")
 }
 
-function row(label: string, value?: string) {
+function detailCell(label: string, value?: string) {
   if (!value) return ""
-  return `<tr>
-    <td style="padding:6px 16px 6px 0;color:#6b7280;font:14px system-ui;vertical-align:top;white-space:nowrap">${esc(label)}</td>
-    <td style="padding:6px 0;color:#111827;font:14px system-ui">${esc(value)}</td>
-  </tr>`
+  return `<td style="width:50%;padding:14px 16px;vertical-align:top;border-bottom:1px solid #e8ecf1">
+    <p style="margin:0 0 4px;font:600 11px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;letter-spacing:0.08em;text-transform:uppercase;color:#8b95a5">${esc(label)}</p>
+    <p style="margin:0;font:500 15px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#141a22">${esc(value)}</p>
+  </td>`
+}
+
+function detailRow(leftLabel: string, leftValue?: string, rightLabel?: string, rightValue?: string) {
+  const left = detailCell(leftLabel, leftValue)
+  const right = rightLabel ? detailCell(rightLabel, rightValue) : ""
+  if (!left && !right) return ""
+  // Keep layout balanced when one side is empty
+  if (left && !right) {
+    return `<tr>${left}<td style="width:50%;padding:14px 16px;border-bottom:1px solid #e8ecf1"></td></tr>`
+  }
+  if (!left && right) {
+    return `<tr><td style="width:50%;padding:14px 16px;border-bottom:1px solid #e8ecf1"></td>${right}</tr>`
+  }
+  return `<tr>${left}${right}</tr>`
+}
+
+function buildEnquiryEmail(data: ContactInput) {
+  const submittedAt = new Date().toLocaleString("en-GB", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "Africa/Mogadishu",
+  })
+
+  const replySubject = encodeURIComponent("Re: your CasriTek enquiry")
+  const replyHref = `mailto:${encodeURIComponent(data.email)}?subject=${replySubject}`
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>New project enquiry</title>
+</head>
+<body style="margin:0;padding:0;background:#eef1f5;-webkit-font-smoothing:antialiased">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0">
+    New enquiry from ${esc(data.name)}${data.organisation ? ` · ${esc(data.organisation)}` : ""} — via casritek.com
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef1f5;padding:32px 16px">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;border-collapse:separate">
+
+          <!-- Brand header -->
+          <tr>
+            <td style="background:#141a22;border-radius:16px 16px 0 0;padding:28px 32px 24px">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td>
+                    <p style="margin:0 0 6px;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;letter-spacing:0.14em;text-transform:uppercase;color:#FD8435">CasriTek</p>
+                    <h1 style="margin:0;font:700 26px/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#ffffff">New project enquiry</h1>
+                    <p style="margin:10px 0 0;font:400 14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#9aa3b2">Submitted via casritek.com · ${esc(submittedAt)}</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Accent rule -->
+          <tr>
+            <td style="height:4px;background:#FD8435;font-size:0;line-height:0">&nbsp;</td>
+          </tr>
+
+          <!-- Intro -->
+          <tr>
+            <td style="background:#ffffff;padding:28px 32px 8px">
+              <p style="margin:0;font:400 15px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#4b5565">
+                <strong style="color:#141a22">${esc(data.name)}</strong>${
+                  data.organisation
+                    ? ` from <strong style="color:#141a22">${esc(data.organisation)}</strong>`
+                    : ""
+                } sent a project enquiry. Details are below — reply directly to reach them.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Contact card -->
+          <tr>
+            <td style="background:#ffffff;padding:20px 32px 8px">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f8fa;border:1px solid #e8ecf1;border-radius:12px;overflow:hidden">
+                ${detailRow("Name", data.name, "Email", data.email)}
+                ${detailRow("Phone", data.phone, "Organisation", data.organisation || undefined)}
+                ${detailRow(
+                  "Project type",
+                  data.projectType || undefined,
+                  "Budget",
+                  data.budget || undefined
+                )}
+                ${detailRow("Timeline", data.timeline || undefined)}
+              </table>
+            </td>
+          </tr>
+
+          <!-- Message -->
+          <tr>
+            <td style="background:#ffffff;padding:20px 32px 8px">
+              <p style="margin:0 0 10px;font:600 11px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;letter-spacing:0.08em;text-transform:uppercase;color:#8b95a5">Message</p>
+              <div style="background:#fffaf5;border:1px solid #ffe0c2;border-left:4px solid #FD8435;border-radius:10px;padding:18px 20px">
+                <p style="margin:0;font:400 15px/1.7 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#141a22;white-space:pre-wrap">${esc(data.message)}</p>
+              </div>
+            </td>
+          </tr>
+
+          <!-- CTA -->
+          <tr>
+            <td style="background:#ffffff;padding:28px 32px 32px" align="left">
+              <table role="presentation" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="border-radius:10px;background:#FD8435">
+                    <a href="${replyHref}" style="display:inline-block;padding:14px 22px;font:600 14px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#141a22;text-decoration:none">
+                      Reply to ${esc(data.name.split(" ")[0] || data.name)} →
+                    </a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:14px 0 0;font:400 13px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#8b95a5">
+                Or reply to this email — responses go straight to ${esc(data.email)}.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background:#f7f8fa;border-radius:0 0 16px 16px;border-top:1px solid #e8ecf1;padding:20px 32px">
+              <p style="margin:0;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#141a22">CasriTek</p>
+              <p style="margin:4px 0 0;font:400 12px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#8b95a5">
+                Technology. Innovation. Impact. · <a href="https://casritek.com" style="color:#c45e1a;text-decoration:none">casritek.com</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`
 }
 
 export async function sendContactEmail(
@@ -51,8 +189,9 @@ export async function sendContactEmail(
   if (data.website) return { success: true }
 
   const apiKey = process.env.RESEND_API_KEY
-  const to = process.env.CONTACT_INBOX ?? "info@casritek.com"
-  const from = process.env.CONTACT_FROM ?? "CasriTek Website <onboarding@resend.dev>"
+  const to = process.env.CONTACT_INBOX ?? "wlaaldaadaa33@gmail.com"
+  const from =
+    process.env.CONTACT_FROM ?? "CasriTek Website <onboarding@resend.dev>"
 
   if (!apiKey) {
     console.error("[contact] RESEND_API_KEY is not set — email was not sent.")
@@ -63,23 +202,7 @@ export async function sendContactEmail(
     }
   }
 
-  const html = `
-    <div style="font:14px system-ui;color:#111827">
-      <h1 style="font:600 18px system-ui;margin:0 0 4px">New project enquiry</h1>
-      <p style="margin:0 0 20px;color:#6b7280">Submitted via casritek.com</p>
-      <table style="border-collapse:collapse;margin-bottom:20px">
-        ${row("Name", data.name)}
-        ${row("Email", data.email)}
-        ${row("Organisation", data.organisation || undefined)}
-        ${row("Phone", data.phone || undefined)}
-        ${row("Project type", data.projectType || undefined)}
-        ${row("Budget", data.budget || undefined)}
-        ${row("Timeline", data.timeline || undefined)}
-      </table>
-      <h2 style="font:600 14px system-ui;margin:0 0 8px;color:#6b7280">Message</h2>
-      <div style="white-space:pre-wrap;line-height:1.6">${esc(data.message)}</div>
-    </div>
-  `
+  const html = buildEnquiryEmail(data)
 
   try {
     const resend = new Resend(apiKey)

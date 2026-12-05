@@ -11,11 +11,11 @@ export const projectTypes = [
 ] as const
 
 export const budgetBands = [
-  "Not yet determined",
-  "Under $5,000",
-  "$5,000 – $15,000",
-  "$15,000 – $50,000",
-  "Over $50,000",
+  "$0 – $500",
+  "$500 – $1,000",
+  "$1,000 – $2,000",
+  "$2,000 – $3,000",
+  "Over $5,000",
 ] as const
 
 export const timelines = [
@@ -30,7 +30,11 @@ export const contactSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(120),
   email: z.string().trim().email("Please enter a valid email address").max(200),
   organisation: z.string().trim().max(160).optional().or(z.literal("")),
-  phone: z.string().trim().max(40).optional().or(z.literal("")),
+  phone: z
+    .string()
+    .trim()
+    .min(7, "Please enter your phone number")
+    .max(40, "Please keep the phone number under 40 characters"),
   // An untouched <select> submits "", which must validate as "not answered"
   // rather than as an invalid enum member.
   projectType: z.enum(projectTypes).or(z.literal("")).optional(),

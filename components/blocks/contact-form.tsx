@@ -123,14 +123,15 @@ export function ContactForm() {
           )}
         </Field>
 
-        <Field label="Phone" error={errors.phone?.message}>
+        <Field label="Phone" error={errors.phone?.message} required>
           {(id, describedBy) => (
             <input
               id={id}
               type="tel"
               autoComplete="tel"
               aria-describedby={describedBy}
-              className={fieldBase}
+              aria-invalid={!!errors.phone}
+              className={cn(fieldBase, errors.phone && "border-destructive")}
               {...register("phone")}
             />
           )}
