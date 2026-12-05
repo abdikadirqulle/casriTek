@@ -1,8 +1,8 @@
 import type { IconName } from "@/components/icon"
 
 /**
- * CasriTek's own products, as described in the company profile.
- * Only what the profile states — no status, user or adoption claims.
+ * CasriTek's own products.
+ * Only what is known — no status, user or adoption claims.
  */
 export const products: {
   name: string
@@ -44,6 +44,20 @@ export const products: {
       { icon: "customer", name: "Client records" },
       { icon: "accountability", name: "Staff permissions" },
       { icon: "reliability", name: "Secure archive" },
+    ],
+  },
+  {
+    name: "Trackly",
+    kind: "Personal performance mobile app",
+    summary:
+      "Trackly is an AI-powered personal performance app for habits, nutrition, workouts, recovery and coaching — planning and reviewing the day in one place.",
+    logo: "/products/trackly/logo.png",
+    workSlug: "trackly",
+    features: [
+      { icon: "mobile", name: "Habits & routines" },
+      { icon: "healthcare", name: "Nutrition & workouts" },
+      { icon: "reporting", name: "Performance reviews" },
+      { icon: "innovation", name: "AI coaching" },
     ],
   },
 ]
