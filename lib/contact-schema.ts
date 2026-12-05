@@ -20,10 +20,10 @@ export const budgetBands = [
 
 export const timelines = [
   "Not yet determined",
-  "As soon as possible",
-  "Within 3 months",
-  "3 – 6 months",
-  "Later than 6 months",
+  "Within 3 days",
+  "Within 1 week",
+  "Within 2 weeks",
+  "Within 1 month",
 ] as const
 
 export const contactSchema = z.object({
