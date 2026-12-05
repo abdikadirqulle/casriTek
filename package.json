@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint .",
     "work:guide": "node --experimental-strip-types --no-warnings scripts/generate-work-readme.mjs"
