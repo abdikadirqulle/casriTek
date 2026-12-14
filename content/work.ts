@@ -114,8 +114,34 @@ export const work: CaseStudy[] = [
   },
 
   {
-    slug: "noya-spa",
+    slug: "svkzh",
     rank: 3,
+    featured: true,
+    featuredRank: 5,
+    title: "Somali Association of the Canton of Zurich",
+    client: "Somali Association of the Canton of Zurich",
+    clientShort: "SVKZH",
+    group: "websites",
+    category: "Community Association Website",
+    sector: "Diaspora & community",
+    website: "https://svkzh.ch",
+    plate: "civic",
+    summary:
+      "Multilingual website for the Somali community association in the Canton of Zurich — membership, services, news, events and donations in one place.",
+    description:
+      "A public site for Jaaliyadda Soomaaliyeed ee Gobolka Zürich that presents the association’s mission, services and community life. Built so members and partners can find news, events, membership and contact paths clearly, with English, German and Somali audiences in mind.",
+    capabilities: [
+      "Institutional storytelling",
+      "Services & membership",
+      "News and events",
+      "Donations",
+      "Multilingual content",
+    ],
+    services: ["website-development"],
+  },
+  {
+    slug: "noya-spa",
+    rank: 4,
     featured: true,
     featuredRank: 6,
     title: "Noya SPA",
@@ -131,7 +157,7 @@ export const work: CaseStudy[] = [
   },
   {
     slug: "agan-hotel",
-    rank: 4,
+    rank: 5,
     title: "Agan Place Hotel",
     client: "Agan Place Hotel",
     group: "websites",
@@ -145,7 +171,7 @@ export const work: CaseStudy[] = [
   },
   {
     slug: "bbs-company",
-    rank: 5,
+    rank: 6,
     title: "BBC Materials",
     client: "Brothers Business Commercial",
     group: "websites",

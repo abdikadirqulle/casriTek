@@ -64,12 +64,13 @@ That reads as a security position, which is what it is.
 
 ## Covers still to add
 
-All 10 projects have a cover. Nothing outstanding.
+All 11 projects have a cover. Nothing outstanding.
 
 ## Covers already in place
 
 - HARRDO — `public/work/harrdo/cover.png`
 - Ministry of Justice & Constitutional Affairs — `public/work/mojca-website/cover.png`
+- Somali Association of the Canton of Zurich — `public/work/svkzh/cover.jpg`
 - Noya SPA — `public/work/noya-spa/cover.png`
 - Agan Place Hotel — `public/work/agan-hotel/cover.png`
 - BBC Materials — `public/work/bbs-company/cover.png`
