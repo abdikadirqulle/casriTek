@@ -64,14 +64,13 @@ That reads as a security position, which is what it is.
 
 ## Covers still to add
 
-All 11 projects have a cover. Nothing outstanding.
+All 10 projects have a cover. Nothing outstanding.
 
 ## Covers already in place
 
 - HARRDO — `public/work/harrdo/cover.png`
 - Ministry of Justice & Constitutional Affairs — `public/work/mojca-website/cover.png`
 - Noya SPA — `public/work/noya-spa/cover.png`
-- Blue Plastic Center — `public/work/blue-plastic/cover.png`
 - Agan Place Hotel — `public/work/agan-hotel/cover.png`
 - BBC Materials — `public/work/bbs-company/cover.png`
 - MaragCloud — `public/work/maragcloud/cover.png`
@@ -94,12 +93,6 @@ left out rather than filled. These are the gaps; none of them block anything.
 
 - [ ] Live URL, if there is one
 - [ ] Year delivered
-
-**Blue Plastic Center**
-
-- [ ] CONFIRM: I have described this as a website plus the staff platform behind it, based on the storefront cover and its Staff sign-in. Tell me if the balance is wrong.
-- [ ] Year delivered
-- [ ] Technology stack
 
 **Agan Place Hotel**
 
