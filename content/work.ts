@@ -65,12 +65,38 @@ export type CaseStudy = {
 }
 
 export const work: CaseStudy[] = [
-  // ── Websites (MOJCA first, then HARRDO) ──────────────────────────────────
+  // ── Websites (SVKZH first) ───────────────────────────────────────────────
   {
-    slug: "harrdo",
+    slug: "svkzh",
     rank: 1,
     featured: true,
     featuredRank: 1,
+    title: "Somali Association of the Canton of Zurich",
+    client: "Somali Association of the Canton of Zurich",
+    clientShort: "SVKZH",
+    group: "websites",
+    category: "Community Association Website",
+    sector: "Diaspora & community",
+    website: "https://svkzh.ch",
+    plate: "civic",
+    summary:
+      "Multilingual website for the Somali community association in the Canton of Zurich — membership, services, news, events and donations in one place.",
+    description:
+      "A public site for Jaaliyadda Soomaaliyeed ee Gobolka Zürich that presents the association’s mission, services and community life. Built so members and partners can find news, events, membership and contact paths clearly, with English, German and Somali audiences in mind.",
+    capabilities: [
+      "Institutional storytelling",
+      "Services & membership",
+      "News and events",
+      "Donations",
+      "Multilingual content",
+    ],
+    services: ["website-development"],
+  },
+  {
+    slug: "harrdo",
+    rank: 2,
+    featured: true,
+    featuredRank: 2,
     title: "HARRDO",
     client:
       "Horn Agro-Climate Resilience, Research & Developmental Organization",
@@ -95,9 +121,9 @@ export const work: CaseStudy[] = [
   },
   {
     slug: "mojca-website",
-    rank: 2,
+    rank: 3,
     featured: true,
-    featuredRank: 2,
+    featuredRank: 3,
     title: "Ministry of Justice & Constitutional Affairs",
     client: "Ministry of Justice and Constitutional Affairs — Jubaland",
     clientShort: "MOJCA — Jubaland",
@@ -112,38 +138,11 @@ export const work: CaseStudy[] = [
       "The ministry's public face: departments, news and media, and laws and publications, presented so citizens and partners can find what they need.",
     services: ["website-development"],
   },
-
-  {
-    slug: "svkzh",
-    rank: 3,
-    featured: true,
-    featuredRank: 5,
-    title: "Somali Association of the Canton of Zurich",
-    client: "Somali Association of the Canton of Zurich",
-    clientShort: "SVKZH",
-    group: "websites",
-    category: "Community Association Website",
-    sector: "Diaspora & community",
-    website: "https://svkzh.ch",
-    plate: "civic",
-    summary:
-      "Multilingual website for the Somali community association in the Canton of Zurich — membership, services, news, events and donations in one place.",
-    description:
-      "A public site for Jaaliyadda Soomaaliyeed ee Gobolka Zürich that presents the association’s mission, services and community life. Built so members and partners can find news, events, membership and contact paths clearly, with English, German and Somali audiences in mind.",
-    capabilities: [
-      "Institutional storytelling",
-      "Services & membership",
-      "News and events",
-      "Donations",
-      "Multilingual content",
-    ],
-    services: ["website-development"],
-  },
   {
     slug: "noya-spa",
     rank: 4,
     featured: true,
-    featuredRank: 6,
+    featuredRank: 7,
     title: "Noya SPA",
     client: "Noya SPA",
     group: "websites",
@@ -192,7 +191,7 @@ export const work: CaseStudy[] = [
     slug: "maragcloud",
     rank: 1,
     featured: true,
-    featuredRank: 3,
+    featuredRank: 4,
     title: "MaragCloud",
     client: "MaragCloud",
     group: "products",
@@ -222,7 +221,7 @@ export const work: CaseStudy[] = [
     slug: "trackly",
     rank: 2,
     featured: true,
-    featuredRank: 4,
+    featuredRank: 5,
     title: "Trackly",
     client: "Trackly",
     group: "products",
@@ -253,7 +252,7 @@ export const work: CaseStudy[] = [
     slug: "apams",
     rank: 1,
     featured: true,
-    featuredRank: 5,
+    featuredRank: 6,
     title: "Annual Planning and Activities Management System",
     client: "APAMS",
     group: "systems",
