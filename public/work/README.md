@@ -64,7 +64,7 @@ That reads as a security position, which is what it is.
 
 ## Covers still to add
 
-All 11 projects have a cover. Nothing outstanding.
+All 9 projects have a cover. Nothing outstanding.
 
 ## Covers already in place
 
@@ -72,8 +72,6 @@ All 11 projects have a cover. Nothing outstanding.
 - Ministry of Justice & Constitutional Affairs — `public/work/mojca-website/cover.png`
 - Somali Association of the Canton of Zurich — `public/work/svkzh/cover.jpg`
 - Noya SPA — `public/work/noya-spa/cover.png`
-- Agan Place Hotel — `public/work/agan-hotel/cover.png`
-- BBC Materials — `public/work/bbs-company/cover.png`
 - MaragCloud — `public/work/maragcloud/cover.png`
 - Trackly — `public/work/trackly/cover.png`
 - Annual Planning and Activities Management System — `public/work/apams/cover.png`
@@ -92,17 +90,6 @@ left out rather than filled. These are the gaps; none of them block anything.
 
 **Noya SPA**
 
-- [ ] Live URL, if there is one
-- [ ] Year delivered
-
-**Agan Place Hotel**
-
-- [ ] Live URL, if there is one
-- [ ] Year delivered
-
-**BBC Materials**
-
-- [ ] CONFIRM: the cover brands this as BBC Materials / Brothers Business Commercial, while the brief called it BBS Company. I have followed the screenshot — tell me which name to publish.
 - [ ] Live URL, if there is one
 - [ ] Year delivered
 
