@@ -71,6 +71,14 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/hosting" className={linkClass}>
+                  Domain &amp; Hosting{" "}
+                  <span className="ml-1 rounded-full bg-brand/[0.15] px-2 py-0.5 text-xs font-semibold text-brand-text">
+                    2027
+                  </span>
+                </Link>
+              </li>
             </ul>
           </nav>
 

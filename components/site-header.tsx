@@ -4,15 +4,28 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
-import { ArrowRight, Menu, X } from "lucide-react"
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { company } from "@/content/company"
 import { cn } from "@/lib/utils"
 
-const nav = [
+type NavItem = {
+  name: string
+  href: string
+  children?: { name: string; href: string; tag?: string }[]
+}
+
+const nav: NavItem[] = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
-  { name: "Services", href: "/services" },
+  {
+    name: "Services",
+    href: "/services",
+    children: [
+      { name: "All services", href: "/services" },
+      { name: "Domain & Hosting", href: "/hosting", tag: "2027" },
+    ],
+  },
   { name: "Work", href: "/work" },
   { name: "Portfolio", href: "/portfolio" },
   { name: "Contact", href: "/contact" },
@@ -45,6 +58,8 @@ export function SiteHeader() {
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href)
+  const isItemActive = (item: NavItem) =>
+    isActive(item.href) || !!item.children?.some((c) => isActive(c.href))
 
   return (
     <header
@@ -75,19 +90,50 @@ export function SiteHeader() {
         <nav aria-label="Primary" className="hidden md:block">
           <ul className="flex h-full items-stretch gap-8 lg:gap-10">
             {nav.map((item) => (
-              <li key={item.href} className="flex">
+              <li key={item.href} className="group relative flex">
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
-                    "relative flex items-center text-[0.8125rem] font-medium uppercase tracking-[0.09em] transition-colors after:absolute after:inset-x-0 after:bottom-[-1px] after:h-[3px] after:origin-left after:bg-brand after:transition-transform after:duration-200",
-                    isActive(item.href)
+                    "relative flex items-center gap-1 text-[0.8125rem] font-medium uppercase tracking-[0.09em] transition-colors after:absolute after:inset-x-0 after:bottom-[-1px] after:h-[3px] after:origin-left after:bg-brand after:transition-transform after:duration-200",
+                    isItemActive(item)
                       ? "text-foreground after:scale-x-100"
                       : "text-ink-600 after:scale-x-0 hover:text-foreground hover:after:scale-x-100"
                   )}
                 >
                   {item.name}
+                  {item.children ? (
+                    <ChevronDown
+                      className="size-3.5 transition-transform duration-200 group-focus-within:rotate-180 group-hover:rotate-180"
+                      aria-hidden="true"
+                    />
+                  ) : null}
                 </Link>
+                {item.children ? (
+                  <div className="invisible absolute left-1/2 top-full z-10 w-60 -translate-x-1/2 pt-2 opacity-0 transition-all duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    <ul className="card p-2 shadow-[0_18px_36px_-18px_hsl(var(--ink-950)/0.3)]">
+                      {item.children.map((child) => (
+                        <li key={child.href}>
+                          <Link
+                            href={child.href}
+                            aria-current={pathname === child.href ? "page" : undefined}
+                            className={cn(
+                              "flex items-center justify-between rounded-md px-3 py-2.5 text-[0.9375rem] transition-colors hover:bg-foreground/[0.05]",
+                              pathname === child.href ? "text-brand-text" : "text-foreground"
+                            )}
+                          >
+                            {child.name}
+                            {child.tag ? (
+                              <span className="rounded-full bg-brand/[0.15] px-2 py-0.5 text-xs font-semibold text-brand-text">
+                                {child.tag}
+                              </span>
+                            ) : null}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -139,6 +185,27 @@ export function SiteHeader() {
                     {item.name}
                     <ArrowRight className="size-5 text-ink-400" aria-hidden="true" />
                   </Link>
+                  {item.children
+                    ?.filter((c) => c.href !== item.href)
+                    .map((child) => (
+                      <Link
+                        key={child.href}
+                        href={child.href}
+                        onClick={() => setOpen(false)}
+                        aria-current={isActive(child.href) ? "page" : undefined}
+                        className={cn(
+                          "flex items-center gap-3 border-b border-border py-4 pl-5 text-lg font-medium",
+                          isActive(child.href) ? "text-brand-text" : "text-foreground"
+                        )}
+                      >
+                        {child.name}
+                        {child.tag ? (
+                          <span className="rounded-full bg-brand/[0.15] px-2 py-0.5 text-xs font-semibold text-brand-text">
+                            {child.tag}
+                          </span>
+                        ) : null}
+                      </Link>
+                    ))}
                 </li>
               ))}
             </ul>

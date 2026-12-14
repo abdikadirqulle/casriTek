@@ -220,3 +220,19 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Hosting illustration motion — the reduced-motion rule above stills these. */
+@keyframes hosting-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes hosting-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+@keyframes hosting-dash {
+  to { stroke-dashoffset: -48; }
+}
+.anim-float { animation: hosting-float 6s ease-in-out infinite; }
+.anim-blink { animation: hosting-blink 2.4s ease-in-out infinite; }
+.anim-dash { animation: hosting-dash 3s linear infinite; }
